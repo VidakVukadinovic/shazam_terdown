@@ -26,6 +26,18 @@ Shazam solves one job almost perfectly: *"What is this song playing right now?"*
 | Evaluation | Measured accuracy and latency across clip length and noise level |
 | Strategy | RICE-prioritised roadmap, A/B test design, decision log, retrospective |
 
+## Run it
+
+```bash
+pip install -e '.[dev]'
+pytest -q
+
+shazam-mvp add --db library.db --title "Song" --artist "Artist" song.wav
+shazam-mvp identify --db library.db clip.wav
+```
+
+The engine lives in `shazam_mvp/engine/`: WAV in, spectrogram peaks, peak-pair hashes, a SQLite hash index, and offset voting to pick the track. Tests run on generated audio (`shazam_mvp/synth.py`), so no music is needed or stored.
+
 ## Status
 
 Work in progress. See [docs/ROADMAP.md](docs/ROADMAP.md) for the plan and current progress.

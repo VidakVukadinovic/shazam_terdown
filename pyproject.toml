@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shazam-mvp"
+version = "0.1.0"
+description = "A working audio-recognition MVP built feature by feature from a Shazam product teardown."
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "scipy>=1.11"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+shazam-mvp = "shazam_mvp.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["shazam_mvp*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -13,14 +13,15 @@ Status: ⬜ not started · 🟨 in progress · ✅ done
 | 0.2 | Product teardown: problem, user jobs, personas, journey, business model | `docs/product/teardown.md` | ⬜ |
 | 0.3 | Metrics framework: North Star, funnel (open → listen → match → action), guardrails | `docs/product/metrics.md` | ⬜ |
 | 0.4 | User research: 5 short interviews on how people identify songs | `docs/research/interviews.md` | ⬜ |
+| 0.5 | Heavy-user case: business model, sizing, competitors, journey, personas, RICE | `docs/product/heavy-user-engagement.md` | 🟨 |
 
 ## Phase 1: Core engine
 
 | # | Feature | Why it matters | Status |
 |---|---|---|---|
-| F01 | Audio input and spectrogram | Turns sound into something we can match | ⬜ |
-| F02 | Fingerprinting (peak constellation → hashes) | Holds up under noise; compact enough to search fast | ⬜ |
-| F03 | Matching engine (hash index + offset voting) | The core promise: name the song | ⬜ |
+| F01 | Audio input and spectrogram (`shazam_mvp/engine/audio.py`, `spectrogram.py`) | Turns sound into something we can match | ✅ |
+| F02 | Fingerprinting (peak constellation → hashes, `fingerprint.py`) | Holds up under noise; compact enough to search fast | ✅ |
+| F03 | Matching engine (SQLite hash index + offset voting, `index.py`, `matcher.py`) | The core promise: name the song | ✅ |
 | F04 | Evaluation harness (accuracy against clip length and noise level; latency) | Gives measured evidence for every later product decision | ⬜ |
 
 ## Phase 2: Product features
@@ -32,6 +33,7 @@ Status: ⬜ not started · 🟨 in progress · ✅ done
 | F07 | Match history | Retention: a reason to come back | ⬜ |
 | F08 | Post-match action (open in streaming service) | Monetisation via referrals | ⬜ |
 | F09 | Demo UI (Streamlit) | Makes the product testable by real users | ⬜ |
+| F10 | ID Vault: save unfound tags, notify on release ([PRD](features/F10-id-vault.md)) | Turns failed matches into return visits and Apple Music listens | 🟨 |
 
 ## Phase 3: Strategy and wrap-up
 
