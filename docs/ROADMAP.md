@@ -19,9 +19,9 @@ Status: ⬜ not started · 🟨 in progress · ✅ done
 
 | # | Feature | Why it matters | Status |
 |---|---|---|---|
-| F01 | Audio input and spectrogram | Turns sound into something we can match | ⬜ |
-| F02 | Fingerprinting (peak constellation → hashes) | Holds up under noise; compact enough to search fast | ⬜ |
-| F03 | Matching engine (hash index + offset voting) | The core promise: name the song | ⬜ |
+| F01 | Audio input and spectrogram (`shazam_mvp/engine/audio.py`, `spectrogram.py`) | Turns sound into something we can match | ✅ |
+| F02 | Fingerprinting (peak constellation → hashes, `fingerprint.py`) | Holds up under noise; compact enough to search fast | ✅ |
+| F03 | Matching engine (SQLite hash index + offset voting, `index.py`, `matcher.py`) | The core promise: name the song | ✅ |
 | F04 | Evaluation harness (accuracy against clip length and noise level; latency) | Gives measured evidence for every later product decision | ⬜ |
 
 ## Phase 2: Product features

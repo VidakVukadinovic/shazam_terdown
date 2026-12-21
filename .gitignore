@@ -5,6 +5,7 @@ __pycache__/
 venv/
 .ipynb_checkpoints/
 .pytest_cache/
+*.egg-info/
 
 # Audio and generated data (never commit music)
 *.wav
