@@ -1,7 +1,8 @@
+import numpy as np
 import pytest
 
 from shazam_mvp import synth
-from shazam_mvp.engine import Catalog, Matcher, connect
+from shazam_mvp.engine import Catalog, DuplicateTrackError, Matcher, connect
 
 
 @pytest.mark.parametrize("seed", range(10))
@@ -37,3 +38,26 @@ def test_catalog_persists_to_disk(tmp_path, songs):
     Catalog(connect(db)).add("Kept", "Disk", songs[5])
     match = Matcher(Catalog(connect(db))).identify(synth.clip(songs[5], 8.0, 4.0))
     assert match is not None and match.track.title == "Kept"
+
+
+def test_adding_the_same_audio_twice_is_refused(songs):
+    catalog = Catalog(connect())
+    first = catalog.add("Original", "Gen", songs[7])
+    with pytest.raises(DuplicateTrackError) as err:
+        catalog.add("Copy", "Gen", songs[7])
+    assert err.value.existing == first
+    assert len(catalog) == 1
+    # The original stays recognisable.
+    match = Matcher(catalog).identify(synth.clip(songs[7], 6.0, 5.0))
+    assert match is not None and match.track == first
+
+
+def test_distinct_songs_are_not_flagged_as_duplicates(library):
+    catalog, tracks = library
+    assert len(catalog) == len(tracks)
+
+
+@pytest.mark.parametrize("n_samples", [0, 1, 500, 1023])
+def test_too_short_clip_is_no_match(n_samples, matcher):
+    assert matcher.identify(np.zeros(n_samples, dtype=np.float32)) is None
+    assert matcher.identify(np.ones(n_samples, dtype=np.float32) * 0.5) is None

@@ -24,7 +24,13 @@ PEAK_MIN_DB_ABOVE_MEDIAN = 10.0
 
 
 def spectrogram(samples: np.ndarray) -> np.ndarray:
-    """Log-magnitude spectrogram in dB, shape (freq_bins, frames)."""
+    """Log-magnitude spectrogram in dB, shape (freq_bins, frames).
+
+    A clip shorter than one window (~93 ms), or empty, has no frames. That
+    yields no peaks and no hashes, so it ends as "no match" instead of an error.
+    """
+    if samples.size < N_FFT:
+        return np.empty((N_FFT // 2, 0), dtype=np.float32)
     _, _, z = stft(samples, fs=SAMPLE_RATE, nperseg=N_FFT, noverlap=N_FFT - HOP, boundary=None)
     mag = np.abs(z[:-1])  # drop the Nyquist bin so there are exactly 512 bins
     return 20.0 * np.log10(mag + 1e-10)

@@ -15,6 +15,7 @@ from datetime import date
 import numpy as np
 
 from .fingerprint import Fingerprint, fingerprint
+from .voting import MIN_ALIGNED, MIN_LEAD, pick, score_candidates
 
 _NAME_RE = re.compile(r"^[a-z_][a-z0-9_]*$")
 
@@ -88,8 +89,21 @@ class Track:
     release_date: date | None = None
 
 
+class DuplicateTrackError(ValueError):
+    """The audio being added already matches a track in the catalog."""
+
+    def __init__(self, existing: "Track"):
+        self.existing = existing
+        super().__init__(
+            f"already in the library as #{existing.id}: {existing.artist} - {existing.title}"
+        )
+
+
 class Catalog:
-    """Released tracks plus their hash index."""
+    """Released tracks plus their hash index.
+
+    `add` refuses audio that already matches a track (DuplicateTrackError).
+    """
 
     def __init__(self, conn: sqlite3.Connection):
         self.conn = conn
@@ -114,6 +128,11 @@ class Catalog:
             if samples is None:
                 raise ValueError("pass samples or a fingerprint")
             fp = fingerprint(samples)
+        # Two copies of the same audio tie on score, and a tie fails the
+        # matcher's lead test, so a duplicate would make both unrecognisable.
+        existing = self.find(fp)
+        if existing is not None:
+            raise DuplicateTrackError(existing)
         cur = self.conn.execute(
             "INSERT INTO tracks (title, artist, release_date) VALUES (?, ?, ?)",
             (title, artist, release_date.isoformat() if release_date else None),
@@ -121,6 +140,11 @@ class Catalog:
         track = Track(cur.lastrowid, title, artist, release_date)
         self.index.add(track.id, fp)
         return track
+
+    def find(self, fp: Fingerprint) -> Track | None:
+        """The catalog track this fingerprint matches, if any."""
+        best = pick(score_candidates(*self.index.lookup(fp)), MIN_ALIGNED, MIN_LEAD)
+        return self.get(best.item_id) if best else None
 
     def get(self, track_id: int) -> Track | None:
         row = self.conn.execute(
