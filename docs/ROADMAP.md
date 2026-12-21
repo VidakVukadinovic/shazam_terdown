@@ -33,7 +33,7 @@ Status: ⬜ not started · 🟨 in progress · ✅ done
 | F07 | Match history | Retention: a reason to come back | ⬜ |
 | F08 | Post-match action (open in streaming service) | Monetisation via referrals | ⬜ |
 | F09 | Demo UI (Streamlit) | Makes the product testable by real users | ⬜ |
-| F10 | ID Vault: save unfound tags, notify on release ([PRD](features/F10-id-vault.md)) | Turns failed matches into return visits and Apple Music listens | 🟨 |
+| F10 | ID Vault: save unfound tags, notify on release ([PRD](features/F10-id-vault.md)); backend (P0) in `shazam_mvp/vault/` | Turns failed matches into return visits and Apple Music listens | 🟨 |
 
 ## Phase 3: Strategy and wrap-up
 
