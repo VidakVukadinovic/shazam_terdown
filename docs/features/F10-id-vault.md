@@ -1,12 +1,26 @@
-# F10: ID Vault
+# F10: ID Vault turns failed matches into release-day Apple Music listens
 
 December 2026 · draft · background: [Heavy users: why they're worth the work](../product/heavy-user-engagement.md)
 
-## What
+---
+
+## Executive summary
+
+**Problem.** When Shazam can't match a song, usually an unreleased DJ track, the user hits a dead end and leaves for other sites.
+
+**Proposal.** Offer to save the unmatched tag's fingerprint. Re-check it against every new release, and notify the user when the track comes out, with one tap to play it.
+
+**Why now.** Song recognition is becoming a free OS feature. Shazam's edge has to come after the tag, and no competitor keeps failed tags.
+
+**Ask.** Build the P0 scope and run an 8–12 week beta in Germany, the UK and the Netherlands. Ship if 90-day retention and Apple Music plays per user go up with no guardrail regressions.
+
+---
+
+## What: save what Shazam can't find, and tell the user when it's out
 
 When Shazam can't match a song, it offers to keep it. The user taps Save, and the song's audio fingerprint goes into their ID Vault. These are usually unreleased tracks or edits heard in a DJ set. Shazam checks every new release against the vault. When the track finally comes out, the user gets a notification and can play it in one tap.
 
-## Why
+## Why: a failed match is the worst moment in the product, and no one else fixes it
 
 A failed match is a dead end right now. You get "No result", the moment is gone, and if you really want the track you go hunting on 1001tracklists, SoundCloud or Reddit.
 
@@ -22,7 +36,7 @@ Nothing on the market does this today. 1001tracklists depends on people identify
 
 Out of scope for v1: storing raw audio, naming tracks before they're released, a full continuous set mode, and SoundCloud or Beatport links.
 
-## Who it's for
+## Who: DJs and selectors first, casual users second
 
 - **Luka (primary):** a DJ or selector who tags a lot during sets, and many of his tags fail on unreleased IDs.
 - **Maja (secondary):** she misses the odd song in a loud bar, or a new niche release, and would like a second chance.
@@ -36,7 +50,7 @@ Out of scope for v1: storing raw audio, naming tracks before they're released, a
 5. I can delete items, or turn the whole thing off, whenever I want.
 6. As an artist or label, I can see demand for an unreleased track, or opt out entirely.
 
-## How
+## How: opt-in save, fingerprint only, matched when new tracks arrive
 
 ### Flow
 
@@ -50,7 +64,7 @@ Store only the fingerprint, never audio. A fingerprint can't be turned back into
 
 Check the vault when new tracks enter the catalog. Each release gets looked up against all saved fingerprints, which is much cheaper than re-scanning every vault on a schedule. DJs often play tracks 3–8% faster or slower than the original, so matching needs to tolerate pitch and tempo shifts. That's P1, and coverage will be poor without it.
 
-### Live set or old recording?
+### Old recordings are filtered out using four signals
 
 Most people tag recorded sets, not live ones, and those recordings can be years old. An ID from a 2019 set that still isn't out probably never will be, so it shouldn't sit in the vault. Audio alone can't tell Shazam when a set was played, so it combines four signals:
 
@@ -64,6 +78,8 @@ The 12-month expiry counts from when the set was *played*, not when it was saved
 On the 12 months: I couldn't find public data on how long IDs take to come out. My working assumption is that if a known DJ has played a track and it isn't released within a year, it isn't coming. The beta should measure the real gap between first save and release.
 
 ### Requirements
+
+**Exhibit 1: Scope by priority**
 
 | Priority | Requirement |
 | --- | --- |
@@ -91,7 +107,9 @@ On the 12 months: I couldn't find public data on how long IDs take to come out. 
 - Deleting an item removes its fingerprint from the server.
 - No raw audio is stored at any point.
 
-## Measuring it
+## Success is measured by save rate and release-day plays
+
+**Exhibit 2: Metrics and placeholder targets**
 
 Saving is opt-in, so the save rate shows how much people actually want this.
 
@@ -105,11 +123,13 @@ Saving is opt-in, so the save rate shows how much people actually want this.
 | Saved IDs matched within 12 months | baseline in beta |
 | Guardrails | no regression in recognition time or app rating; false matches under 2%; notification opt-outs watched |
 
-## Experiment
+## A staged beta and an A/B test will prove the case before a wider launch
 
 Opt-in beta for heavy users, session taggers first, in three markets with big electronic scenes: Germany, the UK and the Netherlands. Then an A/B test on heavy users with failed matches. Control keeps today's "No result" screen and treatment gets ID Vault. Run it for 8–12 weeks, because releases take time. It ships if treatment shows better 90-day retention and more Apple Music plays per user, with no guardrail regressions.
 
-## Risks
+## The main risks are match quality and artist pushback, and both can be mitigated
+
+**Exhibit 3: Risks and mitigations**
 
 | Risk | Mitigation |
 | --- | --- |
@@ -121,13 +141,13 @@ Opt-in beta for heavy users, session taggers first, in three markets with big el
 | Storage cost | Fingerprints are small, but a year of them across millions of users needs costing |
 | Legal | Check with Apple legal and labels on keeping fingerprints of unreleased tracks; GDPR for EU users |
 
-## Rollout
+## Rollout in three releases
 
 1. **MVP:** the P0 list, beta in three markets.
 2. **v1.1:** pitch tolerance, notes and photos, event detection.
 3. **v2:** artist dashboard, auto-add to Apple Music, sharing, and ShazamKit access for DJ apps.
 
-## Decisions
+## Decisions so far
 
 - Saving is the user's choice, with an optional "Always save".
 - Spotify users get notified too.
