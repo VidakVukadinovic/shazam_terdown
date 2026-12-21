@@ -1,227 +1,159 @@
-# Why heavy-user engagement matters for Shazam
+# Heavy users: why they're worth the work
 
-Dec 21, 2026 · Brainstorm, v0 · Feature spec: [F10 ID Vault](../features/F10-id-vault.md)
+December 2026 · draft · leads into [F10: ID Vault](../features/F10-id-vault.md)
 
-## 1. The problem in one line
+Frameworks used: CIRCLES for the problem, AARRR to find the leak, RICE to rank ideas. Public data only.
 
-Shazam is a “tag and go” utility: people open it, identify a song, and leave within seconds. That is great for the core job, but it means most recognitions never turn into a listen, a save, a subscription or a ticket, which is where the value for Apple sits.
+## The problem
 
-**Reframe worth adopting early:** the goal should not be raw time in app. A utility that forces longer sessions gets slower and more annoying. The goal is *more value captured after each recognition*, especially for heavy users who tag often. Time in app is a side effect, not the target.
+People open Shazam, get the song name and leave. That's the product working as designed, but it also means most recognitions go nowhere. Nobody plays the song, saves it or subscribes to anything, and for Apple that next step is where the value is.
 
-## 2. How Shazam makes money
+I don't think "more time in app" is the right goal. Shazam is a utility, and padding out the session would only make it slower. What I want is for more tags to turn into something: a listen, a save, a trial. I'm starting with heavy users because they tag the most and care the most about music.
 
-Shazam has no ads and no paid tier today, so it earns money indirectly for Apple. Apple does not disclose Shazam revenue, so everything below is inferred.
+## How Shazam makes money
 
-| Stream | How it works | Status |
+It doesn't make money directly. Shazam has had no ads or paid tier since Apple bought it in 2017 for roughly $400M. Apple doesn't report Shazam revenue, so this table is my reading of where the value goes:
+
+| Stream | How | Weight |
 | --- | --- | --- |
-| Apple Music subscriptions | Every result links to Apple Music; Shazam regularly runs extended free trial offers for new subscribers. A trial that converts is roughly $11/month in recurring revenue. | Main lever |
-| Apple Music engagement and retention | Tagged songs sync to a “My Shazam Tracks” playlist in Apple Music, which gives subscribers a reason to keep paying. | Indirect |
-| Concert tickets | Concert listings and ticket links for artists you tag; likely a referral cut. | Small, growing |
-| Data and insight | Recognition data predicts hits early and feeds Shazam charts, Apple Music editorial and Shazam for Artists. Hard to price but strategic. | Strategic |
-| Ecosystem lock-in | Built into iOS Control Center, Siri and macOS; one more reason to stay on Apple hardware. | Strategic |
-| ShazamKit (developer API) | Lets other apps use recognition, pulling developers into Apple’s platform. | Strategic |
-| Historic, now gone | Ads, a paid “Encore” app, and referral fees from Spotify, Deezer and others before Apple bought Shazam for about $400M in 2017. | Retired |
+| Apple Music sign-ups | Every result links to Apple Music, and Shazam regularly offers extended free trials. US price is $11.99/month. | Main lever |
+| Apple Music retention | Tags sync to a "My Shazam Tracks" playlist, one more reason to keep paying | Indirect |
+| Concert tickets | Listings and ticket links for artists you've tagged | Small |
+| Data | Tag data spots hits early. It feeds Shazam charts, Apple Music editorial and Shazam for Artists. | Strategic |
+| Ecosystem | Built into Control Center, Siri and macOS | Strategic |
+| ShazamKit | Recognition API for other apps; Apple pays affiliates for new Apple Music sign-ups | Strategic |
 
-Scale for context: 300M+ monthly users, 100B+ total recognitions by Nov 2024, and over 1B recognitions a month in 2025.
+Before Apple, Shazam ran ads, sold a paid app (Encore) and took referral fees from Spotify, Deezer and others.
 
-## 3. How the improvement benefits Shazam (and Apple)
+For scale: 300M+ monthly users, 100B recognitions by November 2024, and more than 1B a month in 2025.
 
-Your three candidate benefits, stress-tested:
+## What we'd gain
 
-- **More songs found.** True but weak on its own. A recognition is only worth something if something happens next. Treat it as a leading indicator, not the goal.
-- **Lower churn.** Shazam churn matters less than you’d think because it is free and preinstalled. The churn that costs money is *Apple Music* churn. If Shazam users who engage post-tag keep their subscription longer, that is a strong, measurable case.
-- **Higher conversion to Apple Music.** This is the core business case. Heavy users are the best target because they already show high music intent, and they see the Apple Music prompt many times a week.
+- **Apple Music conversion** is the real business case. Heavy users already show strong music intent, and they see the Apple Music button many times a week.
+- **Lower churn**, but mostly on the Apple Music side. Shazam itself is free and preinstalled, so losing a Shazam user costs little. Losing a paying subscriber costs a lot.
+- **More songs found** is a good leading indicator. It isn't the goal.
 
-Other benefits worth naming: better data quality for charts and artist insight, more ticket referrals, and a stronger habit loop that protects Shazam from Google’s and Spotify’s built-in recognition features.
+There are smaller wins too: better chart and artist data, more ticket clicks, and a stronger habit at a time when Google is building recognition into Android.
 
-## 3b. Who the heavy users are
+## Who counts as a heavy user
 
-A heavy user is anyone who passes either bar: number of tags or session length (agreed 21 Dec). Working thresholds below are placeholders, since we only have public data. Two segments:
+A user counts if they hit either bar. These thresholds are my placeholders until there's real data:
 
-- **Frequent taggers:** 10+ tags a week (working threshold). They come back often but each visit is short.
-- **Session taggers (DJs and music selectors):** a session of 5+ tags or 10+ minutes (working threshold), from people who open Shazam and tag many different songs in one sitting, for example at a club, record store or while digging through mixes. They have the highest intent, and they are the users most likely to need tracks outside the mainstream catalog.
+- **Frequent taggers:** 10+ tags a week. They come back often, but each visit is short.
+- **Session taggers:** 5+ tags or 10+ minutes in one sitting. These are mostly DJs, selectors and people digging through mixes or record shops. They have the most intent and hit the edges of the catalog most often.
 
-## 3c. How Shazam connects to streaming apps today
+## Where Shazam sends people today
 
-| Service | What Shazam does | What this means |
+| Service | Integration |
+| --- | --- |
+| Apple Music | Full playback, auto-sync to "My Shazam Tracks", add to any playlist, free trial offer |
+| Spotify | Account link with auto-sync to a "My Shazam Tracks" playlist, plus Open in Spotify |
+| YouTube Music, Amazon, Deezer, Audiomack | Open in app only (iOS) |
+| SoundCloud | Nothing built in. Third-party tools like Soundiiz can copy the library over. |
+
+As far as I can find, Shazam doesn't feed Spotify's or Apple Music's recommendations directly. My guess is that it does indirectly, because synced tags end up in a playlist and streaming apps learn from playlists.
+
+So for heavy users who sync to Spotify, Shazam does the discovery and Spotify gets the listen. I'm keeping Spotify sync because users like it. The plan is to make the next step inside Shazam worth taking, not to block anything.
+
+SoundCloud matters for DJs, since that's where remixes, edits and unreleased tracks live. A SoundCloud integration probably isn't something Apple would do. The underlying need is "I tagged a remix, let me find and keep that exact version", and that can be solved inside Shazam.
+
+## Competitors
+
+| Product | Better than Shazam at | Worse at |
 | --- | --- | --- |
-| Apple Music | Plays the full song in one tap, syncs every tag to a “My Shazam Tracks” playlist, adds to any playlist, offers a free trial to non-subscribers | The intended path. Revenue flows to Apple. |
-| Spotify | Connect your account and every tag auto-syncs to a “My Shazam Tracks” playlist in Spotify; Open in Spotify button | Apple-owned Shazam hands discovery to its main competitor. |
-| YouTube Music, Amazon, Deezer, Audiomack | Open the song in that app (iOS), no sync | Hand-off only |
-| SoundCloud | No built-in connection. Third-party tools such as Soundiiz can copy your Shazam library to a SoundCloud playlist. | Gap, and the one DJs care about |
+| Google Circle to Search / hum to search | Preinstalled on Android, works on humming and audio inside other apps | Results are a search page, with no library and no follow-up |
+| Pixel Now Playing | Background recognition with no tap at all | Pixel only, weak on new and niche tracks |
+| SoundHound | Humming, live lyrics | Ads, lower ratings, weak streaming links |
+| YouTube Music | A match is instantly playable; remixes and live versions in the catalog | Slower; only useful if you already use YouTube Music |
+| SoundCloud | Underground catalog depth | No recognition at all |
 
-**Does Shazam shape your Spotify or Apple Music recommendations?** Not directly: no public source says Shazam sends tag data into either recommendation engine. Indirectly, probably yes. Synced tags land in a playlist in your library, and streaming services generally use your playlists as a taste signal. Worth flagging as an assumption.
+Recognition is turning into a free OS feature. What Shazam has that the others don't is everything after the tag: the library, sync, Apple Music and concerts. That's the part worth investing in.
 
-**Why this matters for the case:** for heavy users who sync to Spotify, Shazam does the discovery work and Spotify gets the listen, the data and the subscription. We keep Spotify sync (users value it), so the play is to earn the next step instead: keeping that user one more step inside Shazam (preview, save, queue in Apple Music) is where the Apple Music conversion is won or lost.
+## Journey
 
-**SoundCloud angle:** DJs live on SoundCloud for remixes, edits and unreleased tracks. A SoundCloud connection is unlikely to be an Apple priority, but the need behind it is real: *“I tagged a remix, now let me find and keep that exact version.”* That can be met inside Apple Music or Shazam.
-
-## 3d. ShazamKit, worth investigating
-
-ShazamKit is Apple’s developer kit for recognition inside other apps, on iOS, macOS, watchOS, tvOS, visionOS and Android. It can:
-
-- Match audio against Shazam’s catalog and return song, artist and the exact point in the track
-- Match against a **custom catalog** you build from your own audio (podcasts, video, DJ sets)
-- Read and write the user’s **Shazam library** from another app
-
-Apple pays affiliates a commission on new Apple Music sign-ups through its Performance Partners Program, so third-party apps built on ShazamKit can also feed Apple Music conversion. Ideas for heavy users: a DJ-set recognizer using custom catalogs, or DJ software that tags tracks straight into your Shazam library.
-
-## 3e. Opportunity sizing (back of the envelope)
-
-Question: how much extra Apple Music revenue could a better post-tag experience for heavy users create per year? Only the user count and price are public; every other input is an assumption to argue with.
-
-| Input | Low | Base | High | Basis |
-| --- | --- | --- | --- | --- |
-| Shazam monthly users | 300M | 300M | 300M | Public (MBW via AHA Music) |
-| Share who are heavy users | 5% | 10% | 15% | Assumption |
-| Heavy users not yet on Apple Music | 75% | 75% | 75% | Assumption (many use Spotify, Android) |
-| Extra yearly conversion from the change | +0.5 pts | +1 pt | +2 pts | Assumption |
-| Blended revenue per subscriber per month | $8 | $8 | $8 | Assumption: US price is $11.99, many markets pay less |
-| Average subscriber lifetime | 18 months | 18 months | 18 months | Assumption |
-| **New subscribers per year** | **56k** | **225k** | **675k** | Calculated |
-| **Lifetime revenue added per year** | **\~$8M** | **\~$32M** | **\~$97M** | Calculated |
-
-How to read it: even the low case pays for a small team, and the base case is roughly 8% of the $400M Apple paid for Shazam, every year. This leaves out the retention benefit for current subscribers, ticket referrals and data value, so it understates the upside.
-
-## 3f. Competitor scan
-
-| Competitor | What it does | Strength vs Shazam | Weakness vs Shazam |
+| Stage | Frequent tagger | Session tagger | Where it breaks |
 | --- | --- | --- | --- |
-| Google Circle to Search and hum to search | Identifies music playing around you or in other apps, and hummed tunes, on Android | Preinstalled, no app needed, works on humming and in-video audio | Results are a search page, not a library; no follow-up journey |
-| Pixel Now Playing | Recognizes songs in the background without a tap, keeps a history | Zero effort, on-device | Pixel only; misses newer and niche tracks |
-| SoundHound | Recognition plus humming, live lyrics | Humming | Ads, weaker ratings, little streaming link-up |
-| YouTube Music | Song search inside the streaming app | The match is instantly playable, catalog includes remixes and live versions | Slower; only useful if you already use YouTube Music |
-| SoundCloud (for DJs) | Not a recognizer, but where remixes and edits live | Catalog depth for underground tracks | No recognition, no Shazam link |
+| Hears a song | Shop, car, TV | Club, record shop, a mix | The moment is short |
+| Tags | Control Center, widget, Siri | Opens the app and tags again and again, or uses Auto Shazam | Repeated taps in loud rooms |
+| Result | Reads the title and leaves | Moves on to the next tag | **Biggest drop-off: nothing happens next** |
+| Next step | Sometimes opens Apple Music or Spotify | Wants the exact remix or edit | Wrong version, or not in the catalog |
+| Later | Rarely opens the library | Rebuilds the list in DJ software or SoundCloud | Tags get forgotten |
 
-**Takeaway:** recognition itself is becoming a free, built-in commodity on Android. Shazam’s defensible edge is what happens *after* the tag: library, sync, Apple Music and concerts. That strengthens the case for investing in the post-tag experience.
+## Personas
 
-## 3g. User journey map
+These come from a desk-research pass over app store reviews, r/DJs threads, UX studies and market reports. Single reviews are anecdotes. A few headline numbers need checking before anyone quotes them: the under-30-second median session, and the 4.8/5 usability score against 1.5/5 on Trustpilot.
 
-| Stage | Frequent tagger | Session tagger (DJ / selector) | Drop-off or pain | Opportunity |
-| --- | --- | --- | --- | --- |
-| 1. Trigger | Hears a song in a shop, car, TV | At a club, record store, digging through mixes | Moment is short | Speed must stay best-in-class |
-| 2. Tag | Control Center, widget, Siri | Opens app, tags again and again, or Auto Shazam | Repeated taps in loud places | Session mode that keeps listening |
-| 3. Result screen | Glances at title, leaves | Scans, moves to next tag | **Biggest drop-off: no next step taken** | Post-tag “keep listening” card |
-| 4. Next action | Maybe opens Apple Music or Spotify | Wants the exact version (remix, edit) | Wrong version, or song not in catalog | Version matching, save to crate |
-| 5. Later | Rarely revisits library | Rebuilds the list in DJ software or SoundCloud | Tags are forgotten | Weekly recap, session summary, export |
-| 6. Return | Next time a song plays | Next set or dig | Habit is need-driven only | Concert alerts, recap notifications |
+**Maja, frequent tagger.** She tags in shops, bars and the car. Her job to be done: "Catch the song before it ends, and let me find it later in my music app." She's in and out in under 30 seconds. She wants speed, Auto Shazam, reliable sync and a clean screen. What bothers her: tags lost from Control Center or offline, Spotify sync breaking, the app filling up with tickets, lyrics and charts, and up to four taps to reach lyrics.
 
-The two widest gaps are stage 3 for frequent taggers and stages 4 to 5 for session taggers. Those map to the top two RICE ideas plus a DJ session summary.
+**Luka, DJ / selector.** He tags track after track through sets and mixes. His job to be done: "Give me the tracklist so I can find and buy the exact versions." He wants hands-free scanning across a 30 to 90 minute set, matching on tracks pitched ±3 to 8%, recognition of drum-only intros, and something discreet. What bothers him: misses on live dance audio, unreleased IDs that aren't in any catalog, the "setlist stealing" stigma, and no link to Beatport, SoundCloud or 1001tracklists. When Shazam fails, he goes to those sites instead.
 
-## 3h. Personas from user research
+What this changes:
 
-Source: “Shazam User Needs & Friction Analysis” (NotebookLM synthesis of app reviews, Reddit r/DJs, UX studies and market reports, 21 Dec). Treat individual review quotes as anecdotes, and verify the headline numbers before presenting: <30s median session, 4.8/5 usability test score vs 1.5/5 on Trustpilot.
+1. Reliability comes first. Lost tags and broken sync cost trust before any new feature can win it back.
+2. Maja doesn't want more on screen. Anything after the tag has to be light and skippable.
+3. Luka leaves because Shazam fails him, not because he's done. That's the opening for ID Vault.
 
-### Persona 1: Maja, the frequent tagger
+## AARRR
 
-- **Who:** a casual listener who tags songs in shops, cars, bars and on the radio.
-- **Job to be done:** “When I hear a song I like, help me catch it before it ends and find it again later in my music app.”
-- **Behavior:** identify and bounce, median session under 30 seconds. Exits to Apple Music via My Shazam Tracks, Spotify, YouTube or Deezer.
-- **Top needs:** one-tap speed, background tagging with Auto Shazam, automatic sync to her streaming library, visual and audio cues to remember past tags, a clean interface.
-- **Top pains:** tags lost from Control Center or offline, clutter from added features (tickets, lyrics, charts), up to 4 taps to reach lyrics or artist info, Spotify sync breaking, failures on humming, live covers and noisy rooms.
+Acquisition and activation are fine, since Shazam comes preinstalled and the first tag usually works. The leak is in retention and revenue. Heavy users tag often but rarely go back to what they tagged, and they're the segment most likely to convert, but most tags end on the result screen. Referral is barely used, even though heavy users are natural tastemakers.
 
-### Persona 2: Luka, the session tagger (DJ / selector)
+## CIRCLES, briefly
 
-- **Who:** a DJ, selector or club-goer who tags track after track during sets and mixes.
-- **Job to be done:** “When I hear a set I love, give me the full tracklist, so I can find and buy those exact versions.”
-- **Behavior:** continuous tagging to build a setlist. Exits to Beatport, SoundCloud, 1001tracklists and MixesDB, or mix-splitting tools.
-- **Top needs:** hands-free scanning across 30 to 90 minute sets, matching tracks pitched up or down by 3 to 8%, recognizing drum-only intros and outros, coping with club noise and bass, a discreet mode.
-- **Top pains:** frequent misses on live dance audio, unreleased IDs and edits are not in any catalog, the “setlist stealing” stigma, single manual taps instead of continuous parsing, no link to DJ platforms.
+- **Comprehend:** users leave right after the tag, and most recognitions produce nothing.
+- **Customer:** heavy users, split into frequent and session taggers.
+- **Needs:** remember what I found, listen properly later, find the exact version, know when the artist plays nearby.
+- **Cut:** focus on the moment after the result, and on the failed match.
+- **List:** see the ideas below.
+- **Evaluate:** recognition speed can never get worse. Anything new is optional.
+- **Summarize:** a tag should start something, not end the session.
 
-### What the research changes in our case
+## Ideas, ranked with RICE
 
-1. **Reliability is a retention lever.** Lost tags and broken sync break trust before any new feature matters. Fixing them belongs at the top of the list.
-2. **Maja doesn’t want more screen.** The post-tag card must be light, optional and one tap, or it becomes the clutter she complains about. Measure it against the speed guardrail.
-3. **Luka leaves because Shazam fails, not because he’s done.** Set mode and pitch-tolerant matching would keep him in the app. A “notify me when this ID is released” feature turns a failed match into a future Apple Music listen.
+Placeholder numbers to argue with. Reach is heavy users per quarter, impact is on a 0.25–3 scale, effort is in person-months.
 
-## 3i. Feature concept: ID Vault (save unreleased tracks, get notified on release)
-
-**Idea (21 Dec):** when Shazam can’t match a track, it keeps the track’s audio fingerprint instead of throwing the tag away. It re-checks the fingerprint as new music enters the catalog, and when the track is released it notifies the user with a link to play it in Apple Music.
-
-**How it would work**
-
-1. No match: the result screen says “Unreleased or unknown. Saved to your ID Vault.”
-2. Shazam stores the fingerprint, a compact digital signature of the sound and not a recording, plus context: time, place, and the event or DJ if known. The user can add a photo or note.
-3. Each new release is checked against all vaulted fingerprints, including small pitch and tempo shifts, since DJs play tracks 3 to 8% faster or slower.
-4. On a match: “The track you saved at \[club\], \[date\] is out now. Play in Apple Music.” One tap adds it to the library.
-5. Vaulted items expire after 12 months if nothing matches, and the user can delete them at any time.
-
-**Why it’s strong for the business**
-
-- Turns a failed match, today’s worst moment, into a reason to come back.
-- Each notification is a release-day deep link into Apple Music, so it drives listens and trial conversion.
-- Grouped vault data is a new demand signal, for example “this unreleased ID was saved 5,000 times in Berlin.” That’s valuable for Shazam for Artists, labels and Apple Music editorial.
-- Nobody else offers it: 1001tracklists relies on people tagging tracks by hand, and Google and SoundHound don’t keep unmatched tags.
-
-**Risks and open questions**
-
-- **Privacy and consent:** store fingerprints only, never raw audio, because recording in clubs raises consent and copyright issues. Context data like location must be opt-in.
-- **Match quality:** live club audio may still not match the studio release. Pitch-tolerant matching is a dependency.
-- **Long waits:** some IDs are released months later or never, so expectations need managing (“we’ll keep looking for 12 months”).
-- **Artist sensitivity:** some artists keep IDs secret on purpose. An opt-out for artists and labels may be needed.
-
-**First-pass RICE (placeholder):** reach 5M (session taggers plus frequent taggers with failed matches), impact 2, confidence 50%, effort 5, so RICE = 1.0M. It ranks below the reliability fixes and the post-tag card, but it’s the most distinctive idea and a good flagship for the DJ segment.
-
-## 4. AARRR view
-
-| Stage | What it means for Shazam | Where heavy users fit |
-| --- | --- | --- |
-| Acquisition | Preinstalled on iOS, Control Center; not the problem. | n/a |
-| Activation | First successful tag. Already strong. | n/a |
-| Retention | Coming back for the next tag; *and* coming back to the library without a tag. | Heavy users tag often but rarely revisit what they tagged. Big gap. |
-| Referral | Sharing a found song with a friend. | Underused; heavy users are natural tastemakers. |
-| Revenue | Apple Music trial start, trial-to-paid, ticket clicks. | Highest intent segment, so highest expected conversion lift. |
-
-The leak is between a recognition and the next action. That is where the work should focus.
-
-## 5. CIRCLES framing
-
-- **Comprehend:** Users leave right after a tag; most recognitions create no downstream value.
-- **Identify the customer:** Heavy users, for example people who tag 10+ songs a week. Likely sub-groups: active music discoverers, DJs and producers, people who tag in bars, gyms and shows, and Auto Shazam users.
-- **Report needs:** Remember what I found and why; listen to it fully now or later; find more like it; know when the artist plays nearby; share it.
-- **Cut through prioritization:** Focus on the post-recognition moment and the weekly revisit, since both connect directly to Apple Music.
-- **List solutions:** See section 6.
-- **Evaluate trade-offs:** Speed of recognition must never get worse. Anything added after a tag must be skippable.
-- **Summarize:** Turn each recognition from a dead end into the start of a listening session.
-
-## 6. Solution ideas with first-pass RICE
-
-The numbers are placeholder assumptions to start the discussion, not estimates from data. Reach is heavy users affected per quarter, impact is on a 0.25 to 3 scale, effort is in person-months.
-
-| Idea | Reach | Impact | Confidence | Effort | RICE |
+| Idea | Reach | Impact | Conf. | Effort | RICE |
 | --- | --- | --- | --- | --- | --- |
-| Post-tag “keep listening” card: play full track in Apple Music, artist radio, 3 similar songs | 20M | 2 | 70% | 3 | 9.3M |
-| Weekly “Your Shazam recap” playlist and notification | 15M | 1.5 | 60% | 2 | 6.8M |
-| Smart library: group tags by place, time, mood; one-tap save to Apple Music | 10M | 1 | 60% | 4 | 1.5M |
-| Concert alerts for artists you tagged more than once | 8M | 1 | 50% | 2 | 2.0M |
-| Share card for found songs (stories, messages) | 10M | 0.5 | 50% | 1 | 2.5M |
-| Auto Shazam session summary for DJs and shows | 2M | 2 | 40% | 3 | 0.5M |
+| Post-tag card: full track in Apple Music, artist radio, 3 similar songs | 20M | 2 | 70% | 3 | 9.3M |
+| Fix lost tags and Spotify sync | 30M | 1 | 80% | 3 | 8.0M |
+| Weekly "your Shazams" recap playlist | 15M | 1.5 | 60% | 2 | 6.8M |
+| Share card for found songs | 10M | 0.5 | 50% | 1 | 2.5M |
+| Concert alerts for artists tagged twice or more | 8M | 1 | 50% | 2 | 2.0M |
+| Smart library grouped by place and time | 10M | 1 | 60% | 4 | 1.5M |
+| ID Vault: save unfound tags, notify on release | 5M | 2 | 50% | 5 | 1.0M |
+| Set mode: continuous tagging with a timestamped tracklist | 3M | 2 | 50% | 4 | 0.75M |
 
-Early read: the post-tag card and the weekly recap lead, because they sit closest to the Apple Music conversion and are cheap to test.
+On RICE alone, the post-tag card, the sync fixes and the recap win. I'm still taking ID Vault forward as the lead feature. Nobody else does it, it fixes the worst moment in the product (the failed match), and it's the clearest way to win over the DJ segment. Spec: [F10](../features/F10-id-vault.md).
 
-**Ideas added after user research** (same placeholder scales):
+## Opportunity sizing
 
-| Idea | Reach | Impact | Confidence | Effort | RICE |
-| --- | --- | --- | --- | --- | --- |
-| Fix lost tags (Control Center, offline) and Spotify sync reliability | 30M | 1 | 80% | 3 | 8.0M |
-| Set mode: continuous Auto Shazam with a timestamped tracklist and export | 3M | 2 | 50% | 4 | 0.75M |
-| “Notify me when released” for unmatched IDs, opens in Apple Music | 3M | 2 | 40% | 4 | 0.6M |
+This is a rough estimate of extra Apple Music revenue per year from a better post-tag experience for heavy users. Only the user count and price are public. The rest are my assumptions.
 
-Updated read: reliability fixes join the post-tag card and weekly recap at the top. The DJ ideas score lower on reach, but they’re the most differentiated and are the natural ShazamKit play.
+| Input | Low | Base | High |
+| --- | --- | --- | --- |
+| Monthly users | 300M | 300M | 300M |
+| Share who are heavy users | 5% | 10% | 15% |
+| Not yet on Apple Music | 75% | 75% | 75% |
+| Extra yearly conversion | +0.5 pt | +1 pt | +2 pt |
+| Blended revenue / subscriber / month | $8 | $8 | $8 |
+| Average lifetime | 18 mo | 18 mo | 18 mo |
+| New subscribers per year | 56k | 225k | 675k |
+| Lifetime revenue added per year | ~$8M | ~$32M | ~$97M |
 
-## 7. Metrics to prove the case
+Even the low case pays for a small team. The base case is about 8% of what Apple paid for Shazam, every year. And it ignores retention, tickets and data.
 
-- **North star candidate:** weekly recognitions that lead to a listen in Apple Music within 24 hours.
-- **Supporting:** recognition-to-action rate, library revisit rate, Apple Music trial starts from Shazam, trial-to-paid rate, 90-day Apple Music retention for Shazam-sourced subscribers.
-- **Guardrails:** time to recognition, tag success rate, app rating.
+## Metrics
 
-## 8. Open questions
+- **North star:** weekly recognitions followed by an Apple Music listen within 24 hours.
+- **Supporting:** tag-to-action rate, library revisits, Apple Music trials from Shazam, trial-to-paid rate, 90-day retention of Shazam-sourced subscribers.
+- **Guardrails:** time to recognition, match success rate, app rating.
 
-1. Decided: tags per week or session length qualifies a heavy user. Thresholds (10+ tags a week; 5+ tags or 10+ minutes in a session) are placeholders to revisit.
-2. Decided: Spotify sync stays as a feature users value. The goal is to win the next step inside Shazam, not to block other apps.
-3. Next: dig into ShazamKit and a SoundCloud-style need for DJs as solution candidates.
+## Decisions so far
 
-Decided: public data only. “APIs to Apple Music” means the hand-off to listen to or download the song in Apple Music.
+- A heavy user is defined by tags per week *or* session length.
+- Spotify sync stays.
+- "Hand-off to Apple Music" means listening to or downloading the song there.
+- Public data only.
+- ID Vault is the lead feature.
 
 ## Sources
 
@@ -229,7 +161,7 @@ Decided: public data only. “APIs to Apple Music” means the hand-off to liste
 - [Hypebot: Apple Music and Shazam report record growth (Jan 2026)](https://www.hypebot.com/hypebot/2026/01/apple-music-and-shazam-report-record-growth.html)
 - [Apple Newsroom: Shazam hits 100 billion recognitions (Nov 2024)](https://www.apple.com/gq/newsroom/2024/11/shazam-hits-100-billion-song-recognitions/)
 - [AHA Music: music recognition statistics](https://aha-music.com/music-recognition-statistics)
-- [Apple Support: Use Shazam with Apple Music, Spotify and more](https://support.apple.com/HT210237)
+- [Apple Support: Shazam with Apple Music, Spotify and more](https://support.apple.com/HT210237)
 - [Spotify Community: Shazam and Spotify](https://community.spotify.com/t5/FAQs/Shazam-and-Spotify/ta-p/5162078)
 - [Soundiiz: Shazam to SoundCloud](https://soundiiz.com/tutorial/shazam-to-soundcloud)
 - [Apple Developer: ShazamKit](https://developer.apple.com/shazamkit)
