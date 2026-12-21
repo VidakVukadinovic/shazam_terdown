@@ -10,6 +10,9 @@ The UI decides what to render from `TagOutcome.kind`:
 - auto_saved: always_save is on; saved already, offer Undo
 - too_old: the set looks over 12 months old; not saved, offer "Save anyway"
 - disabled: the user turned the vault off
+
+When a track is released, `add_release(catalog, vault, ...)` adds it to the
+catalog and calls `vault.on_release`, which notifies everyone who saved it.
 """
 
 from __future__ import annotations
@@ -18,11 +21,15 @@ import sqlite3
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
+from urllib.parse import quote, quote_plus
 
-from ..engine.fingerprint import Fingerprint
+import numpy as np
+
+from ..engine.fingerprint import Fingerprint, fingerprint
+from ..engine.index import Catalog, Track
 from ..engine.voting import MIN_ALIGNED, score_candidates
-from .set_date import SetDateEstimate, TagContext, estimate_set_date
-from .store import VaultItem, VaultStore, VaultUser
+from .set_date import YEAR, SetDateEstimate, TagContext, estimate_set_date
+from .store import Notification, VaultItem, VaultStore, VaultUser
 
 SAVE_PROMPT = (
     "Couldn't find this one. It may not be out yet. "
@@ -31,6 +38,10 @@ SAVE_PROMPT = (
 TOO_OLD_REASON = "This looks like an older set, and this track hasn't come out in over a year"
 AUTO_SAVED_MESSAGE = "Saved to your ID Vault"
 OFFER_ALWAYS_SAVE_AFTER = 3  # saves
+
+APPLE_MUSIC_SEARCH = "https://music.apple.com/search?term="
+SPOTIFY_SEARCH = "https://open.spotify.com/search/"
+APPLE_MUSIC_TRIAL = "https://www.apple.com/apple-music/"
 
 
 class VaultError(Exception):
@@ -138,14 +149,26 @@ class VaultService:
         if not user.vault_enabled:
             raise VaultDisabledError(f"user {user_id} has turned the vault off")
         estimate = self.estimate(user_id, fp, ctx)
-        if estimate.is_too_old(self.today()) and not force:
+        if not estimate.is_too_old(self.today()):
+            return self._save(user, fp, ctx, estimate)
+        if not force:
             raise TooOldError(estimate)
-        return self._save(user, fp, ctx, estimate)
+        # "Save anyway": the user overrides the estimate. Keep the estimated set
+        # date for the record, but give the item 12 months from the tag, or the
+        # next expire() run would remove it straight away.
+        return self._save(user, fp, ctx, estimate, expires_at=ctx.tagged_at.date() + YEAR)
 
     def estimate(self, user_id: int, fp: Fingerprint, ctx: TagContext) -> SetDateEstimate:
         return estimate_set_date(ctx, first_seen=self._first_seen_by_others(user_id, fp))
 
-    def _save(self, user: VaultUser, fp: Fingerprint, ctx: TagContext, estimate: SetDateEstimate) -> int:
+    def _save(
+        self,
+        user: VaultUser,
+        fp: Fingerprint,
+        ctx: TagContext,
+        estimate: SetDateEstimate,
+        expires_at: date | None = None,
+    ) -> int:
         if len(fp) == 0:
             raise ValueError("empty fingerprint: nothing to save")
         loc = ctx.location if user.location_opt_in else None
@@ -155,7 +178,7 @@ class VaultService:
             tagged_at=ctx.tagged_at,
             set_date=estimate.date,
             set_date_source=estimate.source,
-            expires_at=estimate.expires_at,
+            expires_at=expires_at or estimate.expires_at,
             source=ctx.source,
             source_app=ctx.source_app,
             lat=loc.lat if loc else None,
@@ -199,6 +222,40 @@ class VaultService:
     def delete_all(self, user_id: int) -> int:
         return self.store.delete_items_for_user(user_id)
 
+    # Releases and expiry
+
+    def on_release(self, track: Track, fp: Fingerprint) -> list[Notification]:
+        """Check a new catalog track against every saved fingerprint, once.
+
+        Each matching item is marked found, leaves the vault index, and its
+        owner gets a notification (unless they turned the vault off).
+        """
+        now = self.clock()
+        out = []
+        for item in self._matching_items(fp):
+            if item.status != "looking":
+                continue
+            self.store.mark_found(item.id, track.id, now)
+            user = self.store.get_user(item.user_id)
+            if not user.vault_enabled:
+                continue
+            out.append(
+                self.store.add_notification(
+                    user.id,
+                    item.id,
+                    now,
+                    notification_text(item, track),
+                    release_links(user.streaming_service, track.artist, track.title),
+                )
+            )
+        return out
+
+    def expire(self, today: date | None = None) -> int:
+        """Expire looking items whose expiry date is today or earlier. Returns how many."""
+        ids = self.store.expirable(today or self.today())
+        self.store.mark_expired(ids)
+        return len(ids)
+
     def list_items(self, user_id: int) -> list[VaultGroup]:
         """The user's vault grouped by night (06:00 to 06:00 local) and place, newest night first."""
         groups: dict[tuple[date, str | None], list[VaultItem]] = {}
@@ -209,3 +266,42 @@ class VaultService:
         out.sort(key=lambda g: g.items[0].tagged_at)
         out.sort(key=lambda g: g.night, reverse=True)
         return out
+
+
+def notification_text(item: VaultItem, track: Track) -> str:
+    d = item.tagged_at.date()
+    when = f"{d.day} {d:%b %Y}"
+    where = f" at {item.place_name}" if item.place_name else ""
+    return f"The track you saved{where} on {when} is out: {track.artist} – {track.title}"
+
+
+def release_links(streaming_service: str, artist: str, title: str) -> tuple[dict, ...]:
+    """One-tap links for the user's streaming service."""
+    term = f"{artist} {title}"
+    apple = APPLE_MUSIC_SEARCH + quote_plus(term)
+    if streaming_service == "apple_music":
+        return ({"label": "Play", "url": apple}, {"label": "Add to library", "url": apple})
+    if streaming_service == "spotify":
+        return ({"label": "Open in Spotify", "url": SPOTIFY_SEARCH + quote(term, safe="")},)
+    return (
+        {"label": "Listen on Apple Music", "url": apple},
+        {"label": "Try Apple Music free", "url": APPLE_MUSIC_TRIAL},
+    )
+
+
+def add_release(
+    catalog: Catalog,
+    vault: VaultService,
+    title: str,
+    artist: str,
+    samples: np.ndarray,
+    release_date: date | None = None,
+) -> tuple[Track, list[Notification]]:
+    """Add a released track to the catalog, then check it against the vault.
+
+    The audio is fingerprinted once and used for both. Raises the catalog's
+    DuplicateTrackError, before touching the vault, if the track is already in.
+    """
+    fp = fingerprint(samples)
+    track = catalog.add(title, artist, fp=fp, release_date=release_date)
+    return track, vault.on_release(track, fp)

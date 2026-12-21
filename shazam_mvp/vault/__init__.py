@@ -7,6 +7,7 @@ from .service import (
     VaultError,
     VaultGroup,
     VaultService,
+    add_release,
 )
 from .set_date import Location, SetDateEstimate, TagContext, estimate_set_date
 from .store import Notification, VaultItem, VaultStore, VaultUser
@@ -25,5 +26,6 @@ __all__ = [
     "VaultService",
     "VaultStore",
     "VaultUser",
+    "add_release",
     "estimate_set_date",
 ]
