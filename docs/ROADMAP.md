@@ -13,6 +13,7 @@ Status: ⬜ not started · 🟨 in progress · ✅ done
 | 0.2 | Product teardown: problem, user jobs, personas, journey, business model | `docs/product/teardown.md` | ⬜ |
 | 0.3 | Metrics framework: North Star, funnel (open → listen → match → action), guardrails | `docs/product/metrics.md` | ⬜ |
 | 0.4 | User research: 5 short interviews on how people identify songs | `docs/research/interviews.md` | ⬜ |
+| 0.5 | Heavy-user engagement case: business model, sizing, competitors, journey, personas, RICE | `docs/product/heavy-user-engagement.md` | 🟨 |
 
 ## Phase 1: Core engine
 
@@ -32,6 +33,7 @@ Status: ⬜ not started · 🟨 in progress · ✅ done
 | F07 | Match history | Retention: a reason to come back | ⬜ |
 | F08 | Post-match action (open in streaming service) | Monetisation via referrals | ⬜ |
 | F09 | Demo UI (Streamlit) | Makes the product testable by real users | ⬜ |
+| F10 | ID Vault: save unfound tags, notify on release ([PRD](features/F10-id-vault.md)) | Turns failed matches into return visits and Apple Music listens | 🟨 |
 
 ## Phase 3: Strategy and wrap-up
 
