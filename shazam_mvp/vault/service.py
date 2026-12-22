@@ -276,7 +276,9 @@ class VaultService:
 
 
 def notification_text(item: VaultItem, track: Track) -> str:
-    d = item.tagged_at.date()
+    # The night (06:00 to 06:00 local), as in the vault list: a 01:30 tag on
+    # 20 Dec was heard on the night of 19 Dec.
+    d = item.night
     when = f"{d.day} {d:%b %Y}"
     where = f" at {item.place_name}" if item.place_name else ""
     return f"The track you saved{where} on {when} is out: {track.artist} – {track.title}"

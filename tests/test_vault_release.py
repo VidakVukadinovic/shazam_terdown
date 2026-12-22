@@ -63,7 +63,7 @@ def test_saved_id_found_on_release_with_one_notification(env, unreleased, id_cli
     assert len(notes) == 1 and vault.store.notifications_for_user(user.id) == notes
     note = notes[0]
     assert note.item_id == item_id
-    assert note.text == "The track you saved at Berghain on 20 Dec 2026 is out: Nora König – Night Drive (Edit)"
+    assert note.text == "The track you saved at Berghain on 19 Dec 2026 is out: Nora König – Night Drive (Edit)"
     assert [(link["label"], link["url"]) for link in note.links] == EXPECTED_LINKS[service]
 
 
@@ -72,7 +72,7 @@ def test_text_drops_place_when_there_is_none(env, unreleased, id_clip_fp):
     user = vault.add_user()  # no location opt-in
     vault.save(user.id, id_clip_fp, live(location=CLUB))
     _, [note] = add_release(catalog, vault, "Night Drive", "Nora", unreleased[200])
-    assert note.text == "The track you saved on 20 Dec 2026 is out: Nora – Night Drive"
+    assert note.text == "The track you saved on 19 Dec 2026 is out: Nora – Night Drive"
 
 
 def test_two_users_who_saved_the_same_id_are_both_notified(env, unreleased, id_clip_fp):
@@ -187,3 +187,24 @@ def test_expired_item_is_not_found_by_a_later_release(env, unreleased, id_clip_f
     vault.expire(TAGGED.date() + timedelta(days=400))
     _, notes = add_release(catalog, vault, "Night Drive", "Nora", unreleased[200])
     assert notes == [] and vault.store.get_item(item_id).status == "expired"
+
+
+@pytest.mark.parametrize(
+    "tagged_at, night_text",
+    [
+        (datetime(2026, 12, 20, 1, 30, tzinfo=BERLIN), "19 Dec 2026"),  # after midnight: the night before
+        (datetime(2026, 12, 19, 23, 45, tzinfo=BERLIN), "19 Dec 2026"),  # same night, before midnight
+        (datetime(2026, 12, 20, 6, 30, tzinfo=BERLIN), "20 Dec 2026"),  # after 06:00: a new night
+    ],
+)
+def test_notification_date_is_the_vault_night(env, unreleased, id_clip_fp, tagged_at, night_text):
+    """The notification names the same night the vault list groups the tag under."""
+    catalog, vault, clock = env
+    clock.now = tagged_at
+    user = vault.add_user()
+    vault.save(user.id, id_clip_fp, live(tagged_at=tagged_at))
+    [group] = vault.list_items(user.id)
+
+    _, [note] = add_release(catalog, vault, "Night Drive", "Nora", unreleased[200])
+    assert f"{group.night.day} {group.night:%b %Y}" == night_text
+    assert note.text == f"The track you saved on {night_text} is out: Nora – Night Drive"
