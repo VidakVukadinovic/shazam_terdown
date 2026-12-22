@@ -51,6 +51,39 @@ def test_mic_at_live_venue():
     assert (est.date, est.source, est.needs_question) == (TODAY, "live_venue", False)
 
 
+CLASSICS = (date(2018, 6, 1), date(2019, 3, 1))  # a DJ playing older tracks
+
+
+def test_live_venue_classics_set_is_dated_tonight():
+    est = estimate_set_date(TagContext(NOW, source="mic", venue_is_live=True, session_release_dates=CLASSICS))
+    assert (est.date, est.source, est.needs_question) == (TODAY, "live_venue", False)
+    assert not est.is_too_old(TODAY)
+
+
+def test_same_classics_session_from_soundcloud_is_an_old_recording():
+    est = estimate_set_date(
+        TagContext(NOW, source="app_audio", source_app="soundcloud", session_release_dates=CLASSICS)
+    )
+    assert (est.date, est.source) == (date(2019, 3, 1), "session_old_recording")
+    assert est.is_too_old(TODAY)
+
+
+def test_first_seen_over_a_year_ago_beats_live_venue():
+    first = NOW - timedelta(days=400)
+    est = estimate_set_date(
+        TagContext(NOW, source="mic", venue_is_live=True, session_release_dates=CLASSICS), first_seen=first
+    )
+    assert (est.date, est.source) == (first.date(), "first_seen")
+    assert est.is_too_old(TODAY)
+
+
+def test_user_answer_recording_beats_live_venue():
+    est = estimate_set_date(
+        TagContext(NOW, source="mic", venue_is_live=True, user_answer="recording", session_release_dates=CLASSICS)
+    )
+    assert (est.date, est.source) == (date(2019, 3, 1), "session_old_recording")
+
+
 @pytest.mark.parametrize("app", ["soundcloud", "YouTube"])
 def test_recording_app_with_no_other_signal_asks(app):
     est = estimate_set_date(TagContext(NOW, source="app_audio", source_app=app))

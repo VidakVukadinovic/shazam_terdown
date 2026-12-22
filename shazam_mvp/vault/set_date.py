@@ -1,7 +1,6 @@
 """F10: estimate when a set was played, so expiry counts from the set, not the save.
 
-Audio alone can't say when a set was played. The spec combines four signals,
-checked in this order:
+Audio alone can't say when a set was played. The spec combines four signals:
 
 1. The user's answer. "Live" dates the set to the tag. "Recording" says it's
    old but not how old, so the date comes from signal 2.
@@ -12,6 +11,12 @@ checked in this order:
    SoundCloud or YouTube audio means a recording.
 4. When anyone first saved this ID. If another user saved it over 12 months
    ago and it still isn't out, it's too old, whatever the other signals say.
+
+Live evidence (a "live" answer, or the mic at a live venue) is checked before
+the session tracks. The newest session track only puts a lower bound on when
+a recording was made, so old tracks date a recording. At a live venue the set
+is happening now: a DJ playing a classics set tonight still plays it tonight.
+The venue shortcut is skipped when the user answered "recording".
 
 When nothing dates the tag, the set date is the tag date and `needs_question`
 asks the UI to show "Live set or recording?".
@@ -93,6 +98,11 @@ def _from_tag(ctx: TagContext) -> SetDateEstimate:
     if ctx.user_answer == "live":
         return SetDateEstimate(tagged, "user_live")
 
+    # 3, live half: the mic at a live venue means the set is tonight, even if
+    # the DJ is playing old tracks. Checked before the session tracks.
+    if ctx.source == "mic" and ctx.venue_is_live and ctx.user_answer != "recording":
+        return SetDateEstimate(tagged, "live_venue")
+
     # 2. The other tracks in the session (future dates are ignored as bad data)
     released = [d for d in ctx.session_release_dates if d <= tagged]
     if released:
@@ -106,9 +116,7 @@ def _from_tag(ctx: TagContext) -> SetDateEstimate:
         # Already asked: it's a recording, but nothing says how old.
         return SetDateEstimate(tagged, "user_recording")
 
-    # 3. Where the audio comes from
-    if ctx.source == "mic" and ctx.venue_is_live:
-        return SetDateEstimate(tagged, "live_venue")
+    # 3, recording half: where the audio comes from
     if ctx.source == "app_audio" and (ctx.source_app or "").lower() in RECORDING_APPS:
         return SetDateEstimate(tagged, "recording_undated", needs_question=True)
 
