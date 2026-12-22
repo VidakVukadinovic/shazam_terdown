@@ -1,0 +1,55 @@
+# F04: Evaluation harness, so every number we quote is measured
+
+December 2026 · draft
+
+---
+
+## What: a repeatable benchmark for accuracy, false matches and latency
+
+A package, `shazam_mvp/eval/`, and a `shazam-mvp eval` command. Together they build a seeded dataset of generated songs, run query clips through the matcher and write the results to `eval/results/`. The same seed always gives the same accuracy numbers.
+
+## Why: we have no measured numbers, and later decisions depend on them
+
+- The README and CV may only quote measured numbers. Right now there are none.
+- `voting.py` says `MIN_ALIGNED = 25` and `MIN_LEAD = 2.0` were picked by hand and that "F04 re-tunes these properly". This is already visible: while scoping this spec, the full 30 s audio of generated song 14 scored 28 aligned hashes against song 6 (runner-up 14). That passes both thresholds, so `Catalog.add` rejected song 14 as a duplicate. The fixed `MIN_ALIGNED` doesn't grow with query length.
+- F05 (time to result) needs accuracy against clip length. F10 P1 (tempo tolerance) needs a baseline to beat.
+
+## Questions it answers
+
+1. **Accuracy by clip length × noise.** Lengths 1, 2, 3, 5, 8 and 10 s, crossed with clean, 20, 10, 5, 0 and −5 dB SNR. The catalog is generated songs, and each query starts at a random offset.
+2. **False-match rate.** Queries from songs *not* in the catalog that still return a song. A wrong answer is worse than "no match" for a music-ID product, so this is always reported next to accuracy and never folded into it. Known queries are split into correct, wrong song and no match.
+3. **Score distributions and threshold trade-off.** Top-score histograms for known vs unknown queries, plus a sweep of `MIN_ALIGNED` × `MIN_LEAD` showing accuracy against false-match rate. `pick()` only reads the top two candidates, so the runner records the top track, top score and runner-up score per query, and the sweep re-applies thresholds without re-running lookups. **Changing the defaults is a product decision Vido makes after seeing the data. The harness never changes them.**
+4. **Latency, as separate numbers.** These are never summed into one figure. Today matching takes milliseconds while a CLI call takes 2–4 s, mostly startup, so mixing them would mislead.
+   - fingerprinting time per query (median, p95)
+   - lookup + voting time per query (median, p95)
+   - cold start of a CLI process (Python + numpy/scipy import), measured as subprocess wall time
+5. **Catalog size.** Lookup latency and accuracy at 10, 100 and 300 songs, with 5 s clips at 10 dB.
+
+## How
+
+- **`eval/dataset.py`:** the catalog is seeds 0..N−1 (30 s songs). Unknown songs come from a disjoint range (10 000+). Queries take a random start, a given length and noise via `synth.add_noise`, with a separate noise seed per query. Everything derives from one master seed. If a catalog seed collides with an earlier one (as song 14 did), the builder skips it, takes the next seed and records the skip in the results.
+- **`eval/accuracy.py`:** per-query rows, aggregated per grid cell.
+- **`eval/latency.py`, `eval/report.py`:** timing, plus a CSV and generated markdown writer.
+- **CLI:** `shazam-mvp eval --quick` runs a tiny grid for CI and tests. `shazam-mvp eval` runs the full grid. Output goes to `eval/results/<run>/`: `queries.csv`, `cells.csv`, `sweep.csv`, `latency.csv` and `report.md`.
+- **Run stamp:** every run records git commit (and dirty flag), date, Python, numpy and scipy versions, CPU, master seed and grid.
+- **Charts (optional):** matplotlib in an optional `[eval]` extra, never a core dependency. Core stays numpy + scipy.
+
+**Honesty note.** Generated audio is easier than real music: clean synthetic tones, no reverb, no mastering. Every number is labelled **"on generated audio"** until the real-recording check (planned 27 Dec). Real audio stays out of git, with a manifest listing each source URL and licence.
+
+## Hypotheses (to confirm or reject, not results)
+
+- **H1:** 5 s clips at 10 dB SNR are identified ≥ 95% of the time, with < 1% false matches on unknown songs.
+- **H2:** Accuracy falls below 50% for 1 s clips at 0 dB or worse. The score needs more hashes than a 1 s noisy clip yields.
+- **H3:** Lookup + voting time grows with catalog size but stays under 50 ms (median) at 300 songs. Cold start is over 10× the match time.
+
+## Acceptance criteria
+
+- The same master seed gives identical accuracy, false-match and sweep numbers on a rerun. Timings are allowed to differ.
+- `--quick` runs in under 30 s and is covered by a test.
+- The full run finishes in under 15 minutes on Vido's laptop. If it doesn't, the grid is shrunk and this spec says how. Full-run time: to be measured.
+- Known and unknown queries are reported separately. A known query counts as correct only when the predicted track is the source song.
+- The README quotes only numbers that appear in a committed `eval/results/` file, labelled "on generated audio".
+
+## Out of scope
+
+Real recordings (the 27 Dec check), tempo and pitch shift, and changing the matching defaults.
