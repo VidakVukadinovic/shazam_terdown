@@ -65,8 +65,11 @@ def _rate(k: int, n: int) -> float | None:
 def aggregate(rows: list[dict]) -> list[dict]:
     """One row per (clip length, SNR, query kind), with counts and rates.
 
-    Known: accuracy, wrong-match and no-match rates. Unknown and hard-unknown:
-    false-match and no-match rates. Rates that don't apply are None.
+    Known: accuracy, wrong-match and no-match rates. Unknown: false-match and
+    no-match rates, plus how many different songs false-matched (false matches
+    cluster on a few look-alike songs). Hard-unknown: counts only, every rate
+    None, because the set is too small for percentages. Rates that don't apply
+    are None.
     """
     groups: dict[tuple, list[dict]] = defaultdict(list)
     for r in rows:
@@ -76,6 +79,7 @@ def aggregate(rows: list[dict]) -> list[dict]:
         n = len(rs)
         count = {o: sum(r["outcome"] == o for r in rs) for o in (CORRECT, WRONG, NO_MATCH, FALSE_MATCH)}
         known = kind == KNOWN
+        rates = kind != HARD_UNKNOWN
         out.append({
             "length_s": length,
             "snr": snr,
@@ -86,10 +90,11 @@ def aggregate(rows: list[dict]) -> list[dict]:
             "n_wrong_match": count[WRONG],
             "n_no_match": count[NO_MATCH],
             "n_false_match": count[FALSE_MATCH],
+            "n_songs_false_match": None if known else len({r["seed"] for r in rs if r["outcome"] == FALSE_MATCH}),
             "accuracy": _rate(count[CORRECT], n) if known else None,
             "wrong_match_rate": _rate(count[WRONG], n) if known else None,
-            "no_match_rate": _rate(count[NO_MATCH], n),
-            "false_match_rate": None if known else _rate(count[FALSE_MATCH], n),
+            "no_match_rate": _rate(count[NO_MATCH], n) if rates else None,
+            "false_match_rate": _rate(count[FALSE_MATCH], n) if rates and not known else None,
         })
     kind_order = {KNOWN: 0, UNKNOWN: 1, HARD_UNKNOWN: 2}
     out.sort(key=lambda c: (c["length_s"], _snr_order(c["snr"]), kind_order[c["kind"]]))
@@ -104,3 +109,17 @@ def _snr_order(label: str) -> float:
 def format_rate(k: int, n: int) -> str:
     """A rate with its count, e.g. '0.3% (1/300)'."""
     return f"{100 * k / n:.1f}% ({k}/{n})" if n else "n/a (0/0)"
+
+
+def format_false_match(cell: dict) -> str:
+    """An unknown cell's false matches, e.g. '1.0% (3/300 queries, 1/100 songs)'.
+
+    Hard-unknown cells get counts only: '4/10 queries, 1/1 songs'.
+    """
+    k, n = cell["n_false_match"], cell["n_queries"]
+    counts = f"{k}/{n} queries, {cell['n_songs_false_match']}/{cell['n_songs']} songs"
+    if cell["kind"] == HARD_UNKNOWN:
+        return counts
+    if cell["kind"] != UNKNOWN:
+        raise ValueError("false matches apply to unknown and hard-unknown queries only")
+    return f"{100 * k / n:.1f}% ({counts})" if n else f"n/a ({counts})"

@@ -3,7 +3,15 @@ import time
 import pytest
 
 from shazam_mvp.engine import Matcher
-from shazam_mvp.eval.accuracy import CORRECT, FALSE_MATCH, aggregate, format_rate, run_queries
+from shazam_mvp.eval.accuracy import (
+    CORRECT,
+    FALSE_MATCH,
+    NO_MATCH,
+    aggregate,
+    format_false_match,
+    format_rate,
+    run_queries,
+)
 from shazam_mvp.eval.dataset import (
     HARD_UNKNOWN,
     KNOWN,
@@ -117,6 +125,33 @@ def test_known_queries_only_come_from_the_catalog():
     qs = plan_queries([Cell(3, 5.0, n_known=6, n_unknown=6, n_hard=2)], [0, 1, 2], [10_000], [], 1)
     assert {q.kind for q in qs} == {KNOWN, UNKNOWN}  # no hard pool, so no hard queries
     assert {q.seed for q in qs if q.kind == KNOWN} == {0, 1, 2}
+
+
+def _row(kind, seed, outcome):
+    return {"length_s": 5, "snr": "10 dB", "kind": kind, "seed": seed, "outcome": outcome,
+            "correct": outcome == CORRECT}
+
+
+def test_false_matches_report_distinct_songs():
+    # 300 queries over 100 songs; one look-alike song false-matches 3 times.
+    rows = [_row(UNKNOWN, 10_000 + i % 100, NO_MATCH) for i in range(297)]
+    rows += [_row(UNKNOWN, 10_007, FALSE_MATCH)] * 3
+    rows += [_row(KNOWN, 1, CORRECT)]
+    known, unknown = aggregate(rows)
+    assert (unknown["n_false_match"], unknown["n_songs_false_match"], unknown["n_songs"]) == (3, 1, 100)
+    assert unknown["false_match_rate"] == pytest.approx(0.01)
+    assert format_false_match(unknown) == "1.0% (3/300 queries, 1/100 songs)"
+    assert known["n_songs_false_match"] is None
+    with pytest.raises(ValueError):
+        format_false_match(known)
+
+
+def test_hard_unknowns_are_counts_only():
+    rows = [_row(HARD_UNKNOWN, 14, FALSE_MATCH)] * 4 + [_row(HARD_UNKNOWN, 14, NO_MATCH)] * 6
+    (cell,) = aggregate(rows)
+    assert cell["false_match_rate"] is None and cell["no_match_rate"] is None
+    assert (cell["n_false_match"], cell["n_no_match"], cell["n_songs_false_match"]) == (4, 6, 1)
+    assert format_false_match(cell) == "4/10 queries, 1/1 songs"
 
 
 def test_format_rate_shows_the_count():
