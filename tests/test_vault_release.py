@@ -89,6 +89,22 @@ def test_two_users_who_saved_the_same_id_are_both_notified(env, unreleased, id_c
     assert vault.store.index.count() == 0
 
 
+def test_one_user_who_saved_the_same_id_twice_gets_one_notification(env, unreleased, id_clip_fp):
+    """Two tags of the same track in one set: both found, one notification, from the earlier save."""
+    catalog, vault, _ = env
+    user = vault.add_user()
+    first = vault.save(user.id, id_clip_fp, live())
+    clip = synth.add_noise(synth.clip(unreleased[200], 21.0, 5.0), snr_db=5, seed=3)
+    second = vault.save(user.id, fingerprint(clip), live(tagged_at=TAGGED + timedelta(minutes=40)))
+
+    _, notes = add_release(catalog, vault, "Night Drive", "Nora", unreleased[200])
+    assert vault.store.get_item(first).status == "found"
+    assert vault.store.get_item(second).status == "found"
+    assert [(n.user_id, n.item_id) for n in notes] == [(user.id, first)]
+    assert vault.store.notifications_for_user(user.id) == notes
+    assert vault.store.index.count() == 0
+
+
 def test_unrelated_release_marks_nothing_found(env, songs, unreleased, id_clip_fp):
     catalog, vault, _ = env
     user = vault.add_user()

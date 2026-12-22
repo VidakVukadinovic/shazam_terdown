@@ -227,16 +227,23 @@ class VaultService:
     def on_release(self, track: Track, fp: Fingerprint) -> list[Notification]:
         """Check a new catalog track against every saved fingerprint, once.
 
-        Each matching item is marked found, leaves the vault index, and its
-        owner gets a notification (unless they turned the vault off).
+        Each matching item is marked found and leaves the vault index. Each
+        owner gets one notification per release (unless they turned the vault
+        off), even if they saved the same ID several times, e.g. two tags of
+        one track in a set. The text uses their earliest save.
         """
         now = self.clock()
-        out = []
+        earliest: dict[int, VaultItem] = {}
         for item in self._matching_items(fp):
             if item.status != "looking":
                 continue
             self.store.mark_found(item.id, track.id, now)
-            user = self.store.get_user(item.user_id)
+            first = earliest.get(item.user_id)
+            if first is None or (item.tagged_at, item.id) < (first.tagged_at, first.id):
+                earliest[item.user_id] = item
+        out = []
+        for user_id, item in sorted(earliest.items()):
+            user = self.store.get_user(user_id)
             if not user.vault_enabled:
                 continue
             out.append(
