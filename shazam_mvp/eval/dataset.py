@@ -77,27 +77,32 @@ class CatalogBuilder:
     _next_seed: int = 0
 
     def grow_to(self, n_songs: int) -> None:
+        """Add the next seeds until the catalog holds n_songs songs."""
         while len(self.catalog_seeds) < n_songs:
-            seed = self._next_seed
+            self.add_seed(self._next_seed)
             self._next_seed += 1
-            if seed >= UNKNOWN_SEED_START:
-                raise ValueError("catalog seeds ran into the unknown range")
-            fp = fingerprint(song(seed, self.song_seconds))
-            try:
-                track = self.catalog.add(f"Song {seed}", "Generated", fp=fp)
-            except DuplicateTrackError as e:
-                cands = score_candidates(*self.catalog.index.lookup(fp))
-                self.collisions.append(
-                    Collision(
-                        seed,
-                        self.seed_of_track[e.existing.id],
-                        cands[0].score,
-                        cands[1].score if len(cands) > 1 else 0,
-                    )
+
+    def add_seed(self, seed: int) -> bool:
+        """Add one song; False (and a Collision recorded) if it's a duplicate."""
+        if seed >= UNKNOWN_SEED_START:
+            raise ValueError("catalog seeds ran into the unknown range")
+        fp = fingerprint(song(seed, self.song_seconds))
+        try:
+            track = self.catalog.add(f"Song {seed}", "Generated", fp=fp)
+        except DuplicateTrackError as e:
+            cands = score_candidates(*self.catalog.index.lookup(fp))
+            self.collisions.append(
+                Collision(
+                    seed,
+                    self.seed_of_track[e.existing.id],
+                    cands[0].score,
+                    cands[1].score if len(cands) > 1 else 0,
                 )
-                continue
-            self.seed_of_track[track.id] = seed
-            self.catalog_seeds.append(seed)
+            )
+            return False
+        self.seed_of_track[track.id] = seed
+        self.catalog_seeds.append(seed)
+        return True
 
     @property
     def hard_unknown_seeds(self) -> list[int]:

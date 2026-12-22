@@ -1,0 +1,124 @@
+import time
+
+import pytest
+
+from shazam_mvp.engine import Matcher
+from shazam_mvp.eval.accuracy import CORRECT, FALSE_MATCH, aggregate, format_rate, run_queries
+from shazam_mvp.eval.dataset import (
+    HARD_UNKNOWN,
+    KNOWN,
+    UNKNOWN,
+    UNKNOWN_SEED_START,
+    CatalogBuilder,
+    Cell,
+    grid,
+    plan_queries,
+    render,
+    unknown_seeds,
+)
+
+N_SONGS = 5
+TINY = grid([2, 5], [None, 0.0], n_known=4, n_unknown=4)
+
+
+def run_tiny(master_seed: int = 7):
+    b = CatalogBuilder()
+    b.grow_to(N_SONGS)
+    qs = plan_queries(TINY, b.catalog_seeds, unknown_seeds(4), b.hard_unknown_seeds, master_seed)
+    return b, qs, run_queries(Matcher(b.catalog), b.seed_of_track, qs)
+
+
+@pytest.fixture(scope="module")
+def tiny():
+    start = time.perf_counter()
+    result = run_tiny()
+    return result, time.perf_counter() - start
+
+
+def test_tiny_grid_runs_in_a_few_seconds(tiny):
+    (_, qs, rows), seconds = tiny
+    assert len(rows) == len(qs) == 4 * 8
+    assert seconds < 15
+
+
+def test_same_seed_gives_identical_rows(tiny):
+    (_, _, rows), _ = tiny
+    _, _, again = run_tiny()
+    assert again == rows
+
+
+def test_different_master_seed_gives_different_queries(tiny):
+    (b, qs, _), _ = tiny
+    other = plan_queries(TINY, b.catalog_seeds, unknown_seeds(4), [], master_seed=8)
+    assert other != qs
+
+
+def test_clean_10s_known_clips_are_all_correct(tiny):
+    (b, _, _), _ = tiny
+    qs = plan_queries([Cell(10, None, n_known=10)], b.catalog_seeds, [], [], 3)
+    rows = run_queries(Matcher(b.catalog), b.seed_of_track, qs)
+    assert {r["seed"] for r in rows} == set(b.catalog_seeds)
+    assert all(r["outcome"] == CORRECT for r in rows)
+
+
+def test_unknown_songs_never_count_as_correct(tiny):
+    (_, _, rows), _ = tiny
+    unknown = [r for r in rows if r["kind"] == UNKNOWN]
+    assert unknown and not any(r["correct"] for r in unknown)
+    assert all(r["seed"] >= UNKNOWN_SEED_START for r in unknown)
+    for cell in aggregate(rows):
+        if cell["kind"] == UNKNOWN:
+            assert cell["accuracy"] is None and cell["n_correct"] == 0
+            assert cell["n_false_match"] + cell["n_no_match"] == cell["n_queries"]
+
+
+def test_harness_prediction_equals_matcher(tiny):
+    (b, qs, rows), _ = tiny
+    m = Matcher(b.catalog)
+    for q, r in zip(qs, rows):
+        match = m.identify(render(q))
+        assert (b.seed_of_track[match.track.id] if match else None) == r["predicted_seed"]
+
+
+def test_aggregate_counts_add_up(tiny):
+    (_, _, rows), _ = tiny
+    cells = aggregate(rows)
+    assert len(cells) == 4 * 2  # 4 grid cells x known/unknown
+    assert sum(c["n_queries"] for c in cells) == len(rows)
+    for c in cells:
+        assert c["n_correct"] + c["n_wrong_match"] + c["n_no_match"] + c["n_false_match"] == c["n_queries"]
+
+
+def test_colliding_seed_is_skipped_recorded_and_becomes_hard_unknown():
+    # Seeds 6 and 14 collide on full 30 s audio (found while scoping F04).
+    b = CatalogBuilder()
+    assert b.add_seed(6)
+    assert not b.add_seed(14)
+    (c,) = b.collisions
+    assert (c.seed, c.matched_seed) == (14, 6)
+    assert c.top_score >= 25 and c.runner_up_score < c.top_score
+    assert b.catalog_seeds == [6] and b.hard_unknown_seeds == [14]
+
+    qs = plan_queries([Cell(30, None, n_unknown=0, n_hard=1)], b.catalog_seeds, [], b.hard_unknown_seeds, 0)
+    (row,) = run_queries(Matcher(b.catalog), b.seed_of_track, qs)
+    assert row["kind"] == HARD_UNKNOWN and row["outcome"] == FALSE_MATCH and not row["correct"]
+
+
+def test_queries_spread_over_as_many_songs_as_possible():
+    pool = unknown_seeds(100)
+    qs = plan_queries([Cell(5, 10.0, n_unknown=300)], [], pool, [], 0)
+    assert len(qs) == 300
+    assert len({q.seed for q in qs}) == 100
+    assert all(0 <= q.start_s <= 25 for q in qs)
+    assert len({q.noise_seed for q in qs}) == 300
+
+
+def test_known_queries_only_come_from_the_catalog():
+    qs = plan_queries([Cell(3, 5.0, n_known=6, n_unknown=6, n_hard=2)], [0, 1, 2], [10_000], [], 1)
+    assert {q.kind for q in qs} == {KNOWN, UNKNOWN}  # no hard pool, so no hard queries
+    assert {q.seed for q in qs if q.kind == KNOWN} == {0, 1, 2}
+
+
+def test_format_rate_shows_the_count():
+    assert format_rate(1, 300) == "0.3% (1/300)"
+    assert format_rate(0, 0) == "n/a (0/0)"
