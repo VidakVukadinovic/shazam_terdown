@@ -18,16 +18,18 @@ A package, `shazam_mvp/eval/`, and a `shazam-mvp eval` command. Together they bu
 
 1. **Accuracy by clip length × noise.** Lengths 1, 2, 3, 5, 8 and 10 s, crossed with clean, 20, 10, 5, 0 and −5 dB SNR. The catalog is generated songs, and each query starts at a random offset.
 2. **False-match rate.** Queries from songs *not* in the catalog that still return a song. A wrong answer is worse than "no match" for a music-ID product, so this is always reported next to accuracy and never folded into it. Known queries are split into correct, wrong song and no match.
-   - **Hard unknowns.** Seeds skipped from the catalog because they collided with a catalog song are queried as their own set. Their false-match rate is reported on its own and never mixed into the main one.
+   - **Hard unknowns.** Seeds skipped from the catalog because they collided with a catalog song are queried as their own set. Their results are reported on their own and never mixed into the main false-match rate. The set is small, so it's shown as counts only, never as percentages (e.g. "4/10 queries, 1/1 songs false-matched").
    - **Long queries.** `MIN_ALIGNED` doesn't grow with query length, so unknown and hard-unknown songs are also queried as full 30 s clean clips. False matches are reported by clip length.
-3. **Score distributions and threshold trade-off.** Top-score histograms for known vs unknown queries, plus a sweep of `MIN_ALIGNED` × `MIN_LEAD` showing accuracy against false-match rate. `pick()` only reads the top two candidates, so the runner records the top track, top score and runner-up score per query, and the sweep re-applies thresholds without re-running lookups. **Changing the defaults is a product decision Vido makes after seeing the data. The harness never changes them.**
+3. **Score distributions and threshold trade-off.** Top-score histograms for known vs unknown queries, plus a sweep of `MIN_ALIGNED` × `MIN_LEAD` showing accuracy against false-match rate. `pick()` only reads the top two candidates, so the runner records the top track, top score and runner-up score per query, and the sweep re-applies thresholds without re-running lookups. **Changing the defaults is a product decision Vido makes after seeing the data. The harness never changes them.** One possible matcher change is a `MIN_ALIGNED` that grows with query length. It will be decided after the sweep and the 27 Dec real-recording check, and isn't part of F04.
 4. **Latency, as separate numbers.** These are never summed into one figure. Today matching takes milliseconds while a CLI call takes 2–4 s, mostly startup, so mixing them would mislead.
    - fingerprinting time per query (median, p95)
    - lookup + voting time per query (median, p95)
    - cold start of a CLI process (Python + numpy/scipy import), measured as subprocess wall time
+
+   Fingerprinting and lookup + voting are timed on audio that's already rendered. Clip generation (synthesis, cutting, noise) is never part of a timing.
 5. **Catalog size.** Lookup latency and accuracy at 10, 100 and 300 songs, with 5 s clips at 10 dB. The catalog is built incrementally (10, then up to 100, then up to 300), so the 300-song build is paid for only once.
 
-**Sample size.** "Under 1% false matches" can't be shown with a few dozen queries. The 5 s / 10 dB cell gets at least 300 unknown queries from at least 100 different songs, and at least 200 known queries. Other cells can use fewer. Every rate is shown next to its query count (e.g. `0.3% (1/300)`).
+**Sample size.** "Under 1% false matches" can't be shown with a few dozen queries. The 5 s / 10 dB cell gets at least 300 unknown queries from at least 100 different songs, and at least 200 known queries. Other cells can use fewer. Every rate is shown next to its query count (e.g. `0.3% (1/300)`). False matches tend to cluster on a few songs that resemble a catalog song, so each false-match rate also shows how many different songs false-matched (e.g. `1.0% (3/300 queries, 1/100 songs)`).
 
 ## How
 
@@ -43,6 +45,8 @@ A package, `shazam_mvp/eval/`, and a `shazam-mvp eval` command. Together they bu
 
 ## Hypotheses (to confirm or reject, not results)
 
+These stay as written whatever the data shows. A rejected hypothesis is reported as rejected, not reworded.
+
 - **H1:** 5 s clips at 10 dB SNR are identified ≥ 95% of the time, with < 1% false matches on unknown songs.
 - **H2:** Accuracy falls below 50% for 1 s clips at 0 dB or worse. The score needs more hashes than a 1 s noisy clip yields.
 - **H3:** Lookup + voting time grows with catalog size but stays under 50 ms (median) at 300 songs. Cold start is over 10× the match time.
@@ -52,7 +56,8 @@ A package, `shazam_mvp/eval/`, and a `shazam-mvp eval` command. Together they bu
 - The same master seed gives identical accuracy, false-match and sweep numbers on a rerun. Timings are allowed to differ.
 - `--preset quick` runs in under 30 s and is covered by a test.
 - `--preset full` finishes in under 15 minutes on Vido's laptop. If it doesn't, queries outside the 5 s / 10 dB cell are cut and this spec says how. Full-run time: to be measured.
-- The 5 s / 10 dB cell has at least 300 unknown queries from at least 100 songs and at least 200 known queries. Every rate is shown with its query count.
+- The 5 s / 10 dB cell has at least 300 unknown queries from at least 100 songs and at least 200 known queries. Every rate is shown with its query count, and every false-match rate also with its distinct-song count. Hard-unknown results are counts only.
+- Latency numbers never include clip generation.
 - Known, unknown and hard-unknown queries are reported separately. A known query counts as correct only when the predicted track is the source song.
 - The README quotes only numbers that appear in a committed `eval/results/` file, labelled "on generated audio".
 
