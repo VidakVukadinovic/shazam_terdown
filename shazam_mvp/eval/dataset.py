@@ -171,6 +171,11 @@ def plan_queries(
     return queries
 
 
+def derive_seed(master_seed: int, *parts: int) -> int:
+    """A seed for one part of a run (e.g. scaling at 100 songs), fixed by the master seed."""
+    return int(np.random.SeedSequence([master_seed, *parts]).generate_state(1)[0])
+
+
 def render(q: Query, song_seconds: float = SONG_SECONDS) -> np.ndarray:
     """The query's audio: a clip of its song, with noise unless clean."""
     c = synth.clip(song(q.seed, song_seconds), q.start_s, q.length_s)

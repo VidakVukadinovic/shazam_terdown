@@ -26,6 +26,7 @@ from shazam_mvp.eval.dataset import (
     unknown_seeds,
 )
 from shazam_mvp.eval.latency import summarize, time_queries
+from shazam_mvp.eval.scaling import run_scaling
 from shazam_mvp.eval.thresholds import outcome_at, score_histogram, score_summary, sweep
 
 N_SONGS = 5
@@ -233,8 +234,7 @@ def test_score_distribution_by_kind(tiny):
 # Latency
 
 
-def test_latency_rows_are_positive_and_never_summed(tiny, tmp_path):
-    (b, _, _), _ = tiny
+def test_latency_rows_are_positive_and_never_summed(tmp_path):
     disk = CatalogBuilder.on_disk(tmp_path / "catalog.db")
     disk.grow_to(3)
     qs = plan_queries(grid([2, 5], [10.0], n_known=4, n_unknown=0), disk.catalog_seeds, [], [], 5)
@@ -248,3 +248,25 @@ def test_latency_rows_are_positive_and_never_summed(tiny, tmp_path):
         assert r["n_queries"] == 4 and r["catalog_hashes"] > 0
         assert all(v > 0 for k, v in r.items() if k.endswith(("_median", "_p95")))
         assert not any("total" in k for k in r)
+
+
+# Catalog-size scaling
+
+
+def test_scaling_grows_one_catalog_and_reports_counts(tmp_path):
+    def run(db):
+        return run_scaling([3, 6], unknown_seeds(4), 1, db, n_known=6, n_unknown=4, n_hard=2, warmup=1)
+
+    rows = run(tmp_path / "a.db")
+    small, big = rows
+    assert (small["catalog_songs"], big["catalog_songs"]) == (3, 6)
+    assert (small["songs_added"], big["songs_added"]) == (3, 3)  # incremental, not rebuilt
+    assert big["catalog_hashes"] > small["catalog_hashes"] > 0
+    for r in rows:
+        assert (r["n_known"], r["n_unknown"], r["n_unknown_songs"]) == (6, 4, 4)
+        assert r["n_timed"] == 6 and 0 < r["match_ms_median"] <= r["match_ms_p95"]
+        assert r["build_s_per_song"] > 0 and r["n_songs_false_match"] <= r["n_false_match"]
+        assert not any(k.startswith("hard") and k.endswith("rate") for k in r)
+
+    accuracy_fields = lambda rs: [{k: v for k, v in r.items() if not k.endswith(("_ms_median", "_ms_p95", "_per_song"))} for r in rs]
+    assert accuracy_fields(run(tmp_path / "b.db")) == accuracy_fields(rows)
