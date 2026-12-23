@@ -25,6 +25,7 @@ from shazam_mvp.eval.dataset import (
     render,
     unknown_seeds,
 )
+from shazam_mvp.eval.thresholds import outcome_at, score_histogram, score_summary, sweep
 
 N_SONGS = 5
 TINY = grid([2, 5], [None, 0.0], n_known=4, n_unknown=4)
@@ -172,3 +173,57 @@ def test_false_matches_by_clip_length_pool_all_noise_levels():
 def test_format_rate_shows_the_count():
     assert format_rate(1, 300) == "0.3% (1/300)"
     assert format_rate(0, 0) == "n/a (0/0)"
+
+
+# Threshold sweep
+
+
+def test_sweep_at_the_defaults_reproduces_the_accuracy_grid(tiny):
+    (_, _, rows), _ = tiny
+    grid_cells = {(c["length_s"], c["snr"], c["kind"]): c for c in aggregate(rows)}
+    defaults = [s for s in sweep(rows) if s["is_default"]]
+    assert len(defaults) == 4  # one per grid cell
+    for s in defaults:
+        known = grid_cells[(s["length_s"], s["snr"], KNOWN)]
+        unknown = grid_cells[(s["length_s"], s["snr"], UNKNOWN)]
+        assert (s["n_known"], s["n_correct"], s["accuracy"]) == (
+            known["n_queries"], known["n_correct"], known["accuracy"]
+        )
+        assert (s["n_unknown"], s["n_false_match"], s["n_songs_false_match"]) == (
+            unknown["n_queries"], unknown["n_false_match"], unknown["n_songs_false_match"]
+        )
+
+
+def test_sweep_outcomes_match_the_recorded_outcome_at_the_defaults(tiny):
+    (_, _, rows), _ = tiny
+    assert all(outcome_at(r, 25, 2.0) == r["outcome"] for r in rows)
+
+
+def test_sweep_is_monotonic_in_min_aligned(tiny):
+    (_, _, rows), _ = tiny
+    for length, snr in {(r["length_s"], r["snr"]) for r in rows}:
+        accs = [s["n_correct"] for s in sweep(rows, leads=(2.0,)) if (s["length_s"], s["snr"]) == (length, snr)]
+        assert accs == sorted(accs, reverse=True)
+
+
+def test_sweep_keeps_hard_unknowns_as_counts_only():
+    rows = [
+        {**_row(HARD_UNKNOWN, 14, FALSE_MATCH), "top_seed": 6, "top_score": 28, "runner_up_score": 14},
+        {**_row(UNKNOWN, 10_001, NO_MATCH), "top_seed": 3, "top_score": 12, "runner_up_score": 9},
+    ]
+    for s in sweep(rows, aligned=(25, 30), leads=(2.0,)):
+        assert not any(k.startswith("hard") and k.endswith("rate") for k in s)
+        assert s["n_hard"] == 1 and s["n_unknown"] == 1
+    at25, at30 = sweep(rows, aligned=(25, 30), leads=(2.0,))
+    assert (at25["n_hard_false_match"], at30["n_hard_false_match"]) == (1, 0)
+
+
+def test_score_distribution_by_kind(tiny):
+    (_, _, rows), _ = tiny
+    hist = score_histogram(rows)
+    for length in (2, 5):
+        for kind in (KNOWN, UNKNOWN):
+            n = sum(h["n_queries"] for h in hist if (h["length_s"], h["kind"]) == (length, kind))
+            assert n == sum(1 for r in rows if (r["length_s"], r["kind"]) == (length, kind))
+    summary = {(s["length_s"], s["kind"]): s for s in score_summary(rows)}
+    assert summary[(5, KNOWN)]["min"] > summary[(5, UNKNOWN)]["median"]
