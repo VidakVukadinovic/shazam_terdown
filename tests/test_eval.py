@@ -1,8 +1,10 @@
+import json
 import time
 from dataclasses import replace
 
 import pytest
 
+from shazam_mvp.cli import main as cli_main
 from shazam_mvp.engine import Matcher
 from shazam_mvp.eval.accuracy import (
     CORRECT,
@@ -27,6 +29,7 @@ from shazam_mvp.eval.dataset import (
     unknown_seeds,
 )
 from shazam_mvp.eval.latency import summarize, time_queries
+from shazam_mvp.eval.report import CSV_PARTS, read_csv, render_report
 from shazam_mvp.eval.runner import PRESETS
 from shazam_mvp.eval.scaling import run_scaling
 from shazam_mvp.eval.thresholds import outcome_at, score_histogram, score_summary, sweep
@@ -294,3 +297,94 @@ def test_a_headline_cell_below_the_floor_is_refused():
         replace(PRESETS["full"], headline=Cell(5, 10, 200, 299, 20))
     with pytest.raises(ValueError, match="headline"):
         replace(PRESETS["full"], unknown_songs=99)
+
+
+# End to end: the quick preset through the CLI
+
+OUTPUT_FILES = {f"{p}.csv" for p in CSV_PARTS} | {"meta.json", "report.md"}
+
+
+@pytest.fixture(scope="module")
+def quick_run(tmp_path_factory):
+    out = tmp_path_factory.mktemp("quick")
+    start = time.perf_counter()
+    code = cli_main(["eval", "--preset", "quick", "--out", str(out)])
+    return code, out, time.perf_counter() - start
+
+
+def test_cli_quick_preset_runs_end_to_end_under_30s(quick_run):
+    code, out, seconds = quick_run
+    assert code == 0
+    assert seconds < 30
+    assert {p.name for p in out.iterdir()} == OUTPUT_FILES
+
+
+def test_meta_stamps_the_run(quick_run):
+    _, out, _ = quick_run
+    m = json.loads((out / "meta.json").read_text(encoding="utf-8"))
+    for key in ("git_commit", "git_dirty", "date", "preset", "master_seed", "python", "numpy", "scipy", "os", "cpu"):
+        assert key in m
+    assert m["preset"] == "quick" and m["master_seed"] == 0 and m["run_seconds"] > 0
+
+
+def test_hard_unknowns_stay_separate_and_are_counts_only(quick_run):
+    _, out, _ = quick_run
+    queries = read_csv(out / "queries.csv")
+    hard = [q for q in queries if q["kind"] == HARD_UNKNOWN]
+    assert hard and {q["seed"] for q in hard} == {14}  # 14 collided with 6
+    for c in read_csv(out / "cells.csv"):
+        same = [q for q in queries if q["length_s"] == c["length_s"] and c["snr"] in ("all", q["snr"])]
+        assert c["n_queries"] == sum(q["kind"] == c["kind"] for q in same)
+        if c["kind"] == HARD_UNKNOWN:
+            assert c["false_match_rate"] is None and c["no_match_rate"] is None
+    collisions = read_csv(out / "collisions.csv")
+    assert [(c["seed"], c["matched_seed"]) for c in collisions] == [(14, 6)]
+
+
+def test_every_rate_has_its_n_and_every_false_match_its_songs(quick_run):
+    _, out, _ = quick_run
+    for name in ("cells", "sweep", "scaling"):
+        rows = read_csv(out / f"{name}.csv")
+        assert rows
+        cols = set(rows[0])
+        assert not any(c.startswith(("hard", "n_hard")) and c.endswith("rate") for c in cols)
+        if name == "cells":
+            assert "n_queries" in cols
+            for r in rows:
+                if r["kind"] != KNOWN:
+                    assert r["n_songs_false_match"] is not None
+        else:
+            assert {"n_known", "n_unknown", "n_unknown_songs", "n_songs_false_match"} <= cols
+
+
+def test_sweep_at_the_defaults_matches_the_grid_in_the_files(quick_run):
+    _, out, _ = quick_run
+    cells = {(c["length_s"], c["snr"], c["kind"]): c for c in read_csv(out / "cells.csv")}
+    defaults = [s for s in read_csv(out / "sweep.csv") if s["is_default"]]
+    assert defaults
+    for s in defaults:
+        known = cells.get((s["length_s"], s["snr"], KNOWN))
+        if known:
+            assert (s["n_known"], s["n_correct"]) == (known["n_queries"], known["n_correct"])
+        unknown = cells[(s["length_s"], s["snr"], UNKNOWN)]
+        assert (s["n_false_match"], s["n_songs_false_match"]) == (
+            unknown["n_false_match"], unknown["n_songs_false_match"]
+        )
+
+
+def test_timings_are_positive_and_the_report_never_adds_them_up(quick_run):
+    _, out, _ = quick_run
+    for r in read_csv(out / "latency.csv"):
+        assert all(r[k] > 0 for k in r if k.endswith(("_median", "_p95")))
+    cold = read_csv(out / "cold_start.csv")
+    assert len(cold) == 4 and all(r["median_s"] > 0 for r in cold)
+    report = (out / "report.md").read_text(encoding="utf-8")
+    assert "on generated audio" in report.splitlines()[0]
+    assert "total" not in report.lower()
+    hard_lines = [l for l in report.splitlines() if "queries" in l and "%" not in l]
+    assert hard_lines  # hard-unknown counts are in the report, without a percentage
+
+
+def test_report_can_be_rebuilt_from_the_files(quick_run):
+    _, out, _ = quick_run
+    assert render_report(out) == (out / "report.md").read_text(encoding="utf-8")

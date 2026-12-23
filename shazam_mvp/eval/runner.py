@@ -83,7 +83,7 @@ class Preset:
 PRESETS = {
     "quick": Preset(
         name="quick",
-        catalog_songs=5,
+        catalog_songs=15,  # reaches seed 14, which collides with 6: exercises hard unknowns
         unknown_songs=5,
         lengths=(2.0, 5.0),
         snrs=(None, 10.0),
