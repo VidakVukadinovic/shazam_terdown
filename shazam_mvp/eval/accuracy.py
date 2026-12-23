@@ -101,7 +101,18 @@ def aggregate(rows: list[dict]) -> list[dict]:
     return out
 
 
+def by_length(rows: list[dict]) -> list[dict]:
+    """aggregate() over all noise levels, one row per (clip length, kind).
+
+    MIN_ALIGNED doesn't grow with query length, so false matches are worth
+    reading by length. The SNR column says "all".
+    """
+    return aggregate([{**r, "snr": "all"} for r in rows])
+
+
 def _snr_order(label: str) -> float:
+    if label == "all":
+        return float("-inf")
     """Clean first, then from least to most noise (20 dB ... -5 dB)."""
     return float("-inf") if label == "clean" else -float(label.split()[0])
 

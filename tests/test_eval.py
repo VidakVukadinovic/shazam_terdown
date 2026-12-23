@@ -8,6 +8,7 @@ from shazam_mvp.eval.accuracy import (
     FALSE_MATCH,
     NO_MATCH,
     aggregate,
+    by_length,
     format_false_match,
     format_rate,
     run_queries,
@@ -152,6 +153,20 @@ def test_hard_unknowns_are_counts_only():
     assert cell["false_match_rate"] is None and cell["no_match_rate"] is None
     assert (cell["n_false_match"], cell["n_no_match"], cell["n_songs_false_match"]) == (4, 6, 1)
     assert format_false_match(cell) == "4/10 queries, 1/1 songs"
+
+
+def test_false_matches_by_clip_length_pool_all_noise_levels():
+    rows = [
+        {**_row(UNKNOWN, 10_001, FALSE_MATCH), "length_s": 30, "snr": "clean"},
+        {**_row(UNKNOWN, 10_002, NO_MATCH), "length_s": 30, "snr": "clean"},
+        {**_row(UNKNOWN, 10_001, FALSE_MATCH), "length_s": 5, "snr": "10 dB"},
+        {**_row(UNKNOWN, 10_003, NO_MATCH), "length_s": 5, "snr": "0 dB"},
+        {**_row(HARD_UNKNOWN, 14, FALSE_MATCH), "length_s": 30, "snr": "clean"},
+    ]
+    five, thirty, thirty_hard = by_length(rows)
+    assert (five["length_s"], five["snr"], five["n_queries"], five["n_false_match"]) == (5, "all", 2, 1)
+    assert format_false_match(thirty) == "50.0% (1/2 queries, 1/2 songs)"
+    assert format_false_match(thirty_hard) == "1/1 queries, 1/1 songs"
 
 
 def test_format_rate_shows_the_count():
