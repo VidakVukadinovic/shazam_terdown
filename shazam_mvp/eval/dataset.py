@@ -76,6 +76,11 @@ class CatalogBuilder:
     collisions: list[Collision] = field(default_factory=list)
     _next_seed: int = 0
 
+    @classmethod
+    def on_disk(cls, path, song_seconds: float = SONG_SECONDS) -> "CatalogBuilder":
+        """A builder whose catalog is an SQLite file, as the CLI uses (for timing)."""
+        return cls(song_seconds, Catalog(connect(str(path))))
+
     def grow_to(self, n_songs: int) -> None:
         """Add the next seeds until the catalog holds n_songs songs."""
         while len(self.catalog_seeds) < n_songs:

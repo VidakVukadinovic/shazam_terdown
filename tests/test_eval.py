@@ -25,6 +25,7 @@ from shazam_mvp.eval.dataset import (
     render,
     unknown_seeds,
 )
+from shazam_mvp.eval.latency import summarize, time_queries
 from shazam_mvp.eval.thresholds import outcome_at, score_histogram, score_summary, sweep
 
 N_SONGS = 5
@@ -227,3 +228,23 @@ def test_score_distribution_by_kind(tiny):
             assert n == sum(1 for r in rows if (r["length_s"], r["kind"]) == (length, kind))
     summary = {(s["length_s"], s["kind"]): s for s in score_summary(rows)}
     assert summary[(5, KNOWN)]["min"] > summary[(5, UNKNOWN)]["median"]
+
+
+# Latency
+
+
+def test_latency_rows_are_positive_and_never_summed(tiny, tmp_path):
+    (b, _, _), _ = tiny
+    disk = CatalogBuilder.on_disk(tmp_path / "catalog.db")
+    disk.grow_to(3)
+    qs = plan_queries(grid([2, 5], [10.0], n_known=4, n_unknown=0), disk.catalog_seeds, [], [], 5)
+    timings = time_queries(Matcher(disk.catalog), qs, warmup=2)
+    assert len(timings) == len(qs)
+    assert all(t["fingerprint_ms"] > 0 and t["match_ms"] > 0 for t in timings)
+    rows = summarize(timings, disk.catalog.index.count())
+    disk.catalog.conn.close()
+    assert [r["length_s"] for r in rows] == [2, 5]
+    for r in rows:
+        assert r["n_queries"] == 4 and r["catalog_hashes"] > 0
+        assert all(v > 0 for k, v in r.items() if k.endswith(("_median", "_p95")))
+        assert not any("total" in k for k in r)
