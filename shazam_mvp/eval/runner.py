@@ -95,7 +95,7 @@ PRESETS = {
         latency_per_length=4,
         warmup=1,
         cold_start_repeats=1,
-        scaling_sizes=(5, 10),
+        scaling_sizes=(5, 15),  # 5 on a separate catalog, 15 reuses the grid's
         scaling_known=6,
         scaling_unknown=5,
         scaling_hard=2,
@@ -148,6 +148,7 @@ def run(preset: Preset | str, master_seed: int = 0, progress=lambda msg: None) -
             res.catalog_songs = len(builder.catalog_seeds)
             res.catalog_hashes = builder.catalog.index.count()
             res.collisions = [asdict(c) for c in builder.collisions]
+        catalog_s_per_song = res.stage_seconds["catalog"] / max(res.catalog_songs, 1)
         try:
             matcher = Matcher(builder.catalog)
             with clock("accuracy"):
@@ -171,16 +172,18 @@ def run(preset: Preset | str, master_seed: int = 0, progress=lambda msg: None) -
                     derive_seed(master_seed, LATENCY_STREAM),
                 )
                 res.latency = summarize(time_queries(matcher, timed, p.warmup), res.catalog_hashes)
+            with clock("cold start"):
+                res.cold_start = cold_start(p.cold_start_repeats)
+            # Last, because it grows the grid's catalog: every grid result is in by now.
+            with clock("scaling"):
+                res.scaling = run_scaling(
+                    list(p.scaling_sizes), unknown_pool, master_seed, Path(tmp) / "scaling.db",
+                    p.headline.length_s, p.headline.snr_db,
+                    p.scaling_known, p.scaling_unknown, p.scaling_hard, p.warmup,
+                    base=builder, base_build_s_per_song=catalog_s_per_song,
+                )
         finally:
             builder.catalog.conn.close()
-        with clock("cold start"):
-            res.cold_start = cold_start(p.cold_start_repeats)
-        with clock("scaling"):
-            res.scaling = run_scaling(
-                list(p.scaling_sizes), unknown_pool, master_seed, Path(tmp) / "scaling.db",
-                p.headline.length_s, p.headline.snr_db,
-                p.scaling_known, p.scaling_unknown, p.scaling_hard, p.warmup,
-            )
     return res
 
 

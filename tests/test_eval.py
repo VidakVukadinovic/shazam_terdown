@@ -277,6 +277,27 @@ def test_scaling_grows_one_catalog_and_reports_counts(tmp_path):
     assert accuracy_fields(run(tmp_path / "b.db")) == accuracy_fields(rows)
 
 
+
+def test_scaling_reuses_a_base_catalog_without_changing_results(tmp_path):
+    args = ([3, 6, 9], unknown_seeds(4), 1)
+    kw = dict(n_known=6, n_unknown=4, n_hard=2, warmup=1)
+    fresh = run_scaling(*args, tmp_path / "fresh.db", **kw)
+
+    base = CatalogBuilder.on_disk(tmp_path / "grid.db")
+    base.grow_to(6)
+    reused = run_scaling(*args, tmp_path / "small.db", **kw, base=base, base_build_s_per_song=0.5)
+    assert len(base.catalog_seeds) == 9  # grown in place
+    base.catalog.conn.close()
+
+    assert [(r["catalog_songs"], r["catalog"], r["songs_added"]) for r in reused] == [
+        (3, "separate", 3), (6, "grid", 0), (9, "grid", 3)
+    ]
+    assert reused[1]["build_s_per_song"] == 0.5
+    timing = ("_ms_median", "_ms_p95", "_per_song")
+    same = lambda r: {k: v for k, v in r.items() if k not in ("catalog", "songs_added") and not k.endswith(timing)}
+    assert [same(r) for r in reused] == [same(r) for r in fresh]
+
+
 # Presets
 
 

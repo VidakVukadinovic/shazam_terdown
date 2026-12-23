@@ -222,10 +222,10 @@ def render_report(out_dir: str | Path) -> str:
     lines += ["", "## Catalog size", ""]
     if t["scaling"]:
         s0 = t["scaling"][0]
-        lines += [f"{_condition(s0['length_s'], s0['snr'])} clips, one catalog grown in steps.", ""]
+        lines += [f"Clips: {_condition(s0['length_s'], s0['snr'])}. \"grid\" rows reuse the accuracy grid's catalog, grown in place; \"separate\" rows use a small catalog of their own. Both are built from seeds 0, 1, 2, ...", ""]
     lines += _table(
-        ["songs", "hashes", "build s/song", "match median (ms)", "match p95 (ms)", "accuracy", "false matches", "hard unknowns"],
-        [[r["catalog_songs"], r["catalog_hashes"], f"{r['build_s_per_song']:.2f}", _ms(r["match_ms_median"]),
+        ["songs", "catalog", "hashes", "build s/song", "match median (ms)", "match p95 (ms)", "accuracy", "false matches", "hard unknowns"],
+        [[r["catalog_songs"], r["catalog"], r["catalog_hashes"], _per_song(r["build_s_per_song"]), _ms(r["match_ms_median"]),
           _ms(r["match_ms_p95"]) + f" (n={r['n_timed']})", _rate(r["n_correct"], r["n_known"]),
           _fm(r["n_false_match"], r["n_unknown"], r["n_songs_false_match"], r["n_unknown_songs"]),
           _counts(r["n_hard_false_match"], r["n_hard"], r["n_hard_songs_false_match"], r["n_hard_songs"])]
@@ -347,6 +347,10 @@ def _counts(k, n, ks, ns) -> str:
 
 def _rate(k, n) -> str:
     return format_rate(k, n) if n else "-"
+
+
+def _per_song(v) -> str:
+    return "-" if v is None else f"{v:.2f}"
 
 
 def _ms(v) -> str:
