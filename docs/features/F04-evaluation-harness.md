@@ -27,17 +27,18 @@ A package, `shazam_mvp/eval/`, and a `shazam-mvp eval` command. Together they bu
    - cold start of a CLI process (Python + numpy/scipy import), measured as subprocess wall time
 
    Fingerprinting and lookup + voting are timed on audio that's already rendered. Clip generation (synthesis, cutting, noise) is never part of a timing.
-5. **Catalog size.** Lookup latency and accuracy at 10, 100 and 300 songs, with 5 s clips at 10 dB. The catalog is built incrementally (10, then up to 100, then up to 300), so the 300-song build is paid for only once.
+5. **Catalog size.** Lookup latency and accuracy at 10, 100 and 300 songs, with 5 s clips at 10 dB. The 100-song point reuses the accuracy grid's own catalog, which is then grown to 300, so no song is built twice. The 10-song point uses a small separate catalog. Every catalog is built from seeds 0, 1, 2, …, so a reused catalog holds exactly what a fresh one would, and scaling runs last so it can't change any grid result.
 
-**Sample size.** "Under 1% false matches" can't be shown with a few dozen queries. The 5 s / 10 dB cell gets at least 300 unknown queries from at least 100 different songs, and at least 200 known queries. Other cells can use fewer. Every rate is shown next to its query count (e.g. `0.3% (1/300)`). False matches tend to cluster on a few songs that resemble a catalog song, so each false-match rate also shows how many different songs false-matched (e.g. `1.0% (3/300 queries, 1/100 songs)`).
+**Sample size.** "Under 1% false matches" can't be shown with a few dozen queries. The 5 s / 10 dB cell gets at least 300 unknown queries from at least 100 different songs, and at least 200 known queries. The 1 s cells at 0 dB and −5 dB (the H2 cells) get at least 100 known queries each. They had 20 at first, and a trial run showed n = 20 was too small to judge H2. Their extra queries come from a separate seeded stream and are appended, so every other query in the grid is unchanged. Other cells can use fewer. Every rate is shown next to its query count (e.g. `0.3% (1/300)`). False matches tend to cluster on a few songs that resemble a catalog song, so each false-match rate also shows how many different songs false-matched (e.g. `1.0% (3/300 queries, 1/100 songs)`).
 
 ## How
 
 - **`eval/dataset.py`:** the catalog is seeds 0..N−1 (30 s songs). Unknown songs come from a disjoint range (10 000+). Queries take a random start, a given length and noise via `synth.add_noise`, with a separate noise seed per query. Everything derives from one master seed. If a catalog seed collides with an earlier one (as song 14 did), the builder skips it and takes the next seed. Each skip is recorded with the seed, the catalog song it matched, the top score and the runner-up score, and the skipped song joins the hard-unknown set.
 - **`eval/accuracy.py`:** per-query rows, aggregated per grid cell.
 - **`eval/latency.py`, `eval/report.py`:** timing, plus a CSV and generated markdown writer.
-- **CLI:** `shazam-mvp eval --preset quick` runs a tiny grid for CI and tests. `shazam-mvp eval --preset full` runs the full grid. Output goes to `eval/results/<run>/`: `queries.csv`, `cells.csv`, `collisions.csv`, `sweep.csv`, `latency.csv` and `report.md`.
-- **Time budget:** if the full run goes over 15 minutes, queries in the other cells are cut first. The 5 s / 10 dB cell keeps its sample size.
+- **CLI:** `shazam-mvp eval --preset quick` runs a tiny grid for CI and tests. `shazam-mvp eval --preset full` runs the full grid. Output goes to `eval/results/<preset>_<date>/`: `queries.csv`, `cells.csv`, `collisions.csv`, `sweep.csv`, `scores.csv`, `latency.csv`, `cold_start.csv`, `scaling.csv`, `meta.json` and `report.md`. Only full runs are committed.
+- **Master seed:** 0, for the full run and every rerun of it.
+- **Time budget:** if the full run goes over 20 minutes, queries in the other cells are cut first. The 5 s / 10 dB cell keeps its sample size.
 - **Run stamp:** every run records git commit (and dirty flag), date, Python, numpy and scipy versions, CPU, master seed and grid.
 - **Charts (optional):** matplotlib in an optional `[eval]` extra, never a core dependency. Core stays numpy + scipy.
 
@@ -55,11 +56,16 @@ These stay as written whatever the data shows. A rejected hypothesis is reported
 
 - The same master seed gives identical accuracy, false-match and sweep numbers on a rerun. Timings are allowed to differ.
 - `--preset quick` runs in under 30 s and is covered by a test.
-- `--preset full` finishes in under 15 minutes on Vido's laptop. If it doesn't, queries outside the 5 s / 10 dB cell are cut and this spec says how. Full-run time: to be measured.
-- The 5 s / 10 dB cell has at least 300 unknown queries from at least 100 songs and at least 200 known queries. Every rate is shown with its query count, and every false-match rate also with its distinct-song count. Hard-unknown results are counts only.
+- `--preset full` finishes in under 20 minutes on Vido's laptop (raised from 15 before the first committed run, for headroom). If it doesn't, queries outside the 5 s / 10 dB cell are cut and this spec says how. Full-run time: to be measured.
+- The 5 s / 10 dB cell has at least 300 unknown queries from at least 100 songs and at least 200 known queries. The 1 s cells at 0 dB and −5 dB have at least 100 known queries each. Every rate is shown with its query count, and every false-match rate also with its distinct-song count. Hard-unknown results are counts only.
 - Latency numbers never include clip generation.
 - Known, unknown and hard-unknown queries are reported separately. A known query counts as correct only when the predicted track is the source song.
 - The README quotes only numbers that appear in a committed `eval/results/` file, labelled "on generated audio".
+
+## Follow-ups outside F04
+
+- **Match time growing with catalog size.** Profile and fix it before F05 (time to result), using the committed full run as the baseline. It's an engine change, so it's out of F04's scope.
+- **A length-dependent `MIN_ALIGNED`.** Decide after the 27 Dec real-recording check. Check any new threshold on a new master seed, not on seed 0, so it isn't tuned to the queries it was chosen on.
 
 ## Out of scope
 
