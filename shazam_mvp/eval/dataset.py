@@ -144,10 +144,12 @@ def plan_queries(
     hard_pool: list[int],
     master_seed: int,
     song_seconds: float = SONG_SECONDS,
+    first_qid: int = 0,
 ) -> list[Query]:
     """Every query for every cell, deterministic from master_seed.
 
-    Cells asking for hard unknowns get none when hard_pool is empty.
+    Cells asking for hard unknowns get none when hard_pool is empty. qids
+    start at first_qid, so a second plan can be appended to a first one.
     """
     rng = np.random.default_rng(master_seed)
     queries: list[Query] = []
@@ -164,7 +166,7 @@ def plan_queries(
                 start = float(rng.uniform(0, song_seconds - cell.length_s))
                 queries.append(
                     Query(
-                        len(queries), kind, seed, cell.length_s, cell.snr_db,
+                        first_qid + len(queries), kind, seed, cell.length_s, cell.snr_db,
                         round(start, 3), int(rng.integers(2**31)),
                     )
                 )

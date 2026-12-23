@@ -22,6 +22,7 @@ from .scaling import run_scaling
 from .thresholds import ALIGNED_GRID, LEAD_GRID, score_histogram, score_summary, sweep
 
 GRID_STREAM, LATENCY_STREAM = 1, 2  # scaling uses 3 (see scaling.py)
+TOPUP = 1  # sub-stream of GRID_STREAM for min_known top-ups
 
 # The spec's floor for the headline (H1) cell: 5 s clips at 10 dB.
 HEADLINE_MIN_KNOWN = 200
@@ -52,6 +53,10 @@ class Preset:
     scaling_known: int = 100
     scaling_unknown: int = 100
     scaling_hard: int = 10
+    # (length, SNR, n): cells that need at least n known queries. The extra
+    # queries come from their own stream and are appended, so every other
+    # query in the grid stays exactly as it is.
+    min_known: tuple[tuple[float, float | None, int], ...] = ()
 
     def __post_init__(self):
         if self.enforce_headline:
@@ -111,6 +116,8 @@ PRESETS = {
         n_hard=5,
         headline=Cell(5.0, 10.0, 200, 300, 20),
         enforce_headline=True,
+        # H2 cells: n = 20 was too small in the 23 Dec trial run.
+        min_known=((1.0, 0.0, 100), (1.0, -5.0, 100)),
     ),
 }
 
@@ -153,11 +160,7 @@ def run(preset: Preset | str, master_seed: int = 0, progress=lambda msg: None) -
             matcher = Matcher(builder.catalog)
             with clock("accuracy"):
                 hard_pool = builder.hard_unknown_seeds
-                queries = plan_queries(
-                    p.cells(len(unknown_pool), len(hard_pool)),
-                    builder.catalog_seeds, unknown_pool, hard_pool,
-                    derive_seed(master_seed, GRID_STREAM),
-                )
+                queries = plan_grid(p, builder.catalog_seeds, unknown_pool, hard_pool, master_seed)
                 res.queries = run_queries(matcher, builder.seed_of_track, queries)
                 res.cells = aggregate(res.queries)
                 res.by_length = by_length(res.queries)
@@ -185,6 +188,24 @@ def run(preset: Preset | str, master_seed: int = 0, progress=lambda msg: None) -
         finally:
             builder.catalog.conn.close()
     return res
+
+
+def plan_grid(p: Preset, catalog_seeds: list[int], unknown_pool: list[int],
+              hard_pool: list[int], master_seed: int) -> list:
+    """The accuracy grid's queries, plus top-ups for cells in p.min_known.
+
+    Top-ups come from a separate stream and are appended after the grid, so
+    raising one cell's n leaves every other query unchanged.
+    """
+    cells = p.cells(len(unknown_pool), len(hard_pool))
+    queries = plan_queries(cells, catalog_seeds, unknown_pool, hard_pool,
+                           derive_seed(master_seed, GRID_STREAM))
+    have = {(c.length_s, c.snr_db): c.n_known for c in cells}
+    topups = [Cell(L, s, n_known=n - have.get((L, s), 0)) for L, s, n in p.min_known if n > have.get((L, s), 0)]
+    if topups:
+        queries += plan_queries(topups, catalog_seeds, [], [], derive_seed(master_seed, GRID_STREAM, TOPUP),
+                                first_qid=len(queries))
+    return queries
 
 
 def headline_counts(res: Results) -> dict:

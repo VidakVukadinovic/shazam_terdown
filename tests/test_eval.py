@@ -1,5 +1,6 @@
 import json
 import time
+from collections import Counter
 from dataclasses import replace
 
 import pytest
@@ -30,7 +31,7 @@ from shazam_mvp.eval.dataset import (
 )
 from shazam_mvp.eval.latency import summarize, time_queries
 from shazam_mvp.eval.report import CSV_PARTS, read_csv, render_report
-from shazam_mvp.eval.runner import PRESETS
+from shazam_mvp.eval.runner import PRESETS, plan_grid
 from shazam_mvp.eval.scaling import run_scaling
 from shazam_mvp.eval.thresholds import outcome_at, score_histogram, score_summary, sweep
 
@@ -409,3 +410,20 @@ def test_timings_are_positive_and_the_report_never_adds_them_up(quick_run):
 def test_report_can_be_rebuilt_from_the_files(quick_run):
     _, out, _ = quick_run
     assert render_report(out) == (out / "report.md").read_text(encoding="utf-8")
+
+
+def test_full_preset_tops_up_the_1s_low_snr_cells_and_leaves_the_rest_alone():
+    full = PRESETS["full"]
+    catalog, unknown, hard = list(range(100)), unknown_seeds(100), [14, 37]
+    qs = plan_grid(full, catalog, unknown, hard, master_seed=0)
+    known = Counter((q.length_s, q.snr_db) for q in qs if q.kind == KNOWN)
+    assert known[(1, 0)] >= 100 and known[(1, -5)] >= 100
+    for (length, snr), n in known.items():
+        if (length, snr) not in ((1, 0), (1, -5), (5, 10)):
+            assert n == 20
+    assert [q.qid for q in qs] == list(range(len(qs)))
+
+    # Every query of the grid without top-ups is unchanged, in place.
+    plain = plan_grid(replace(full, min_known=()), catalog, unknown, hard, master_seed=0)
+    assert qs[: len(plain)] == plain
+    assert {(q.length_s, q.snr_db, q.kind) for q in qs[len(plain):]} == {(1, 0, KNOWN), (1, -5, KNOWN)}
