@@ -38,6 +38,27 @@ shazam-mvp identify --db library.db clip.wav
 
 The engine lives in `shazam_mvp/engine/`: WAV in, spectrogram peaks, peak-pair hashes, a SQLite hash index, and offset voting to pick the track. Tests run on generated audio (`shazam_mvp/synth.py`), so no music is needed or stored.
 
+### ID Vault
+
+When a tag finds no match, the ID Vault ([spec](docs/features/F10-id-vault.md)) can save its fingerprint, never the audio, and notify the user when the track is released. It's a library in `shazam_mvp/vault/` with no UI yet:
+
+```python
+from datetime import datetime, timezone
+from shazam_mvp import synth
+from shazam_mvp.engine import Catalog, connect, fingerprint
+from shazam_mvp.vault import TagContext, VaultService, add_release
+
+conn = connect("demo.db"); catalog, vault = Catalog(conn), VaultService(conn)
+user = vault.add_user("spotify")
+song = synth.song(200)                                  # an ID that isn't out yet
+fp = fingerprint(synth.clip(song, 10.0, 5.0))           # the failed tag
+ctx = TagContext(datetime.now(timezone.utc), venue_is_live=True)
+print(vault.on_failed_tag(user.id, fp, ctx).message)    # the save prompt
+vault.save(user.id, fp, ctx)                            # user taps Save
+_, notes = add_release(catalog, vault, "Night Drive", "Nora", song)
+print(notes[0].text, notes[0].links)                    # release-day notification
+```
+
 ## Status
 
 Work in progress. See [docs/ROADMAP.md](docs/ROADMAP.md) for the plan and current progress.
