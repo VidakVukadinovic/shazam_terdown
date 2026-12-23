@@ -22,3 +22,6 @@ data/
 .idea/
 .DS_Store
 Thumbs.db
+
+# F04 quick runs are throwaway; only full runs get committed
+eval/results/quick_*/
