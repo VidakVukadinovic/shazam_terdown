@@ -1,4 +1,5 @@
 import time
+from dataclasses import replace
 
 import pytest
 
@@ -26,6 +27,7 @@ from shazam_mvp.eval.dataset import (
     unknown_seeds,
 )
 from shazam_mvp.eval.latency import summarize, time_queries
+from shazam_mvp.eval.runner import PRESETS
 from shazam_mvp.eval.scaling import run_scaling
 from shazam_mvp.eval.thresholds import outcome_at, score_histogram, score_summary, sweep
 
@@ -270,3 +272,25 @@ def test_scaling_grows_one_catalog_and_reports_counts(tmp_path):
 
     accuracy_fields = lambda rs: [{k: v for k, v in r.items() if not k.endswith(("_ms_median", "_ms_p95", "_per_song"))} for r in rs]
     assert accuracy_fields(run(tmp_path / "b.db")) == accuracy_fields(rows)
+
+
+# Presets
+
+
+def test_full_preset_meets_the_headline_floor_and_covers_the_spec_grid():
+    full = PRESETS["full"]
+    assert full.lengths == (1, 2, 3, 5, 8, 10)
+    assert full.snrs == (None, 20, 10, 5, 0, -5)
+    assert full.scaling_sizes == (10, 100, 300)
+    cells = full.cells(n_unknown_pool=100, n_hard_pool=2)
+    (headline,) = [c for c in cells if (c.length_s, c.snr_db) == (5, 10)]
+    assert headline.n_known >= 200 and headline.n_unknown >= 300 and full.unknown_songs >= 100
+    assert Cell(30, None, 0, 100, 2) in cells  # one full-length query per unknown and hard-unknown song
+    assert len(cells) == 6 * 6 + 1
+
+
+def test_a_headline_cell_below_the_floor_is_refused():
+    with pytest.raises(ValueError, match="headline"):
+        replace(PRESETS["full"], headline=Cell(5, 10, 200, 299, 20))
+    with pytest.raises(ValueError, match="headline"):
+        replace(PRESETS["full"], unknown_songs=99)
