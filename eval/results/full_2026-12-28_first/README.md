@@ -1,0 +1,1 @@
+The replaced first full run (28 Dec 2026, commit c2a890f, stamp wrongly marked dirty), kept only to show the timing spread against the official run in [`../full_2026-12-28/`](../full_2026-12-28/report.md).
