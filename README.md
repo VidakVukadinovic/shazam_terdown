@@ -79,9 +79,9 @@ From the official F04 run on 28 Dec 2026 ([full report](eval/results/full_2026-1
 
 ### Limits
 
-- Generated songs are synthetic tones with no reverb or mastering, so they're easier than real music. Every number above is on generated audio until the real-recording check.
+- Generated songs have no reverb or mastering, and they can resemble each other (six catalog seeds were refused as near-duplicates). So both accuracy and false matches may differ on real music. Every number above is on generated audio until the real-recording check.
 - H2 is borderline: 49/100 is one query below the 50% line.
-- Timing isn't stable on this laptop yet. Two full runs with identical queries measured the 300-song median at 41.8 ms and 85.8 ms. The accuracy and false-match counts were identical in both.
+- Timing isn't stable on this laptop yet. Two full runs with identical queries measured the 300-song median at 41.8 ms ([first run](eval/results/full_2026-12-28_first/scaling.csv), replaced) and 85.8 ms (official). The accuracy and false-match counts were identical in both.
 
 ### Reproduce
 

@@ -62,7 +62,7 @@ Official run: `shazam-mvp eval --preset full --seed 0` on 28 Dec 2026, at commit
 
 - **H1: rejected.** At 5 s and 10 dB, accuracy was 100.0% (200/200), but false matches on unknown songs were 4.3% (13/300 queries, 10/100 songs), with a 95% upper bound of 7.3%. The hypothesis needs < 1%.
 - **H2: supported, but borderline.** At 1 s, accuracy was 49.0% (49/100) at 0 dB and 22.0% (22/100) at −5 dB. Both are below 50%, but 49/100 is one query under the line.
-- **H3: rejected in the official run.** The median match time was 4.1 ms at 10 songs, 19.3 ms at 100 and 85.8 ms at 300 (100 timed queries each), above the 50 ms limit. CLI start (2.03 s, median of 5) is 24× the 300-song median, so that half held. In the replaced first run, the 300-song median was 41.8 ms and H3 passed. With identical queries, that gap comes from the machine, not the code.
+- **H3: rejected in the official run.** The median match time was 4.1 ms at 10 songs, 19.3 ms at 100 and 85.8 ms at 300 (100 timed queries each), above the 50 ms limit. CLI start (2.03 s, median of 5) is 24× the 300-song median, so that half held. In the replaced first run ([`scaling.csv`](../../eval/results/full_2026-12-28_first/scaling.csv)), the 300-song median was 41.8 ms and H3 passed. With identical queries, that gap comes from the machine, not the code.
 
 **Other findings**
 
@@ -84,7 +84,7 @@ Official run: `shazam-mvp eval --preset full --seed 0` on 28 Dec 2026, at commit
 - The 5 s / 10 dB cell has at least 300 unknown queries from at least 100 songs and at least 200 known queries. The 1 s cells at 0 dB and −5 dB have at least 100 known queries each. Every rate is shown with its query count, and every false-match rate also with its distinct-song count. Hard-unknown results are counts only. **Met:** 200 known and 300 unknown queries from 100 songs in the 5 s / 10 dB cell, and 100 known queries in each 1 s cell at 0 dB and −5 dB.
 - Latency numbers never include clip generation. **Met:** clips are generated before any timer starts.
 - Known, unknown and hard-unknown queries are reported separately. A known query counts as correct only when the predicted track is the source song. **Met.**
-- The README quotes only numbers that appear in a committed `eval/results/` file, labelled "on generated audio". **Met, with one exception:** the README also gives the first run's 300-song median (41.8 ms) to show the timing spread. That run was replaced and is kept outside the repo, not committed.
+- The README quotes only numbers that appear in a committed `eval/results/` file, labelled "on generated audio". **Met:** the README's numbers come from the official run, except the first run's 300-song median (41.8 ms), which shows the timing spread. That run was replaced, and its `scaling.csv` is committed in `eval/results/full_2026-12-28_first/` for that purpose only.
 
 ## Follow-ups outside F04
 
