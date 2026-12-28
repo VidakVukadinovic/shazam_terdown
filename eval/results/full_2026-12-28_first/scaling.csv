@@ -1,0 +1,4 @@
+catalog_songs,catalog,songs_added,build_s_per_song,catalog_hashes,collisions_so_far,length_s,snr,n_timed,match_ms_median,match_ms_p95,n_known,n_correct,accuracy,n_unknown,n_unknown_songs,n_false_match,n_songs_false_match,false_match_rate,n_hard,n_hard_songs,n_hard_false_match,n_hard_songs_false_match
+10,separate,10,0.16985983999911697,112116,0,5.0,10 dB,100,4.248500015819445,8.836829999927431,100,100,1.0,100,100,0,0,0.0,0,0,0,0
+100,grid,0,0.7543000000000001,1103410,6,5.0,10 dB,100,20.36404999671504,32.10286998946685,100,100,1.0,100,100,2,2,0.02,10,6,1,1
+300,grid,200,1.0241623810000602,3328560,10,5.0,10 dB,100,41.830900008790195,54.68841500696726,100,100,1.0,100,100,4,4,0.04,10,10,0,0

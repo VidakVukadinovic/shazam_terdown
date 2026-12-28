@@ -1,0 +1,2362 @@
+qid,kind,seed,length_s,snr,start_s,noise_seed,predicted_seed,top_seed,top_score,runner_up_score,outcome,correct
+0,known,56,1.0,clean,9.308,259256679,56,56,74,4,correct,True
+1,known,101,1.0,clean,26.752,1589315462,101,101,222,14,correct,True
+2,known,51,1.0,clean,11.281,571788025,51,51,61,8,correct,True
+3,known,10,1.0,clean,5.094,1893984221,10,10,44,10,correct,True
+4,known,105,1.0,clean,3.907,1103570742,,105,11,5,no_match,False
+5,known,47,1.0,clean,21.881,990359740,47,47,157,8,correct,True
+6,known,7,1.0,clean,4.907,35021935,,7,9,6,no_match,False
+7,known,71,1.0,clean,8.716,1231894668,71,71,38,17,correct,True
+8,known,20,1.0,clean,17.821,1732310914,20,20,89,9,correct,True
+9,known,80,1.0,clean,15.128,1974206434,80,80,61,8,correct,True
+10,known,19,1.0,clean,20.396,1892673060,19,19,95,6,correct,True
+11,known,22,1.0,clean,13.302,1649211099,22,22,131,8,correct,True
+12,known,91,1.0,clean,23.29,990726985,91,91,407,4,correct,True
+13,known,36,1.0,clean,15.218,860451554,36,36,69,6,correct,True
+14,known,68,1.0,clean,13.603,2096327429,68,68,27,4,correct,True
+15,known,27,1.0,clean,1.528,1556941006,,27,23,7,no_match,False
+16,known,18,1.0,clean,17.348,2063683263,18,18,86,14,correct,True
+17,known,32,1.0,clean,26.067,1550345053,32,32,77,4,correct,True
+18,known,3,1.0,clean,28.09,1398753213,3,3,49,6,correct,True
+19,known,85,1.0,clean,13.253,976294444,,85,12,4,no_match,False
+20,unknown,10075,1.0,clean,18.88,1680051008,,32,6,6,no_match,False
+21,unknown,10033,1.0,clean,18.922,20931920,,12,4,4,no_match,False
+22,unknown,10050,1.0,clean,23.407,269176799,,4,3,3,no_match,False
+23,unknown,10083,1.0,clean,28.549,575994959,,18,15,14,no_match,False
+24,unknown,10013,1.0,clean,9.671,1110703838,,52,6,6,no_match,False
+25,unknown,10034,1.0,clean,4.842,681908112,,16,15,7,no_match,False
+26,unknown,10071,1.0,clean,9.105,2113127356,,86,9,6,no_match,False
+27,unknown,10025,1.0,clean,22.663,134194979,,52,7,5,no_match,False
+28,unknown,10062,1.0,clean,0.649,591502465,,28,9,7,no_match,False
+29,unknown,10038,1.0,clean,12.257,1804621702,,18,15,4,no_match,False
+30,unknown,10018,1.0,clean,25.718,735814512,,7,3,3,no_match,False
+31,unknown,10017,1.0,clean,0.745,2006522590,,92,10,9,no_match,False
+32,unknown,10030,1.0,clean,10.306,604823578,,2,14,10,no_match,False
+33,unknown,10004,1.0,clean,9.176,1765981712,,72,10,7,no_match,False
+34,unknown,10063,1.0,clean,21.844,1583168205,,0,7,4,no_match,False
+35,unknown,10087,1.0,clean,4.158,1359340465,,81,8,4,no_match,False
+36,unknown,10054,1.0,clean,8.532,816448794,,12,8,5,no_match,False
+37,unknown,10005,1.0,clean,24.424,2133538024,,62,9,6,no_match,False
+38,unknown,10027,1.0,clean,16.589,1098546796,,1,8,4,no_match,False
+39,unknown,10003,1.0,clean,27.87,255248462,,57,8,6,no_match,False
+40,hard_unknown,37,1.0,clean,23.705,566565831,,1,6,5,no_match,False
+41,hard_unknown,14,1.0,clean,14.804,1094867494,,6,11,6,no_match,False
+42,hard_unknown,78,1.0,clean,23.825,584977710,,19,7,6,no_match,False
+43,hard_unknown,96,1.0,clean,26.087,1139966905,,84,12,7,no_match,False
+44,hard_unknown,46,1.0,clean,17.883,667934743,,31,13,7,no_match,False
+45,known,81,1.0,20 dB,16.422,1505434389,81,81,32,4,correct,True
+46,known,93,1.0,20 dB,28.165,1775309705,93,93,70,8,correct,True
+47,known,34,1.0,20 dB,23.984,1306330373,34,34,42,4,correct,True
+48,known,15,1.0,20 dB,15.51,934721891,15,15,210,10,correct,True
+49,known,73,1.0,20 dB,6.852,1239012335,73,73,76,9,correct,True
+50,known,29,1.0,20 dB,11.135,1193042130,29,29,30,12,correct,True
+51,known,44,1.0,20 dB,11.512,915792952,44,44,37,5,correct,True
+52,known,36,1.0,20 dB,27.807,932043465,36,36,32,10,correct,True
+53,known,89,1.0,20 dB,19.627,1069766452,89,89,44,6,correct,True
+54,known,11,1.0,20 dB,17.975,550067328,11,11,44,11,correct,True
+55,known,98,1.0,20 dB,14.565,674816666,98,98,123,10,correct,True
+56,known,39,1.0,20 dB,4.191,1866307987,39,39,76,8,correct,True
+57,known,38,1.0,20 dB,0.671,126553458,38,38,105,6,correct,True
+58,known,56,1.0,20 dB,6.478,1934311230,56,56,120,7,correct,True
+59,known,69,1.0,20 dB,23.893,1279625517,69,69,75,12,correct,True
+60,known,64,1.0,20 dB,22.425,728441069,64,64,76,8,correct,True
+61,known,101,1.0,20 dB,14.792,1721550043,101,101,88,9,correct,True
+62,known,27,1.0,20 dB,24.176,1867641491,27,27,75,7,correct,True
+63,known,97,1.0,20 dB,17.102,677782245,97,97,34,5,correct,True
+64,known,79,1.0,20 dB,23.272,1712703567,79,79,45,4,correct,True
+65,unknown,10044,1.0,20 dB,9.008,593305311,,76,3,2,no_match,False
+66,unknown,10023,1.0,20 dB,18.104,1528976965,,13,5,5,no_match,False
+67,unknown,10033,1.0,20 dB,10.228,1016040308,,26,9,8,no_match,False
+68,unknown,10031,1.0,20 dB,16.009,1001978241,,53,5,4,no_match,False
+69,unknown,10077,1.0,20 dB,4.233,1056933911,,31,12,6,no_match,False
+70,unknown,10070,1.0,20 dB,1.333,1530359971,,11,6,6,no_match,False
+71,unknown,10085,1.0,20 dB,19.971,537816951,,98,13,5,no_match,False
+72,unknown,10094,1.0,20 dB,4.848,1499897718,,86,6,5,no_match,False
+73,unknown,10015,1.0,20 dB,27.647,1960990105,,38,12,6,no_match,False
+74,unknown,10076,1.0,20 dB,2.045,1565862265,,9,6,5,no_match,False
+75,unknown,10062,1.0,20 dB,12.048,283067846,,30,8,6,no_match,False
+76,unknown,10026,1.0,20 dB,8.954,1473576742,,79,10,7,no_match,False
+77,unknown,10001,1.0,20 dB,8.866,1279576115,,66,11,5,no_match,False
+78,unknown,10090,1.0,20 dB,14.935,1003888542,,67,6,4,no_match,False
+79,unknown,10050,1.0,20 dB,10.012,2061811794,,58,10,8,no_match,False
+80,unknown,10065,1.0,20 dB,28.851,1338867318,,8,4,4,no_match,False
+81,unknown,10084,1.0,20 dB,28.391,1072905512,,25,4,2,no_match,False
+82,unknown,10038,1.0,20 dB,11.255,1449670625,,89,8,7,no_match,False
+83,unknown,10010,1.0,20 dB,24.133,1410831093,,39,16,4,no_match,False
+84,unknown,10035,1.0,20 dB,19.629,789420406,,3,8,7,no_match,False
+85,hard_unknown,46,1.0,20 dB,10.047,1907910611,,92,6,4,no_match,False
+86,hard_unknown,14,1.0,20 dB,6.784,952294485,,55,4,3,no_match,False
+87,hard_unknown,96,1.0,20 dB,0.965,1686686703,,40,9,8,no_match,False
+88,hard_unknown,37,1.0,20 dB,28.935,692237957,,61,7,5,no_match,False
+89,hard_unknown,78,1.0,20 dB,24.203,1154396990,,67,9,7,no_match,False
+90,known,93,1.0,10 dB,13.187,1464778086,93,93,52,3,correct,True
+91,known,25,1.0,10 dB,20.06,1640497530,25,25,77,5,correct,True
+92,known,16,1.0,10 dB,8.105,61182271,16,16,101,6,correct,True
+93,known,54,1.0,10 dB,14.96,685298680,54,54,53,8,correct,True
+94,known,57,1.0,10 dB,25.846,1541563191,57,57,51,12,correct,True
+95,known,34,1.0,10 dB,0.782,1896904583,34,34,30,6,correct,True
+96,known,17,1.0,10 dB,28.619,1479585184,17,17,34,13,correct,True
+97,known,89,1.0,10 dB,0.732,2145060665,89,89,26,5,correct,True
+98,known,13,1.0,10 dB,7.139,253519193,13,13,51,8,correct,True
+99,known,35,1.0,10 dB,6.492,1542583138,35,35,40,8,correct,True
+100,known,101,1.0,10 dB,24.042,1773295567,101,101,41,8,correct,True
+101,known,32,1.0,10 dB,23.661,98520909,32,32,47,4,correct,True
+102,known,22,1.0,10 dB,14.203,1311970627,22,22,46,4,correct,True
+103,known,79,1.0,10 dB,21.937,1442123388,,79,24,4,no_match,False
+104,known,0,1.0,10 dB,12.589,445523529,0,0,29,4,correct,True
+105,known,40,1.0,10 dB,6.683,1235797955,,40,36,19,no_match,False
+106,known,98,1.0,10 dB,22.981,802285400,98,98,64,7,correct,True
+107,known,94,1.0,10 dB,0.792,1345317036,,94,5,3,no_match,False
+108,known,92,1.0,10 dB,18.815,1874748332,92,92,67,7,correct,True
+109,known,42,1.0,10 dB,10.353,631625154,42,42,44,6,correct,True
+110,unknown,10048,1.0,10 dB,23.33,1087241026,,8,3,3,no_match,False
+111,unknown,10016,1.0,10 dB,8.406,347599282,,9,4,3,no_match,False
+112,unknown,10087,1.0,10 dB,15.44,748596846,,27,4,4,no_match,False
+113,unknown,10099,1.0,10 dB,24.295,1257648847,,0,7,4,no_match,False
+114,unknown,10014,1.0,10 dB,12.175,248876794,,82,8,7,no_match,False
+115,unknown,10015,1.0,10 dB,4.936,887412989,,38,10,6,no_match,False
+116,unknown,10076,1.0,10 dB,1.379,892849321,,71,5,2,no_match,False
+117,unknown,10086,1.0,10 dB,12.567,476520796,,52,6,5,no_match,False
+118,unknown,10083,1.0,10 dB,9.392,1189099717,,13,12,7,no_match,False
+119,unknown,10033,1.0,10 dB,8.435,1604396195,,13,5,5,no_match,False
+120,unknown,10050,1.0,10 dB,4.128,436982161,,58,7,6,no_match,False
+121,unknown,10067,1.0,10 dB,17.983,1133789050,,33,13,6,no_match,False
+122,unknown,10056,1.0,10 dB,8.406,46249990,,17,3,2,no_match,False
+123,unknown,10060,1.0,10 dB,20.323,104861584,,5,11,11,no_match,False
+124,unknown,10052,1.0,10 dB,14.251,317216797,,52,6,4,no_match,False
+125,unknown,10019,1.0,10 dB,24.868,382973938,,93,10,8,no_match,False
+126,unknown,10081,1.0,10 dB,17.707,858028087,,28,10,8,no_match,False
+127,unknown,10024,1.0,10 dB,10.972,346608832,,6,9,9,no_match,False
+128,unknown,10059,1.0,10 dB,1.686,1976884168,,12,5,5,no_match,False
+129,unknown,10030,1.0,10 dB,18.512,721743393,,2,12,9,no_match,False
+130,hard_unknown,46,1.0,10 dB,9.518,582201068,,31,8,8,no_match,False
+131,hard_unknown,50,1.0,10 dB,19.965,617681789,34,34,28,9,false_match,False
+132,hard_unknown,96,1.0,10 dB,0.146,1589431389,,40,12,8,no_match,False
+133,hard_unknown,37,1.0,10 dB,4.485,210715550,,1,4,4,no_match,False
+134,hard_unknown,14,1.0,10 dB,25.367,2111631149,,95,6,5,no_match,False
+135,known,44,1.0,5 dB,4.208,1186890251,,44,8,2,no_match,False
+136,known,71,1.0,5 dB,12.967,1438442036,71,71,34,8,correct,True
+137,known,15,1.0,5 dB,28.347,1842019356,15,15,38,6,correct,True
+138,known,64,1.0,5 dB,17.525,425616807,64,64,52,19,correct,True
+139,known,25,1.0,5 dB,7.187,605044236,,25,22,5,no_match,False
+140,known,11,1.0,5 dB,1.624,1050461147,11,11,53,17,correct,True
+141,known,67,1.0,5 dB,11.564,682815317,67,67,78,9,correct,True
+142,known,70,1.0,5 dB,24.311,1145779974,,70,23,6,no_match,False
+143,known,93,1.0,5 dB,10.16,298089851,93,93,78,6,correct,True
+144,known,42,1.0,5 dB,9.715,740606890,42,42,29,5,correct,True
+145,known,20,1.0,5 dB,16.72,227985645,20,20,37,5,correct,True
+146,known,74,1.0,5 dB,9.016,1103826052,,74,18,10,no_match,False
+147,known,21,1.0,5 dB,14.459,1704231156,,21,26,17,no_match,False
+148,known,76,1.0,5 dB,14.889,877826103,76,76,60,9,correct,True
+149,known,92,1.0,5 dB,9.159,1375072242,92,92,30,4,correct,True
+150,known,29,1.0,5 dB,27.104,1874753090,29,29,46,8,correct,True
+151,known,41,1.0,5 dB,11.957,127502344,41,41,74,9,correct,True
+152,known,55,1.0,5 dB,28.283,651789437,55,55,84,9,correct,True
+153,known,9,1.0,5 dB,19.639,109289192,,9,17,3,no_match,False
+154,known,91,1.0,5 dB,2.645,746267301,91,91,33,4,correct,True
+155,unknown,10053,1.0,5 dB,26.361,1658435212,,19,5,3,no_match,False
+156,unknown,10073,1.0,5 dB,12.989,182861132,,2,4,4,no_match,False
+157,unknown,10024,1.0,5 dB,23.762,1032534903,,22,4,4,no_match,False
+158,unknown,10035,1.0,5 dB,11.979,555157253,,90,6,4,no_match,False
+159,unknown,10065,1.0,5 dB,3.989,917895381,,77,5,3,no_match,False
+160,unknown,10014,1.0,5 dB,3.711,1842763341,,15,6,3,no_match,False
+161,unknown,10047,1.0,5 dB,17.585,1622875036,,62,6,6,no_match,False
+162,unknown,10033,1.0,5 dB,17.008,82253531,,73,4,3,no_match,False
+163,unknown,10016,1.0,5 dB,28.149,188394385,,38,13,10,no_match,False
+164,unknown,10048,1.0,5 dB,3.516,457039795,,18,6,4,no_match,False
+165,unknown,10028,1.0,5 dB,1.046,1488702828,,68,9,6,no_match,False
+166,unknown,10061,1.0,5 dB,10.912,330184759,,103,6,4,no_match,False
+167,unknown,10076,1.0,5 dB,13.121,623573546,,97,7,4,no_match,False
+168,unknown,10040,1.0,5 dB,24.433,1928147532,,1,9,8,no_match,False
+169,unknown,10019,1.0,5 dB,14.705,1108151941,,71,6,6,no_match,False
+170,unknown,10002,1.0,5 dB,14.165,869829379,,0,5,4,no_match,False
+171,unknown,10089,1.0,5 dB,9.607,1656014416,,67,6,3,no_match,False
+172,unknown,10055,1.0,5 dB,10.525,851270807,,54,5,3,no_match,False
+173,unknown,10070,1.0,5 dB,4.757,1211704249,,82,8,3,no_match,False
+174,unknown,10015,1.0,5 dB,23.868,83460217,,68,8,6,no_match,False
+175,hard_unknown,96,1.0,5 dB,24.872,1428166333,,95,12,9,no_match,False
+176,hard_unknown,37,1.0,5 dB,0.293,1832507826,,81,3,2,no_match,False
+177,hard_unknown,46,1.0,5 dB,1.218,1180303929,,31,8,4,no_match,False
+178,hard_unknown,78,1.0,5 dB,14.93,951487974,,19,8,8,no_match,False
+179,hard_unknown,50,1.0,5 dB,23.658,1427596841,,21,7,7,no_match,False
+180,known,44,1.0,0 dB,25.466,2104053481,,44,4,3,no_match,False
+181,known,19,1.0,0 dB,16.739,197471251,19,19,41,8,correct,True
+182,known,21,1.0,0 dB,24.524,1540269932,21,21,45,10,correct,True
+183,known,104,1.0,0 dB,28.214,783007756,,104,19,6,no_match,False
+184,known,82,1.0,0 dB,7.34,1414535609,82,82,49,5,correct,True
+185,known,73,1.0,0 dB,1.503,1825283340,,73,19,13,no_match,False
+186,known,101,1.0,0 dB,27.538,822789740,101,101,28,12,correct,True
+187,known,2,1.0,0 dB,14.526,862095033,,2,12,3,no_match,False
+188,known,3,1.0,0 dB,8.304,1305088372,,3,12,2,no_match,False
+189,known,105,1.0,0 dB,4.445,223250803,,55,12,10,no_match,False
+190,known,88,1.0,0 dB,14.608,1184076418,,88,16,4,no_match,False
+191,known,56,1.0,0 dB,26.953,2020214717,56,56,27,6,correct,True
+192,known,33,1.0,0 dB,22.044,1382875124,,33,19,4,no_match,False
+193,known,86,1.0,0 dB,19.169,15349223,,86,24,11,no_match,False
+194,known,97,1.0,0 dB,27.402,794210929,,97,11,4,no_match,False
+195,known,15,1.0,0 dB,10.821,237646615,15,15,54,5,correct,True
+196,known,91,1.0,0 dB,13.946,694186802,,91,12,3,no_match,False
+197,known,98,1.0,0 dB,5.402,1198985817,98,98,60,5,correct,True
+198,known,27,1.0,0 dB,10.851,1260466112,,27,16,6,no_match,False
+199,known,24,1.0,0 dB,25.079,2036219468,,24,19,9,no_match,False
+200,unknown,10016,1.0,0 dB,22.673,1545678312,,38,4,4,no_match,False
+201,unknown,10053,1.0,0 dB,25.006,295651678,,59,5,3,no_match,False
+202,unknown,10002,1.0,0 dB,2.024,2109260513,,0,9,9,no_match,False
+203,unknown,10080,1.0,0 dB,17.54,1968724487,,30,3,3,no_match,False
+204,unknown,10015,1.0,0 dB,2.908,1658529602,,38,6,5,no_match,False
+205,unknown,10065,1.0,0 dB,26.832,1480682558,,60,4,3,no_match,False
+206,unknown,10011,1.0,0 dB,18.346,14289605,,21,6,6,no_match,False
+207,unknown,10046,1.0,0 dB,26.225,820223291,,39,5,5,no_match,False
+208,unknown,10022,1.0,0 dB,25.493,1436661500,,66,15,6,no_match,False
+209,unknown,10029,1.0,0 dB,17.997,1451067124,,63,4,4,no_match,False
+210,unknown,10052,1.0,0 dB,2.555,538970523,,27,3,3,no_match,False
+211,unknown,10051,1.0,0 dB,8.889,1753053803,,88,4,3,no_match,False
+212,unknown,10074,1.0,0 dB,4.153,1145938948,,73,6,5,no_match,False
+213,unknown,10047,1.0,0 dB,23.818,1491305937,,67,8,4,no_match,False
+214,unknown,10060,1.0,0 dB,22.049,365275553,,86,9,8,no_match,False
+215,unknown,10087,1.0,0 dB,9.333,1869594137,,52,4,3,no_match,False
+216,unknown,10064,1.0,0 dB,1.364,799975174,,29,5,4,no_match,False
+217,unknown,10076,1.0,0 dB,27.375,1598990411,,30,3,3,no_match,False
+218,unknown,10088,1.0,0 dB,14.887,335184265,,52,6,3,no_match,False
+219,unknown,10044,1.0,0 dB,1.408,696450891,,88,19,6,no_match,False
+220,hard_unknown,96,1.0,0 dB,0.849,1018745223,,84,10,8,no_match,False
+221,hard_unknown,14,1.0,0 dB,10.488,2101478247,,6,7,6,no_match,False
+222,hard_unknown,50,1.0,0 dB,8.29,188149750,,59,5,4,no_match,False
+223,hard_unknown,37,1.0,0 dB,10.233,1332520281,,23,5,3,no_match,False
+224,hard_unknown,78,1.0,0 dB,14.56,82144342,,67,7,3,no_match,False
+225,known,82,1.0,-5 dB,16.387,339058717,,82,17,4,no_match,False
+226,known,17,1.0,-5 dB,22.754,900787206,,17,8,5,no_match,False
+227,known,47,1.0,-5 dB,13.755,1347051985,,47,4,4,no_match,False
+228,known,65,1.0,-5 dB,11.979,382032953,,65,6,2,no_match,False
+229,known,72,1.0,-5 dB,22.379,2015968875,,72,8,6,no_match,False
+230,known,38,1.0,-5 dB,26.456,407436593,38,38,31,4,correct,True
+231,known,9,1.0,-5 dB,26.429,650373963,,9,21,9,no_match,False
+232,known,1,1.0,-5 dB,3.463,931101877,1,1,26,6,correct,True
+233,known,20,1.0,-5 dB,17.27,674530358,,20,6,3,no_match,False
+234,known,8,1.0,-5 dB,20.983,1961413884,,8,10,3,no_match,False
+235,known,62,1.0,-5 dB,21.578,1685588311,62,62,31,4,correct,True
+236,known,26,1.0,-5 dB,18.844,1560440495,,26,13,3,no_match,False
+237,known,91,1.0,-5 dB,9.89,384998274,,91,12,3,no_match,False
+238,known,93,1.0,-5 dB,12.105,1680773495,,93,10,4,no_match,False
+239,known,40,1.0,-5 dB,26.412,1748889632,,40,18,5,no_match,False
+240,known,105,1.0,-5 dB,19.429,756740039,105,105,35,6,correct,True
+241,known,73,1.0,-5 dB,26.773,2104056263,,73,14,7,no_match,False
+242,known,58,1.0,-5 dB,14.332,262078148,,58,5,2,no_match,False
+243,known,34,1.0,-5 dB,19.001,1138155416,,34,17,2,no_match,False
+244,known,101,1.0,-5 dB,6.592,747242944,,101,18,8,no_match,False
+245,unknown,10019,1.0,-5 dB,26.83,874764457,,97,10,5,no_match,False
+246,unknown,10083,1.0,-5 dB,14.931,1758007570,,45,4,3,no_match,False
+247,unknown,10089,1.0,-5 dB,24.844,1201029577,,9,4,3,no_match,False
+248,unknown,10007,1.0,-5 dB,14.659,94525989,,100,4,3,no_match,False
+249,unknown,10059,1.0,-5 dB,23.146,462087474,,12,5,5,no_match,False
+250,unknown,10057,1.0,-5 dB,28.259,424302723,,13,4,3,no_match,False
+251,unknown,10070,1.0,-5 dB,20.579,527955656,,82,4,3,no_match,False
+252,unknown,10013,1.0,-5 dB,13.411,1565625319,,52,4,3,no_match,False
+253,unknown,10034,1.0,-5 dB,19.664,1855552511,,65,5,4,no_match,False
+254,unknown,10052,1.0,-5 dB,12.018,1948498503,,20,8,2,no_match,False
+255,unknown,10092,1.0,-5 dB,19.313,2058333751,,48,3,2,no_match,False
+256,unknown,10093,1.0,-5 dB,20.198,1066948960,,18,4,4,no_match,False
+257,unknown,10062,1.0,-5 dB,4.389,460775908,,17,4,4,no_match,False
+258,unknown,10020,1.0,-5 dB,13.989,1059204671,,30,3,2,no_match,False
+259,unknown,10058,1.0,-5 dB,24.188,2089827860,,28,2,2,no_match,False
+260,unknown,10096,1.0,-5 dB,27.954,212501463,,2,3,3,no_match,False
+261,unknown,10082,1.0,-5 dB,24.717,1847110856,,42,6,6,no_match,False
+262,unknown,10038,1.0,-5 dB,26.527,1572073645,,12,4,4,no_match,False
+263,unknown,10039,1.0,-5 dB,16.715,1678057369,,4,2,2,no_match,False
+264,unknown,10040,1.0,-5 dB,0.581,747055267,,76,9,6,no_match,False
+265,hard_unknown,46,1.0,-5 dB,4.8,414944826,,31,4,3,no_match,False
+266,hard_unknown,37,1.0,-5 dB,10.806,884462113,,27,6,3,no_match,False
+267,hard_unknown,78,1.0,-5 dB,4.12,1684722622,,19,2,2,no_match,False
+268,hard_unknown,50,1.0,-5 dB,6.677,223629969,,34,6,3,no_match,False
+269,hard_unknown,14,1.0,-5 dB,19.739,1279689401,,75,6,4,no_match,False
+270,known,27,2.0,clean,6.719,299431225,27,27,155,6,correct,True
+271,known,88,2.0,clean,8.762,179713250,88,88,133,16,correct,True
+272,known,16,2.0,clean,1.975,597773303,16,16,420,18,correct,True
+273,known,15,2.0,clean,11.853,183925843,15,15,249,11,correct,True
+274,known,34,2.0,clean,12.479,1541872419,34,34,127,9,correct,True
+275,known,55,2.0,clean,3.515,574891815,55,55,128,8,correct,True
+276,known,105,2.0,clean,10.308,1994471785,105,105,163,7,correct,True
+277,known,61,2.0,clean,0.065,74909632,61,61,181,20,correct,True
+278,known,7,2.0,clean,15.479,522382085,7,7,239,5,correct,True
+279,known,97,2.0,clean,4.476,191444986,97,97,214,10,correct,True
+280,known,68,2.0,clean,5.026,744952215,68,68,206,7,correct,True
+281,known,18,2.0,clean,3.358,835907901,18,18,220,16,correct,True
+282,known,75,2.0,clean,26.477,1875867047,75,75,285,6,correct,True
+283,known,22,2.0,clean,21.981,355964692,22,22,178,6,correct,True
+284,known,90,2.0,clean,5.338,1889339459,90,90,718,20,correct,True
+285,known,36,2.0,clean,12.615,1948765381,36,36,249,11,correct,True
+286,known,102,2.0,clean,0.922,1995375629,102,102,159,9,correct,True
+287,known,79,2.0,clean,17.083,318607764,79,79,294,10,correct,True
+288,known,31,2.0,clean,4.283,2091875944,31,31,184,14,correct,True
+289,known,63,2.0,clean,3.793,1944735038,63,63,152,7,correct,True
+290,unknown,10090,2.0,clean,17.141,1022805487,,67,6,6,no_match,False
+291,unknown,10001,2.0,clean,16.674,1200903400,,49,8,4,no_match,False
+292,unknown,10044,2.0,clean,12.097,107222092,,62,19,7,no_match,False
+293,unknown,10051,2.0,clean,3.703,357239300,,92,11,4,no_match,False
+294,unknown,10059,2.0,clean,18.679,2029508193,,12,9,8,no_match,False
+295,unknown,10038,2.0,clean,6.41,1207227192,,87,12,10,no_match,False
+296,unknown,10030,2.0,clean,14.353,290576641,,2,10,6,no_match,False
+297,unknown,10075,2.0,clean,6.023,1123600593,,98,13,12,no_match,False
+298,unknown,10091,2.0,clean,8.095,1084229733,,25,10,8,no_match,False
+299,unknown,10061,2.0,clean,2.517,1045744076,,16,8,8,no_match,False
+300,unknown,10068,2.0,clean,13.764,1102117479,,61,12,11,no_match,False
+301,unknown,10042,2.0,clean,2.042,1263590687,,9,13,12,no_match,False
+302,unknown,10021,2.0,clean,19.072,1417287644,,9,7,6,no_match,False
+303,unknown,10000,2.0,clean,27.105,158988546,,20,11,8,no_match,False
+304,unknown,10036,2.0,clean,5.692,53485775,,33,9,7,no_match,False
+305,unknown,10009,2.0,clean,4.386,1356291600,,49,8,6,no_match,False
+306,unknown,10066,2.0,clean,23.148,2018044799,,71,12,9,no_match,False
+307,unknown,10073,2.0,clean,18.016,1094946886,,69,9,5,no_match,False
+308,unknown,10004,2.0,clean,10.562,218119324,,70,11,9,no_match,False
+309,unknown,10097,2.0,clean,12.672,56505283,,49,10,8,no_match,False
+310,hard_unknown,46,2.0,clean,25.516,1285107317,,31,9,4,no_match,False
+311,hard_unknown,96,2.0,clean,1.296,129667989,,40,13,8,no_match,False
+312,hard_unknown,14,2.0,clean,22.364,182144435,,6,24,11,no_match,False
+313,hard_unknown,78,2.0,clean,22.842,271498597,,2,12,10,no_match,False
+314,hard_unknown,37,2.0,clean,20.104,1993477450,,23,13,8,no_match,False
+315,known,27,2.0,20 dB,4.361,1135092757,27,27,251,5,correct,True
+316,known,66,2.0,20 dB,9.255,1837508840,66,66,62,8,correct,True
+317,known,95,2.0,20 dB,21.325,1999703618,95,95,106,12,correct,True
+318,known,52,2.0,20 dB,19.307,1125322029,52,52,164,13,correct,True
+319,known,48,2.0,20 dB,7.09,1333423549,48,48,103,9,correct,True
+320,known,53,2.0,20 dB,12.342,1595209991,53,53,97,8,correct,True
+321,known,40,2.0,20 dB,11.763,340844095,40,40,144,12,correct,True
+322,known,2,2.0,20 dB,13.488,615186109,2,2,430,5,correct,True
+323,known,24,2.0,20 dB,20.289,4711115,24,24,210,9,correct,True
+324,known,1,2.0,20 dB,5.561,965947497,1,1,180,5,correct,True
+325,known,10,2.0,20 dB,24.567,320249661,10,10,209,4,correct,True
+326,known,81,2.0,20 dB,11.292,1306180841,81,81,251,6,correct,True
+327,known,28,2.0,20 dB,3.983,93815741,28,28,157,6,correct,True
+328,known,76,2.0,20 dB,0.847,213259617,76,76,147,7,correct,True
+329,known,17,2.0,20 dB,13.537,230577648,17,17,278,8,correct,True
+330,known,87,2.0,20 dB,4.046,1831889285,87,87,127,10,correct,True
+331,known,19,2.0,20 dB,1.464,1881018209,19,19,205,16,correct,True
+332,known,31,2.0,20 dB,15.752,839320229,31,31,173,7,correct,True
+333,known,5,2.0,20 dB,4.458,283209860,5,5,260,6,correct,True
+334,known,32,2.0,20 dB,4.517,1885282535,32,32,160,10,correct,True
+335,unknown,10048,2.0,20 dB,21.839,1235497469,,60,16,12,no_match,False
+336,unknown,10025,2.0,20 dB,19.821,1201891107,,7,12,9,no_match,False
+337,unknown,10077,2.0,20 dB,11.4,2002347372,,31,8,8,no_match,False
+338,unknown,10021,2.0,20 dB,24.13,1702279295,,10,8,6,no_match,False
+339,unknown,10007,2.0,20 dB,9.076,1487710837,,3,13,8,no_match,False
+340,unknown,10059,2.0,20 dB,15.583,727492541,,12,8,5,no_match,False
+341,unknown,10080,2.0,20 dB,23.074,2079258360,,30,10,7,no_match,False
+342,unknown,10001,2.0,20 dB,20.221,1522955184,,66,9,7,no_match,False
+343,unknown,10026,2.0,20 dB,3.26,1050516733,,81,10,9,no_match,False
+344,unknown,10086,2.0,20 dB,1.922,888835155,,66,16,5,no_match,False
+345,unknown,10066,2.0,20 dB,27.061,1091064087,,99,12,11,no_match,False
+346,unknown,10036,2.0,20 dB,7.958,769538541,,33,4,3,no_match,False
+347,unknown,10003,2.0,20 dB,15.925,2050189275,,15,18,9,no_match,False
+348,unknown,10044,2.0,20 dB,16.662,1534339589,,5,8,8,no_match,False
+349,unknown,10002,2.0,20 dB,13.592,560539121,0,0,25,7,false_match,False
+350,unknown,10072,2.0,20 dB,5.143,347770391,,40,7,6,no_match,False
+351,unknown,10063,2.0,20 dB,8.22,1184038371,,98,14,7,no_match,False
+352,unknown,10092,2.0,20 dB,25.222,1963812290,,48,8,6,no_match,False
+353,unknown,10012,2.0,20 dB,3.24,758618236,,0,9,9,no_match,False
+354,unknown,10037,2.0,20 dB,0.858,1778854794,,90,5,4,no_match,False
+355,hard_unknown,46,2.0,20 dB,26.425,1681940801,,31,7,6,no_match,False
+356,hard_unknown,50,2.0,20 dB,25.158,76798376,,59,10,8,no_match,False
+357,hard_unknown,78,2.0,20 dB,27.551,415972381,,19,16,11,no_match,False
+358,hard_unknown,14,2.0,20 dB,20.436,1774929252,,17,7,6,no_match,False
+359,hard_unknown,37,2.0,20 dB,12.408,535987497,,23,8,6,no_match,False
+360,known,68,2.0,10 dB,17.293,1755324048,68,68,122,11,correct,True
+361,known,60,2.0,10 dB,23.076,1824027149,60,60,177,8,correct,True
+362,known,85,2.0,10 dB,23.845,605430903,85,85,159,14,correct,True
+363,known,58,2.0,10 dB,15.36,2100162082,58,58,92,4,correct,True
+364,known,15,2.0,10 dB,0.171,1869175097,15,15,55,10,correct,True
+365,known,13,2.0,10 dB,24.446,1624387525,13,13,164,7,correct,True
+366,known,87,2.0,10 dB,1.372,1515506432,87,87,192,19,correct,True
+367,known,3,2.0,10 dB,18.81,1394681815,3,3,141,4,correct,True
+368,known,12,2.0,10 dB,5.633,2121263849,12,12,122,9,correct,True
+369,known,97,2.0,10 dB,19.78,482145022,97,97,112,8,correct,True
+370,known,23,2.0,10 dB,20.233,71279255,23,23,174,8,correct,True
+371,known,16,2.0,10 dB,14.103,698197758,16,16,139,8,correct,True
+372,known,62,2.0,10 dB,23.337,1711185220,62,62,168,13,correct,True
+373,known,90,2.0,10 dB,16.697,1714264892,90,90,143,17,correct,True
+374,known,34,2.0,10 dB,23.585,183513711,34,34,79,9,correct,True
+375,known,83,2.0,10 dB,13.954,1292567485,83,83,237,12,correct,True
+376,known,33,2.0,10 dB,26.753,507511736,33,33,104,8,correct,True
+377,known,41,2.0,10 dB,2.626,38526507,41,41,163,11,correct,True
+378,known,44,2.0,10 dB,5.599,651788447,44,44,246,6,correct,True
+379,known,38,2.0,10 dB,22.56,1430752658,38,38,78,7,correct,True
+380,unknown,10043,2.0,10 dB,20.319,1953408438,,21,13,11,no_match,False
+381,unknown,10090,2.0,10 dB,21.716,1269748727,,67,7,5,no_match,False
+382,unknown,10084,2.0,10 dB,3.743,1712284050,,58,7,5,no_match,False
+383,unknown,10012,2.0,10 dB,20.134,401532781,,0,6,6,no_match,False
+384,unknown,10098,2.0,10 dB,0.386,2015628627,,75,4,4,no_match,False
+385,unknown,10025,2.0,10 dB,12.454,1414793407,7,7,25,10,false_match,False
+386,unknown,10003,2.0,10 dB,15.243,1976598702,,15,13,11,no_match,False
+387,unknown,10096,2.0,10 dB,24.45,124168156,,7,8,6,no_match,False
+388,unknown,10035,2.0,10 dB,12.821,1009157239,,6,9,7,no_match,False
+389,unknown,10082,2.0,10 dB,0.668,1188178765,,45,19,10,no_match,False
+390,unknown,10091,2.0,10 dB,17.663,430545782,,10,8,8,no_match,False
+391,unknown,10065,2.0,10 dB,25.358,1184715905,,67,13,6,no_match,False
+392,unknown,10048,2.0,10 dB,6.794,1081757103,,87,8,7,no_match,False
+393,unknown,10036,2.0,10 dB,9.993,824655825,,33,10,4,no_match,False
+394,unknown,10031,2.0,10 dB,21.572,510554162,,11,11,11,no_match,False
+395,unknown,10070,2.0,10 dB,23.079,1780579580,,82,11,8,no_match,False
+396,unknown,10033,2.0,10 dB,23.868,1713518000,,93,16,7,no_match,False
+397,unknown,10051,2.0,10 dB,13.576,2078461056,,19,6,6,no_match,False
+398,unknown,10038,2.0,10 dB,5.041,853176183,,87,14,13,no_match,False
+399,unknown,10007,2.0,10 dB,25.858,656594882,,7,13,6,no_match,False
+400,hard_unknown,14,2.0,10 dB,21.151,422417285,,6,13,12,no_match,False
+401,hard_unknown,37,2.0,10 dB,2.02,1183139756,,23,9,8,no_match,False
+402,hard_unknown,50,2.0,10 dB,24.245,1827602257,,34,14,8,no_match,False
+403,hard_unknown,96,2.0,10 dB,5.359,961404936,,40,16,9,no_match,False
+404,hard_unknown,46,2.0,10 dB,1.177,1392770817,,31,15,14,no_match,False
+405,known,77,2.0,5 dB,3.519,2131758864,77,77,98,12,correct,True
+406,known,102,2.0,5 dB,27.24,717005368,102,102,79,7,correct,True
+407,known,12,2.0,5 dB,23.274,1433351820,12,12,63,9,correct,True
+408,known,42,2.0,5 dB,19.313,1796924520,42,42,90,7,correct,True
+409,known,87,2.0,5 dB,10.847,458649185,87,87,66,10,correct,True
+410,known,2,2.0,5 dB,7.227,1600316466,2,2,161,10,correct,True
+411,known,100,2.0,5 dB,1.27,1695850275,100,100,166,32,correct,True
+412,known,39,2.0,5 dB,27.041,272488103,39,39,112,16,correct,True
+413,known,7,2.0,5 dB,18.385,964129167,7,7,179,10,correct,True
+414,known,74,2.0,5 dB,14.309,899629762,74,74,70,9,correct,True
+415,known,53,2.0,5 dB,14.14,1410680446,53,53,89,9,correct,True
+416,known,92,2.0,5 dB,15.555,187956173,92,92,217,13,correct,True
+417,known,38,2.0,5 dB,15.608,864054337,38,38,84,10,correct,True
+418,known,25,2.0,5 dB,3.804,1202991874,25,25,68,8,correct,True
+419,known,31,2.0,5 dB,19.534,1046295664,31,31,108,7,correct,True
+420,known,45,2.0,5 dB,22.277,839847667,45,45,38,6,correct,True
+421,known,66,2.0,5 dB,3.468,269284928,66,66,45,8,correct,True
+422,known,72,2.0,5 dB,18.837,1626616154,72,72,101,8,correct,True
+423,known,104,2.0,5 dB,12.119,1511159506,104,104,175,7,correct,True
+424,known,71,2.0,5 dB,15.709,558285118,71,71,65,8,correct,True
+425,unknown,10030,2.0,5 dB,5.45,1190299018,,27,15,10,no_match,False
+426,unknown,10094,2.0,5 dB,22.382,694356067,,66,5,5,no_match,False
+427,unknown,10053,2.0,5 dB,14.166,960466308,,19,15,8,no_match,False
+428,unknown,10099,2.0,5 dB,15.098,1363986889,,40,9,8,no_match,False
+429,unknown,10082,2.0,5 dB,2.464,712574526,,69,13,11,no_match,False
+430,unknown,10048,2.0,5 dB,20.041,178238253,,48,9,8,no_match,False
+431,unknown,10055,2.0,5 dB,18.166,1719804242,,17,12,6,no_match,False
+432,unknown,10064,2.0,5 dB,19.132,1140006295,,36,6,6,no_match,False
+433,unknown,10024,2.0,5 dB,4.964,356733378,,54,6,6,no_match,False
+434,unknown,10052,2.0,5 dB,3.466,1966833854,,27,6,6,no_match,False
+435,unknown,10012,2.0,5 dB,6.142,415506977,,98,7,6,no_match,False
+436,unknown,10072,2.0,5 dB,26.951,1757051449,,40,11,7,no_match,False
+437,unknown,10028,2.0,5 dB,9.848,1647001603,,68,5,5,no_match,False
+438,unknown,10004,2.0,5 dB,24.583,1386311561,,0,8,8,no_match,False
+439,unknown,10095,2.0,5 dB,3.453,1255066995,,18,7,6,no_match,False
+440,unknown,10081,2.0,5 dB,6.515,1707347646,,70,6,6,no_match,False
+441,unknown,10090,2.0,5 dB,7.717,681347078,,69,10,7,no_match,False
+442,unknown,10015,2.0,5 dB,25.344,1091126756,,29,8,8,no_match,False
+443,unknown,10017,2.0,5 dB,23.123,310095574,,92,6,4,no_match,False
+444,unknown,10038,2.0,5 dB,11.516,1508139856,,18,15,5,no_match,False
+445,hard_unknown,50,2.0,5 dB,22.032,134075320,34,34,25,9,false_match,False
+446,hard_unknown,14,2.0,5 dB,19.106,879340083,,7,7,7,no_match,False
+447,hard_unknown,46,2.0,5 dB,21.803,1587598175,,31,10,8,no_match,False
+448,hard_unknown,78,2.0,5 dB,10.546,889034332,,19,16,6,no_match,False
+449,hard_unknown,96,2.0,5 dB,17.022,1756694319,,84,10,8,no_match,False
+450,known,51,2.0,0 dB,8.934,897910671,51,51,44,8,correct,True
+451,known,29,2.0,0 dB,9.717,1151358725,29,29,65,22,correct,True
+452,known,104,2.0,0 dB,7.947,1717725713,104,104,73,11,correct,True
+453,known,66,2.0,0 dB,25.36,2076378367,66,66,87,6,correct,True
+454,known,2,2.0,0 dB,23.07,1510989972,2,2,54,6,correct,True
+455,known,5,2.0,0 dB,22.76,51568963,5,5,120,5,correct,True
+456,known,45,2.0,0 dB,1.108,1384415346,45,45,30,10,correct,True
+457,known,70,2.0,0 dB,12.905,50376373,70,70,42,9,correct,True
+458,known,97,2.0,0 dB,13.532,567911134,97,97,82,6,correct,True
+459,known,57,2.0,0 dB,24.611,1473414848,57,57,89,11,correct,True
+460,known,94,2.0,0 dB,16.095,2090391545,94,94,35,6,correct,True
+461,known,85,2.0,0 dB,15.477,1978693850,85,85,71,8,correct,True
+462,known,72,2.0,0 dB,9.843,1793579599,72,72,96,11,correct,True
+463,known,77,2.0,0 dB,5.922,552349362,77,77,98,11,correct,True
+464,known,20,2.0,0 dB,9.589,341905786,20,20,117,2,correct,True
+465,known,34,2.0,0 dB,27.849,1993776589,34,34,40,4,correct,True
+466,known,89,2.0,0 dB,22.925,896642851,89,89,47,7,correct,True
+467,known,79,2.0,0 dB,0.611,810053546,79,79,36,9,correct,True
+468,known,62,2.0,0 dB,19.211,392899182,62,62,36,6,correct,True
+469,known,28,2.0,0 dB,23.811,739823404,28,28,50,6,correct,True
+470,unknown,10030,2.0,0 dB,2.481,1649948214,,2,8,7,no_match,False
+471,unknown,10082,2.0,0 dB,7.22,2109856317,,69,11,8,no_match,False
+472,unknown,10092,2.0,0 dB,20.261,916991238,,13,7,6,no_match,False
+473,unknown,10078,2.0,0 dB,9.735,926192019,,34,6,5,no_match,False
+474,unknown,10036,2.0,0 dB,26.88,1491096581,,33,7,7,no_match,False
+475,unknown,10051,2.0,0 dB,5.129,1198883436,,35,9,4,no_match,False
+476,unknown,10046,2.0,0 dB,19.643,1903739467,,19,8,6,no_match,False
+477,unknown,10072,2.0,0 dB,24.811,527720155,,40,9,5,no_match,False
+478,unknown,10071,2.0,0 dB,13.84,1462891163,,33,6,6,no_match,False
+479,unknown,10059,2.0,0 dB,12.399,161436251,,12,12,3,no_match,False
+480,unknown,10099,2.0,0 dB,23.973,846921557,,0,7,5,no_match,False
+481,unknown,10002,2.0,0 dB,13.239,672174930,,0,19,7,no_match,False
+482,unknown,10018,2.0,0 dB,6.219,1627517410,,20,6,6,no_match,False
+483,unknown,10090,2.0,0 dB,11.373,975134636,,26,8,6,no_match,False
+484,unknown,10047,2.0,0 dB,6.823,1104910092,,34,9,9,no_match,False
+485,unknown,10075,2.0,0 dB,12.385,1754050158,,47,10,9,no_match,False
+486,unknown,10074,2.0,0 dB,21.637,1328802210,,19,6,6,no_match,False
+487,unknown,10040,2.0,0 dB,18.654,723865612,,76,5,4,no_match,False
+488,unknown,10069,2.0,0 dB,16.203,309711162,,30,12,7,no_match,False
+489,unknown,10091,2.0,0 dB,0.133,1270182286,,10,9,8,no_match,False
+490,hard_unknown,37,2.0,0 dB,16.631,892324250,,23,9,8,no_match,False
+491,hard_unknown,14,2.0,0 dB,15.22,1364223734,,6,13,9,no_match,False
+492,hard_unknown,96,2.0,0 dB,19.86,1317963420,,98,12,11,no_match,False
+493,hard_unknown,50,2.0,0 dB,12.849,967901913,,59,7,5,no_match,False
+494,hard_unknown,46,2.0,0 dB,11.119,363582253,,31,7,4,no_match,False
+495,known,80,2.0,-5 dB,23.068,1719852515,80,80,41,6,correct,True
+496,known,0,2.0,-5 dB,27.202,2122549095,,0,21,8,no_match,False
+497,known,75,2.0,-5 dB,16.485,2135469708,75,75,52,5,correct,True
+498,known,22,2.0,-5 dB,4.325,449720180,22,22,49,4,correct,True
+499,known,45,2.0,-5 dB,14.384,509746170,45,45,46,10,correct,True
+500,known,9,2.0,-5 dB,12.513,139257221,9,9,48,3,correct,True
+501,known,86,2.0,-5 dB,16.751,63576235,86,86,37,12,correct,True
+502,known,87,2.0,-5 dB,10.719,2110926356,87,87,38,4,correct,True
+503,known,53,2.0,-5 dB,14.993,1818522835,53,53,28,7,correct,True
+504,known,94,2.0,-5 dB,10.953,593102438,94,94,79,13,correct,True
+505,known,99,2.0,-5 dB,6.602,1198529510,99,99,35,7,correct,True
+506,known,1,2.0,-5 dB,8.228,1676727353,1,1,31,12,correct,True
+507,known,18,2.0,-5 dB,24.636,653935367,18,18,36,4,correct,True
+508,known,19,2.0,-5 dB,2.499,954516666,19,19,27,4,correct,True
+509,known,39,2.0,-5 dB,11.247,155681836,,39,15,6,no_match,False
+510,known,102,2.0,-5 dB,6.16,1600276070,102,102,32,6,correct,True
+511,known,26,2.0,-5 dB,9.656,1375190830,26,26,38,7,correct,True
+512,known,17,2.0,-5 dB,0.431,1315682122,17,17,43,9,correct,True
+513,known,90,2.0,-5 dB,20.438,976423477,90,90,61,5,correct,True
+514,known,10,2.0,-5 dB,1.053,1515960960,10,10,39,2,correct,True
+515,unknown,10000,2.0,-5 dB,24.823,1531450040,,11,3,3,no_match,False
+516,unknown,10091,2.0,-5 dB,25.684,545849053,,25,4,4,no_match,False
+517,unknown,10007,2.0,-5 dB,5.15,400917408,,49,6,5,no_match,False
+518,unknown,10073,2.0,-5 dB,2.689,1133932205,,97,9,8,no_match,False
+519,unknown,10017,2.0,-5 dB,5.083,318598825,,92,4,3,no_match,False
+520,unknown,10063,2.0,-5 dB,27.047,1669623180,,0,6,4,no_match,False
+521,unknown,10049,2.0,-5 dB,13.298,1205035998,,100,6,6,no_match,False
+522,unknown,10022,2.0,-5 dB,9.477,1006283281,,40,8,6,no_match,False
+523,unknown,10021,2.0,-5 dB,21.947,1389238539,,60,6,5,no_match,False
+524,unknown,10043,2.0,-5 dB,9.39,340931976,,35,11,7,no_match,False
+525,unknown,10060,2.0,-5 dB,24.352,450816355,,66,9,5,no_match,False
+526,unknown,10033,2.0,-5 dB,0.782,1373442173,,71,5,4,no_match,False
+527,unknown,10027,2.0,-5 dB,25.704,976101432,,92,5,4,no_match,False
+528,unknown,10065,2.0,-5 dB,8.429,655074491,,60,4,4,no_match,False
+529,unknown,10044,2.0,-5 dB,24.826,1598008430,,62,8,7,no_match,False
+530,unknown,10020,2.0,-5 dB,1.151,1283384447,,30,6,5,no_match,False
+531,unknown,10093,2.0,-5 dB,2.371,1588717609,,9,4,4,no_match,False
+532,unknown,10018,2.0,-5 dB,5.958,1878994224,,91,6,4,no_match,False
+533,unknown,10082,2.0,-5 dB,27.434,1433034081,,93,7,5,no_match,False
+534,unknown,10077,2.0,-5 dB,10.05,1315917250,,31,6,4,no_match,False
+535,hard_unknown,37,2.0,-5 dB,4.521,442983888,,91,6,5,no_match,False
+536,hard_unknown,78,2.0,-5 dB,22.804,1500387476,,15,4,4,no_match,False
+537,hard_unknown,46,2.0,-5 dB,23.426,541046888,,31,10,6,no_match,False
+538,hard_unknown,14,2.0,-5 dB,17.841,1222076535,,100,5,4,no_match,False
+539,hard_unknown,50,2.0,-5 dB,10.64,809066714,,34,10,4,no_match,False
+540,known,11,3.0,clean,13.2,1120221099,11,11,298,8,correct,True
+541,known,104,3.0,clean,16.327,2030666351,104,104,458,12,correct,True
+542,known,66,3.0,clean,17.746,472991884,66,66,272,9,correct,True
+543,known,36,3.0,clean,24.479,1687435533,36,36,546,10,correct,True
+544,known,49,3.0,clean,11.862,145242864,49,49,337,8,correct,True
+545,known,73,3.0,clean,21.016,128474646,73,73,515,14,correct,True
+546,known,4,3.0,clean,2.007,635157472,4,4,241,27,correct,True
+547,known,90,3.0,clean,8.631,149720273,90,90,302,12,correct,True
+548,known,75,3.0,clean,0.455,209763928,75,75,348,17,correct,True
+549,known,48,3.0,clean,12.1,379892430,48,48,727,8,correct,True
+550,known,45,3.0,clean,22.151,383382051,45,45,802,13,correct,True
+551,known,40,3.0,clean,11.56,1972353260,40,40,831,15,correct,True
+552,known,34,3.0,clean,21.098,413928260,34,34,691,9,correct,True
+553,known,13,3.0,clean,23.048,1078843439,13,13,317,9,correct,True
+554,known,65,3.0,clean,18.906,931016348,65,65,235,9,correct,True
+555,known,85,3.0,clean,26.627,1203281431,85,85,471,16,correct,True
+556,known,19,3.0,clean,16.382,522156485,19,19,262,7,correct,True
+557,known,25,3.0,clean,25.011,620296018,25,25,1039,9,correct,True
+558,known,47,3.0,clean,22.146,236356563,47,47,328,11,correct,True
+559,known,0,3.0,clean,0.276,1211327339,0,0,754,12,correct,True
+560,unknown,10082,3.0,clean,11.07,655413906,,69,19,13,no_match,False
+561,unknown,10057,3.0,clean,5.865,1774541201,,63,9,8,no_match,False
+562,unknown,10020,3.0,clean,17.643,477404172,,43,7,7,no_match,False
+563,unknown,10040,3.0,clean,24.884,700182800,,76,16,9,no_match,False
+564,unknown,10016,3.0,clean,22.85,1557383472,,38,14,10,no_match,False
+565,unknown,10005,3.0,clean,15.664,1624435191,,52,8,6,no_match,False
+566,unknown,10080,3.0,clean,25.12,903504324,,30,9,7,no_match,False
+567,unknown,10022,3.0,clean,6.615,175010286,,91,14,9,no_match,False
+568,unknown,10078,3.0,clean,17.508,443213601,,34,9,8,no_match,False
+569,unknown,10028,3.0,clean,1.6,884357503,,38,14,10,no_match,False
+570,unknown,10072,3.0,clean,17.729,744181112,,95,16,15,no_match,False
+571,unknown,10013,3.0,clean,26.285,1781683254,,62,18,11,no_match,False
+572,unknown,10087,3.0,clean,24.95,1954380933,,81,6,6,no_match,False
+573,unknown,10052,3.0,clean,18.571,1094665927,,88,7,6,no_match,False
+574,unknown,10027,3.0,clean,4.568,1559660607,31,31,25,11,false_match,False
+575,unknown,10053,3.0,clean,16.772,1533317104,,19,15,9,no_match,False
+576,unknown,10056,3.0,clean,20.93,884183605,,17,20,8,no_match,False
+577,unknown,10026,3.0,clean,14.593,753863926,,79,16,11,no_match,False
+578,unknown,10009,3.0,clean,11.177,703724547,,75,10,7,no_match,False
+579,unknown,10033,3.0,clean,21.856,1732822003,,71,11,7,no_match,False
+580,hard_unknown,37,3.0,clean,15.938,1384413458,,5,8,8,no_match,False
+581,hard_unknown,50,3.0,clean,17.965,1036863863,,34,23,10,no_match,False
+582,hard_unknown,96,3.0,clean,8.657,1413390007,,40,14,13,no_match,False
+583,hard_unknown,78,3.0,clean,13.342,1235471899,,19,28,16,no_match,False
+584,hard_unknown,14,3.0,clean,13.783,1222179561,,6,12,7,no_match,False
+585,known,43,3.0,20 dB,5.974,1187572411,43,43,583,8,correct,True
+586,known,32,3.0,20 dB,18.27,1028062893,32,32,379,18,correct,True
+587,known,39,3.0,20 dB,26.489,416988069,39,39,453,17,correct,True
+588,known,15,3.0,20 dB,20.924,1290201801,15,15,415,12,correct,True
+589,known,97,3.0,20 dB,3.165,293924387,97,97,235,8,correct,True
+590,known,92,3.0,20 dB,5.699,322503466,92,92,268,5,correct,True
+591,known,40,3.0,20 dB,7.038,548693071,40,40,531,22,correct,True
+592,known,103,3.0,20 dB,21.701,1667624197,103,103,253,15,correct,True
+593,known,77,3.0,20 dB,0.291,108775088,77,77,187,11,correct,True
+594,known,47,3.0,20 dB,21.033,2074900702,47,47,306,12,correct,True
+595,known,81,3.0,20 dB,21.612,209463873,81,81,309,9,correct,True
+596,known,51,3.0,20 dB,3.661,1403617865,51,51,242,20,correct,True
+597,known,36,3.0,20 dB,26.309,1964566597,36,36,587,9,correct,True
+598,known,44,3.0,20 dB,20.493,462388642,44,44,215,12,correct,True
+599,known,85,3.0,20 dB,13.708,1728559588,85,85,187,15,correct,True
+600,known,90,3.0,20 dB,0.518,1695472234,90,90,245,11,correct,True
+601,known,61,3.0,20 dB,3.082,924855897,61,61,235,14,correct,True
+602,known,26,3.0,20 dB,2.779,2005532263,26,26,283,18,correct,True
+603,known,87,3.0,20 dB,1.391,1474757256,87,87,205,14,correct,True
+604,known,99,3.0,20 dB,21.595,749916609,99,99,382,17,correct,True
+605,unknown,10004,3.0,20 dB,9.234,583143068,,0,22,7,no_match,False
+606,unknown,10057,3.0,20 dB,18.514,660006157,,10,9,8,no_match,False
+607,unknown,10013,3.0,20 dB,3.389,634874633,,33,22,9,no_match,False
+608,unknown,10085,3.0,20 dB,12.355,218999095,,80,9,6,no_match,False
+609,unknown,10053,3.0,20 dB,8.103,1263376457,,19,10,10,no_match,False
+610,unknown,10092,3.0,20 dB,0.252,1336408476,,63,8,7,no_match,False
+611,unknown,10047,3.0,20 dB,15.862,1030871003,,92,17,11,no_match,False
+612,unknown,10095,3.0,20 dB,24.367,374546808,,29,21,11,no_match,False
+613,unknown,10046,3.0,20 dB,10.747,371246792,,99,15,11,no_match,False
+614,unknown,10072,3.0,20 dB,6.865,1793954180,,40,10,8,no_match,False
+615,unknown,10077,3.0,20 dB,11.775,1757398964,,31,19,16,no_match,False
+616,unknown,10066,3.0,20 dB,16.219,458694849,,57,9,8,no_match,False
+617,unknown,10097,3.0,20 dB,21.824,1031278505,,49,9,7,no_match,False
+618,unknown,10061,3.0,20 dB,25.696,1293561300,,85,8,7,no_match,False
+619,unknown,10003,3.0,20 dB,14.225,1800101529,,15,10,9,no_match,False
+620,unknown,10043,3.0,20 dB,2.423,102690826,,21,16,9,no_match,False
+621,unknown,10091,3.0,20 dB,15.563,521217005,,10,10,7,no_match,False
+622,unknown,10012,3.0,20 dB,21.424,995009541,,0,12,9,no_match,False
+623,unknown,10024,3.0,20 dB,9.335,737275775,,22,10,10,no_match,False
+624,unknown,10002,3.0,20 dB,6.986,1044168734,,0,13,10,no_match,False
+625,hard_unknown,78,3.0,20 dB,23.478,1211396684,,19,17,10,no_match,False
+626,hard_unknown,50,3.0,20 dB,19.762,1410094362,,34,22,12,no_match,False
+627,hard_unknown,14,3.0,20 dB,17.219,1488101567,,6,12,8,no_match,False
+628,hard_unknown,46,3.0,20 dB,6.068,1299312583,,92,12,7,no_match,False
+629,hard_unknown,96,3.0,20 dB,15.566,1024291845,,40,16,15,no_match,False
+630,known,93,3.0,10 dB,15.805,1808313537,93,93,138,10,correct,True
+631,known,17,3.0,10 dB,1.069,753111183,17,17,314,7,correct,True
+632,known,20,3.0,10 dB,21.537,1033557572,20,20,135,6,correct,True
+633,known,87,3.0,10 dB,24.5,698593386,87,87,293,14,correct,True
+634,known,23,3.0,10 dB,6.118,262746659,23,23,126,11,correct,True
+635,known,28,3.0,10 dB,25.613,453904007,28,28,376,11,correct,True
+636,known,88,3.0,10 dB,6.96,1784906230,88,88,175,14,correct,True
+637,known,85,3.0,10 dB,24.722,351549786,85,85,286,12,correct,True
+638,known,21,3.0,10 dB,15.941,1809190518,21,21,141,17,correct,True
+639,known,68,3.0,10 dB,17.411,1541729289,68,68,182,11,correct,True
+640,known,105,3.0,10 dB,23.713,479666678,105,105,180,12,correct,True
+641,known,44,3.0,10 dB,2.06,1149321965,44,44,183,7,correct,True
+642,known,70,3.0,10 dB,18.764,1993910247,70,70,292,14,correct,True
+643,known,16,3.0,10 dB,13.566,1772025683,16,16,298,9,correct,True
+644,known,8,3.0,10 dB,10.712,160773205,8,8,118,8,correct,True
+645,known,41,3.0,10 dB,21.075,1410914096,41,41,161,12,correct,True
+646,known,72,3.0,10 dB,21.383,1674922420,72,72,388,8,correct,True
+647,known,101,3.0,10 dB,9.29,368145694,101,101,362,24,correct,True
+648,known,38,3.0,10 dB,21.796,1360104652,38,38,180,9,correct,True
+649,known,65,3.0,10 dB,6.51,192259960,65,65,94,12,correct,True
+650,unknown,10073,3.0,10 dB,7.681,2105821588,,73,11,9,no_match,False
+651,unknown,10090,3.0,10 dB,26.806,1280432909,,67,9,8,no_match,False
+652,unknown,10052,3.0,10 dB,5.631,96864233,,79,8,6,no_match,False
+653,unknown,10005,3.0,10 dB,8.687,762811199,,22,8,8,no_match,False
+654,unknown,10045,3.0,10 dB,26.627,418226637,,1,11,10,no_match,False
+655,unknown,10097,3.0,10 dB,0.952,287284731,,66,11,10,no_match,False
+656,unknown,10012,3.0,10 dB,13.347,1966880869,,3,13,9,no_match,False
+657,unknown,10046,3.0,10 dB,3.059,1719219367,,92,9,6,no_match,False
+658,unknown,10034,3.0,10 dB,4.3,409113601,,16,17,14,no_match,False
+659,unknown,10040,3.0,10 dB,5.895,1149506742,,76,16,15,no_match,False
+660,unknown,10024,3.0,10 dB,16.895,1669451317,,61,12,10,no_match,False
+661,unknown,10084,3.0,10 dB,14.841,1914288338,,63,15,9,no_match,False
+662,unknown,10088,3.0,10 dB,10.917,430731326,,22,8,8,no_match,False
+663,unknown,10025,3.0,10 dB,12.432,1169472747,,7,21,8,no_match,False
+664,unknown,10054,3.0,10 dB,15.32,895986695,,26,6,6,no_match,False
+665,unknown,10058,3.0,10 dB,22.589,2042913227,,28,10,8,no_match,False
+666,unknown,10035,3.0,10 dB,14.734,791413815,,61,10,9,no_match,False
+667,unknown,10023,3.0,10 dB,22.978,1909968790,,13,12,8,no_match,False
+668,unknown,10049,3.0,10 dB,18.409,1617782527,,64,13,12,no_match,False
+669,unknown,10002,3.0,10 dB,3.566,1734482694,0,0,43,14,false_match,False
+670,hard_unknown,78,3.0,10 dB,26.339,342127461,19,19,25,12,false_match,False
+671,hard_unknown,50,3.0,10 dB,14.321,1404756361,,34,16,13,no_match,False
+672,hard_unknown,46,3.0,10 dB,25.217,1233731199,,31,14,10,no_match,False
+673,hard_unknown,96,3.0,10 dB,4.838,1389038106,,40,16,10,no_match,False
+674,hard_unknown,14,3.0,10 dB,10.499,1360727933,,6,9,8,no_match,False
+675,known,31,3.0,5 dB,2.691,1470291150,31,31,251,13,correct,True
+676,known,97,3.0,5 dB,4.142,1835554971,97,97,123,9,correct,True
+677,known,56,3.0,5 dB,12.97,1675043369,56,56,134,11,correct,True
+678,known,29,3.0,5 dB,1.099,732026558,29,29,125,12,correct,True
+679,known,0,3.0,5 dB,18.266,20902770,0,0,117,7,correct,True
+680,known,85,3.0,5 dB,9.671,814827237,85,85,93,16,correct,True
+681,known,67,3.0,5 dB,21.777,1324472203,67,67,220,7,correct,True
+682,known,60,3.0,5 dB,25.019,48800294,60,60,83,9,correct,True
+683,known,77,3.0,5 dB,13.024,152685842,77,77,192,20,correct,True
+684,known,66,3.0,5 dB,26.554,934995501,66,66,115,8,correct,True
+685,known,6,3.0,5 dB,25.694,178364568,6,6,114,12,correct,True
+686,known,75,3.0,5 dB,2.549,211304858,75,75,182,11,correct,True
+687,known,83,3.0,5 dB,16.945,1486000034,83,83,172,13,correct,True
+688,known,53,3.0,5 dB,18.582,1524784471,53,53,108,6,correct,True
+689,known,58,3.0,5 dB,2.37,271327442,58,58,331,10,correct,True
+690,known,79,3.0,5 dB,7.011,1282384983,79,79,267,12,correct,True
+691,known,18,3.0,5 dB,0.82,47913786,18,18,118,12,correct,True
+692,known,23,3.0,5 dB,14.654,206068085,23,23,225,19,correct,True
+693,known,65,3.0,5 dB,2.075,2121543980,65,65,134,12,correct,True
+694,known,16,3.0,5 dB,23.336,989858314,16,16,255,15,correct,True
+695,unknown,10047,3.0,5 dB,1.324,756574488,,31,11,10,no_match,False
+696,unknown,10001,3.0,5 dB,24.981,1812705365,,33,13,12,no_match,False
+697,unknown,10023,3.0,5 dB,24.526,476548846,,68,14,7,no_match,False
+698,unknown,10063,3.0,5 dB,7.646,1029821460,,22,13,8,no_match,False
+699,unknown,10060,3.0,5 dB,11.57,1540723724,,79,7,6,no_match,False
+700,unknown,10092,3.0,5 dB,1.546,196131753,,58,6,6,no_match,False
+701,unknown,10055,3.0,5 dB,17.392,1839067471,,70,8,7,no_match,False
+702,unknown,10052,3.0,5 dB,24.558,454929399,,20,8,4,no_match,False
+703,unknown,10011,3.0,5 dB,17.66,502344356,,1,8,8,no_match,False
+704,unknown,10094,3.0,5 dB,8.563,1328730331,,1,9,7,no_match,False
+705,unknown,10003,3.0,5 dB,11.45,16738899,,74,14,11,no_match,False
+706,unknown,10019,3.0,5 dB,23.437,146794979,,93,11,11,no_match,False
+707,unknown,10000,3.0,5 dB,5.773,1531853894,,27,8,6,no_match,False
+708,unknown,10025,3.0,5 dB,7.179,224426927,,76,11,9,no_match,False
+709,unknown,10073,3.0,5 dB,5.977,1606688604,,97,11,6,no_match,False
+710,unknown,10036,3.0,5 dB,18.959,935727217,,20,9,6,no_match,False
+711,unknown,10004,3.0,5 dB,15.383,1070486612,,72,8,6,no_match,False
+712,unknown,10016,3.0,5 dB,9.577,953340523,,9,12,10,no_match,False
+713,unknown,10058,3.0,5 dB,13.823,1344017615,,17,10,8,no_match,False
+714,unknown,10018,3.0,5 dB,13.627,1085770387,,81,9,8,no_match,False
+715,hard_unknown,46,3.0,5 dB,10.978,1053154625,,31,13,9,no_match,False
+716,hard_unknown,78,3.0,5 dB,25.159,2017069798,,19,13,9,no_match,False
+717,hard_unknown,96,3.0,5 dB,16.785,1377679678,,40,23,10,no_match,False
+718,hard_unknown,50,3.0,5 dB,4.766,124452051,,19,14,10,no_match,False
+719,hard_unknown,14,3.0,5 dB,10.074,2113182594,,6,10,9,no_match,False
+720,known,70,3.0,0 dB,25.656,966953256,70,70,99,11,correct,True
+721,known,11,3.0,0 dB,17.595,1216474073,11,11,93,13,correct,True
+722,known,38,3.0,0 dB,6.41,767933614,38,38,153,8,correct,True
+723,known,90,3.0,0 dB,14.843,1455149093,90,90,106,11,correct,True
+724,known,81,3.0,0 dB,15.26,779579527,81,81,102,9,correct,True
+725,known,5,3.0,0 dB,3.503,201382984,5,5,115,6,correct,True
+726,known,83,3.0,0 dB,10.247,1831452934,83,83,143,11,correct,True
+727,known,104,3.0,0 dB,1.417,548308659,104,104,120,9,correct,True
+728,known,93,3.0,0 dB,2.257,1849998790,93,93,104,8,correct,True
+729,known,3,3.0,0 dB,22.957,642860180,3,3,71,5,correct,True
+730,known,99,3.0,0 dB,3.875,1354781406,99,99,183,19,correct,True
+731,known,45,3.0,0 dB,20.728,2012877777,45,45,60,8,correct,True
+732,known,25,3.0,0 dB,25.535,64687835,25,25,121,7,correct,True
+733,known,12,3.0,0 dB,25.962,573190713,12,12,81,5,correct,True
+734,known,53,3.0,0 dB,1.524,198961846,53,53,53,7,correct,True
+735,known,28,3.0,0 dB,15.264,972155759,28,28,188,9,correct,True
+736,known,77,3.0,0 dB,25.014,1287056341,77,77,142,10,correct,True
+737,known,13,3.0,0 dB,25.095,1828806563,13,13,172,16,correct,True
+738,known,89,3.0,0 dB,14.345,697979980,89,89,186,13,correct,True
+739,known,105,3.0,0 dB,25.874,832539711,105,105,92,14,correct,True
+740,unknown,10054,3.0,0 dB,22.783,188787921,,9,8,6,no_match,False
+741,unknown,10078,3.0,0 dB,2.986,601620260,,88,8,7,no_match,False
+742,unknown,10090,3.0,0 dB,5.462,822605088,,12,6,6,no_match,False
+743,unknown,10003,3.0,0 dB,19.597,1672774702,,15,15,15,no_match,False
+744,unknown,10027,3.0,0 dB,24.613,127156859,,23,7,7,no_match,False
+745,unknown,10058,3.0,0 dB,23.399,822245910,,28,5,5,no_match,False
+746,unknown,10044,3.0,0 dB,14.496,895965321,,52,15,14,no_match,False
+747,unknown,10018,3.0,0 dB,22.715,109459783,,3,12,8,no_match,False
+748,unknown,10047,3.0,0 dB,12.642,1069095663,,92,14,12,no_match,False
+749,unknown,10012,3.0,0 dB,1.799,840679864,,0,7,7,no_match,False
+750,unknown,10072,3.0,0 dB,21.521,1622670968,,40,10,7,no_match,False
+751,unknown,10005,3.0,0 dB,12.391,1354293375,,76,14,7,no_match,False
+752,unknown,10043,3.0,0 dB,15.379,1751700932,,42,16,11,no_match,False
+753,unknown,10034,3.0,0 dB,13.737,1197513617,,65,11,11,no_match,False
+754,unknown,10071,3.0,0 dB,11.606,1851972013,,33,11,7,no_match,False
+755,unknown,10032,3.0,0 dB,10.396,2134723823,,60,11,8,no_match,False
+756,unknown,10087,3.0,0 dB,0.609,251936535,,35,4,4,no_match,False
+757,unknown,10085,3.0,0 dB,10.046,1952936330,,4,8,7,no_match,False
+758,unknown,10068,3.0,0 dB,2.919,541006277,,54,14,13,no_match,False
+759,unknown,10067,3.0,0 dB,7.258,1151309375,,52,9,8,no_match,False
+760,hard_unknown,14,3.0,0 dB,19.672,331324199,,6,9,7,no_match,False
+761,hard_unknown,50,3.0,0 dB,18.416,700630154,,34,18,13,no_match,False
+762,hard_unknown,96,3.0,0 dB,13.289,430424762,,95,13,11,no_match,False
+763,hard_unknown,37,3.0,0 dB,1.075,914912264,,20,6,6,no_match,False
+764,hard_unknown,78,3.0,0 dB,4.273,175039442,,19,15,8,no_match,False
+765,known,45,3.0,-5 dB,19.864,1628056383,45,45,29,8,correct,True
+766,known,82,3.0,-5 dB,22.506,670329056,82,82,42,11,correct,True
+767,known,38,3.0,-5 dB,16.057,840178144,38,38,55,14,correct,True
+768,known,98,3.0,-5 dB,5.056,76349519,98,98,103,8,correct,True
+769,known,77,3.0,-5 dB,5.861,1648855362,77,77,87,10,correct,True
+770,known,58,3.0,-5 dB,5.821,788753651,58,58,113,8,correct,True
+771,known,12,3.0,-5 dB,13.303,884624090,12,12,48,4,correct,True
+772,known,52,3.0,-5 dB,3.484,56266396,52,52,142,11,correct,True
+773,known,62,3.0,-5 dB,3.347,1587885611,62,62,49,5,correct,True
+774,known,33,3.0,-5 dB,2.826,57979213,33,33,120,11,correct,True
+775,known,90,3.0,-5 dB,17.886,2140252386,90,90,65,9,correct,True
+776,known,36,3.0,-5 dB,23.32,515231967,36,36,64,5,correct,True
+777,known,61,3.0,-5 dB,25.071,2088726155,61,61,50,14,correct,True
+778,known,10,3.0,-5 dB,15.815,784502887,10,10,152,8,correct,True
+779,known,72,3.0,-5 dB,20.885,1790105574,72,72,85,6,correct,True
+780,known,2,3.0,-5 dB,0.206,874926715,2,2,100,6,correct,True
+781,known,28,3.0,-5 dB,0.577,1189335454,28,28,129,9,correct,True
+782,known,63,3.0,-5 dB,21.529,88261845,63,63,69,5,correct,True
+783,known,34,3.0,-5 dB,4.728,1499021985,34,34,75,4,correct,True
+784,known,59,3.0,-5 dB,15.904,1506490478,59,59,104,5,correct,True
+785,unknown,10059,3.0,-5 dB,11.51,137713906,,12,7,4,no_match,False
+786,unknown,10047,3.0,-5 dB,23.026,425436672,,31,8,6,no_match,False
+787,unknown,10034,3.0,-5 dB,26.982,1150518476,,85,11,9,no_match,False
+788,unknown,10082,3.0,-5 dB,25.904,1565169415,,69,12,6,no_match,False
+789,unknown,10032,3.0,-5 dB,2.021,1759416801,,83,7,6,no_match,False
+790,unknown,10009,3.0,-5 dB,9.41,654254202,,20,14,8,no_match,False
+791,unknown,10000,3.0,-5 dB,19.506,355251796,,27,4,2,no_match,False
+792,unknown,10055,3.0,-5 dB,0.914,1228207518,,30,6,6,no_match,False
+793,unknown,10002,3.0,-5 dB,19.144,1013084052,,0,7,5,no_match,False
+794,unknown,10037,3.0,-5 dB,2.399,335500086,,34,5,5,no_match,False
+795,unknown,10057,3.0,-5 dB,2.117,804681538,,24,5,4,no_match,False
+796,unknown,10095,3.0,-5 dB,22.115,987393203,,18,4,4,no_match,False
+797,unknown,10094,3.0,-5 dB,1.148,1554446225,,1,3,3,no_match,False
+798,unknown,10091,3.0,-5 dB,10.327,300118878,,58,7,7,no_match,False
+799,unknown,10079,3.0,-5 dB,17.97,658678234,,62,8,7,no_match,False
+800,unknown,10061,3.0,-5 dB,2.446,851837848,,16,18,5,no_match,False
+801,unknown,10042,3.0,-5 dB,19.471,926065448,,93,7,5,no_match,False
+802,unknown,10016,3.0,-5 dB,13.63,2102892720,,71,5,4,no_match,False
+803,unknown,10017,3.0,-5 dB,1.157,944913670,,92,7,6,no_match,False
+804,unknown,10083,3.0,-5 dB,4.276,2006946580,,18,10,6,no_match,False
+805,hard_unknown,50,3.0,-5 dB,26.039,1079335666,,19,9,8,no_match,False
+806,hard_unknown,96,3.0,-5 dB,7.222,259654322,,95,11,8,no_match,False
+807,hard_unknown,14,3.0,-5 dB,21.507,1741295320,,6,10,5,no_match,False
+808,hard_unknown,46,3.0,-5 dB,25.473,365602920,,92,8,6,no_match,False
+809,hard_unknown,78,3.0,-5 dB,26.948,988087546,,19,8,6,no_match,False
+810,known,43,5.0,clean,8.684,1631850734,43,43,1914,10,correct,True
+811,known,98,5.0,clean,9.617,1933015674,98,98,884,14,correct,True
+812,known,23,5.0,clean,4.426,419490388,23,23,500,19,correct,True
+813,known,15,5.0,clean,9.434,1826941345,15,15,623,11,correct,True
+814,known,1,5.0,clean,8.182,508624848,1,1,749,16,correct,True
+815,known,65,5.0,clean,22.166,1879499035,65,65,498,14,correct,True
+816,known,12,5.0,clean,8.664,1702313553,12,12,1233,12,correct,True
+817,known,33,5.0,clean,7.33,2067136970,33,33,624,12,correct,True
+818,known,45,5.0,clean,16.691,1305596787,45,45,672,16,correct,True
+819,known,4,5.0,clean,23.257,559299743,4,4,472,26,correct,True
+820,known,102,5.0,clean,2.737,418657959,102,102,913,11,correct,True
+821,known,62,5.0,clean,15.171,1082621945,62,62,678,14,correct,True
+822,known,34,5.0,clean,6.026,1296267892,34,34,613,12,correct,True
+823,known,83,5.0,clean,3.017,2042605115,83,83,1492,16,correct,True
+824,known,56,5.0,clean,16.06,1875492704,56,56,737,12,correct,True
+825,known,38,5.0,clean,20.702,308059943,38,38,549,16,correct,True
+826,known,88,5.0,clean,1.167,2014301910,88,88,756,22,correct,True
+827,known,24,5.0,clean,7.751,776857044,24,24,870,16,correct,True
+828,known,77,5.0,clean,2.844,1364489962,77,77,754,18,correct,True
+829,known,16,5.0,clean,7.908,46982312,16,16,551,12,correct,True
+830,unknown,10066,5.0,clean,18.496,1091704561,,97,21,11,no_match,False
+831,unknown,10011,5.0,clean,19.16,847485766,,15,19,9,no_match,False
+832,unknown,10024,5.0,clean,7.349,1998487224,,90,22,15,no_match,False
+833,unknown,10001,5.0,clean,7.495,1297161516,,79,11,9,no_match,False
+834,unknown,10012,5.0,clean,14.406,489539050,,0,15,15,no_match,False
+835,unknown,10078,5.0,clean,12.95,1122346784,,66,11,8,no_match,False
+836,unknown,10062,5.0,clean,15.353,1203692763,,48,13,11,no_match,False
+837,unknown,10026,5.0,clean,24.644,1322937854,,79,22,9,no_match,False
+838,unknown,10028,5.0,clean,22.32,1805287614,,29,17,15,no_match,False
+839,unknown,10045,5.0,clean,17.41,395054457,,15,16,14,no_match,False
+840,unknown,10002,5.0,clean,16.123,1358523276,,0,16,10,no_match,False
+841,unknown,10038,5.0,clean,20.226,1367215844,,18,19,17,no_match,False
+842,unknown,10003,5.0,clean,5.909,1657795892,,15,10,9,no_match,False
+843,unknown,10041,5.0,clean,2.571,315670803,,92,18,8,no_match,False
+844,unknown,10056,5.0,clean,17.503,1891695278,,17,9,8,no_match,False
+845,unknown,10060,5.0,clean,5.278,538171572,,91,17,12,no_match,False
+846,unknown,10023,5.0,clean,18.976,1593261284,,68,15,13,no_match,False
+847,unknown,10044,5.0,clean,5.602,1906203344,,88,23,16,no_match,False
+848,unknown,10031,5.0,clean,11.39,656701088,,35,13,10,no_match,False
+849,unknown,10049,5.0,clean,1.713,1136100560,,90,16,15,no_match,False
+850,hard_unknown,37,5.0,clean,13.902,142520430,,5,8,8,no_match,False
+851,hard_unknown,78,5.0,clean,5.355,1644476934,,19,24,9,no_match,False
+852,hard_unknown,96,5.0,clean,12.485,534554826,40,40,39,16,false_match,False
+853,hard_unknown,46,5.0,clean,12.739,1253095779,,92,15,14,no_match,False
+854,hard_unknown,50,5.0,clean,2.756,1818277397,,19,15,13,no_match,False
+855,known,15,5.0,20 dB,17.608,2128769337,15,15,692,15,correct,True
+856,known,44,5.0,20 dB,14.056,224075389,44,44,551,10,correct,True
+857,known,8,5.0,20 dB,24.185,774246248,8,8,251,8,correct,True
+858,known,1,5.0,20 dB,5.741,144654777,1,1,614,13,correct,True
+859,known,99,5.0,20 dB,13.62,1089351373,99,99,433,32,correct,True
+860,known,75,5.0,20 dB,8.151,521922567,75,75,986,16,correct,True
+861,known,4,5.0,20 dB,15.51,1179351419,4,4,887,32,correct,True
+862,known,69,5.0,20 dB,18.505,191090884,69,69,1053,14,correct,True
+863,known,36,5.0,20 dB,20.257,1533847906,36,36,362,14,correct,True
+864,known,2,5.0,20 dB,6.212,2025281448,2,2,553,13,correct,True
+865,known,63,5.0,20 dB,13.379,2021478473,63,63,605,9,correct,True
+866,known,20,5.0,20 dB,23.451,1898402729,20,20,875,13,correct,True
+867,known,22,5.0,20 dB,23.878,202552600,22,22,329,12,correct,True
+868,known,98,5.0,20 dB,15.56,1311947023,98,98,600,13,correct,True
+869,known,49,5.0,20 dB,20.104,511089162,49,49,461,10,correct,True
+870,known,81,5.0,20 dB,0.264,1334243985,81,81,665,9,correct,True
+871,known,74,5.0,20 dB,6.705,1511668625,74,74,644,14,correct,True
+872,known,19,5.0,20 dB,23.455,1053021445,19,19,1049,19,correct,True
+873,known,30,5.0,20 dB,11.331,52768292,30,30,959,10,correct,True
+874,known,66,5.0,20 dB,3.16,1326328085,66,66,740,13,correct,True
+875,unknown,10089,5.0,20 dB,15.747,1659866347,,12,10,10,no_match,False
+876,unknown,10087,5.0,20 dB,19.131,1542429863,,62,6,6,no_match,False
+877,unknown,10081,5.0,20 dB,1.019,981795000,,28,16,12,no_match,False
+878,unknown,10070,5.0,20 dB,15.352,1781453143,,11,12,8,no_match,False
+879,unknown,10056,5.0,20 dB,16.533,805077671,,17,6,6,no_match,False
+880,unknown,10041,5.0,20 dB,2.992,1388975957,,92,20,10,no_match,False
+881,unknown,10017,5.0,20 dB,9.434,1478019886,,81,8,6,no_match,False
+882,unknown,10095,5.0,20 dB,8.435,1065658948,,18,9,9,no_match,False
+883,unknown,10026,5.0,20 dB,13.525,600553713,,79,19,16,no_match,False
+884,unknown,10043,5.0,20 dB,12.628,1506138657,,21,13,10,no_match,False
+885,unknown,10097,5.0,20 dB,11.827,1482188681,,66,9,6,no_match,False
+886,unknown,10037,5.0,20 dB,5.385,1918819344,,67,7,6,no_match,False
+887,unknown,10059,5.0,20 dB,5.712,1009562064,,12,20,12,no_match,False
+888,unknown,10046,5.0,20 dB,10.468,1829077949,,39,10,8,no_match,False
+889,unknown,10051,5.0,20 dB,12.54,333455244,,92,6,5,no_match,False
+890,unknown,10016,5.0,20 dB,6.126,2066524827,,97,20,9,no_match,False
+891,unknown,10058,5.0,20 dB,0.424,1200236007,,43,18,14,no_match,False
+892,unknown,10055,5.0,20 dB,3.743,1766104550,,17,15,13,no_match,False
+893,unknown,10024,5.0,20 dB,12.371,1767167290,,100,11,10,no_match,False
+894,unknown,10005,5.0,20 dB,5.971,322107489,,22,8,8,no_match,False
+895,hard_unknown,46,5.0,20 dB,14.357,469832111,,31,21,12,no_match,False
+896,hard_unknown,50,5.0,20 dB,1.42,1629419004,,19,12,11,no_match,False
+897,hard_unknown,14,5.0,20 dB,13.222,1904303507,,6,20,13,no_match,False
+898,hard_unknown,78,5.0,20 dB,20.254,1144023738,,19,16,9,no_match,False
+899,hard_unknown,37,5.0,20 dB,4.151,277523136,,23,11,8,no_match,False
+900,known,33,5.0,10 dB,19.076,1346713275,33,33,262,12,correct,True
+901,known,0,5.0,10 dB,16.95,232433615,0,0,496,8,correct,True
+902,known,67,5.0,10 dB,19.692,1018163185,67,67,684,9,correct,True
+903,known,22,5.0,10 dB,20.489,1405567993,22,22,297,8,correct,True
+904,known,80,5.0,10 dB,20.214,572512369,80,80,346,21,correct,True
+905,known,62,5.0,10 dB,8.467,1911344917,62,62,409,17,correct,True
+906,known,99,5.0,10 dB,20.354,1327066924,99,99,260,24,correct,True
+907,known,29,5.0,10 dB,22.288,1487551046,29,29,401,14,correct,True
+908,known,75,5.0,10 dB,10.991,57640647,75,75,361,20,correct,True
+909,known,76,5.0,10 dB,2.958,1714883658,76,76,248,12,correct,True
+910,known,15,5.0,10 dB,7.985,1084878039,15,15,471,10,correct,True
+911,known,5,5.0,10 dB,2.248,455321880,5,5,249,11,correct,True
+912,known,11,5.0,10 dB,9.208,601449565,11,11,313,9,correct,True
+913,known,95,5.0,10 dB,2.981,1219472346,95,95,314,13,correct,True
+914,known,102,5.0,10 dB,1.866,1645134451,102,102,451,15,correct,True
+915,known,98,5.0,10 dB,3.727,1895434618,98,98,339,12,correct,True
+916,known,84,5.0,10 dB,3.118,1563491066,84,84,334,21,correct,True
+917,known,25,5.0,10 dB,15.054,2091450878,25,25,350,12,correct,True
+918,known,9,5.0,10 dB,6.32,892368836,9,9,537,8,correct,True
+919,known,10,5.0,10 dB,6.206,141682902,10,10,417,7,correct,True
+920,known,71,5.0,10 dB,20.84,1720296564,71,71,257,10,correct,True
+921,known,87,5.0,10 dB,10.448,474901122,87,87,599,11,correct,True
+922,known,100,5.0,10 dB,18.971,1095810643,100,100,569,14,correct,True
+923,known,16,5.0,10 dB,23.291,358388522,16,16,583,19,correct,True
+924,known,85,5.0,10 dB,7.119,59618022,85,85,218,15,correct,True
+925,known,101,5.0,10 dB,12.406,1942764287,101,101,315,13,correct,True
+926,known,53,5.0,10 dB,6.811,1727369657,53,53,348,10,correct,True
+927,known,103,5.0,10 dB,18.225,1690511322,103,103,413,9,correct,True
+928,known,97,5.0,10 dB,4.59,1727477364,97,97,330,11,correct,True
+929,known,58,5.0,10 dB,4.739,821634262,58,58,607,13,correct,True
+930,known,47,5.0,10 dB,14.532,718357,47,47,468,17,correct,True
+931,known,88,5.0,10 dB,23.461,16347903,88,88,227,10,correct,True
+932,known,42,5.0,10 dB,12.985,1926601420,42,42,321,28,correct,True
+933,known,34,5.0,10 dB,14.948,1109646087,34,34,350,12,correct,True
+934,known,79,5.0,10 dB,13.367,684755547,79,79,289,14,correct,True
+935,known,18,5.0,10 dB,10.474,779087719,18,18,572,14,correct,True
+936,known,27,5.0,10 dB,9.971,1638579190,27,27,308,9,correct,True
+937,known,30,5.0,10 dB,16.303,827100132,30,30,398,9,correct,True
+938,known,94,5.0,10 dB,23.584,932635214,94,94,301,11,correct,True
+939,known,17,5.0,10 dB,17.593,1804521802,17,17,308,11,correct,True
+940,known,73,5.0,10 dB,6.771,944712338,73,73,328,25,correct,True
+941,known,91,5.0,10 dB,0.421,1616173477,91,91,400,7,correct,True
+942,known,32,5.0,10 dB,10.699,510480367,32,32,313,15,correct,True
+943,known,3,5.0,10 dB,4.3,715854997,3,3,341,9,correct,True
+944,known,40,5.0,10 dB,9.526,1965483685,40,40,284,12,correct,True
+945,known,66,5.0,10 dB,11.93,1701876376,66,66,330,10,correct,True
+946,known,64,5.0,10 dB,11.029,1255196158,64,64,579,12,correct,True
+947,known,43,5.0,10 dB,8.736,507079736,43,43,504,10,correct,True
+948,known,69,5.0,10 dB,9.608,1750834957,69,69,343,20,correct,True
+949,known,26,5.0,10 dB,11.752,231386380,26,26,623,14,correct,True
+950,known,92,5.0,10 dB,22.147,1371007266,92,92,481,15,correct,True
+951,known,21,5.0,10 dB,9.001,1650599954,21,21,281,20,correct,True
+952,known,72,5.0,10 dB,4.254,2042813480,72,72,538,13,correct,True
+953,known,24,5.0,10 dB,8.602,368452308,24,24,264,39,correct,True
+954,known,56,5.0,10 dB,10.453,748962579,56,56,501,10,correct,True
+955,known,81,5.0,10 dB,21.474,695063832,81,81,408,7,correct,True
+956,known,44,5.0,10 dB,9.184,1979518049,44,44,252,18,correct,True
+957,known,86,5.0,10 dB,24.743,1312546850,86,86,261,15,correct,True
+958,known,31,5.0,10 dB,16.965,1938225976,31,31,428,12,correct,True
+959,known,49,5.0,10 dB,13.166,1478858067,49,49,397,6,correct,True
+960,known,48,5.0,10 dB,1.993,441003456,48,48,475,8,correct,True
+961,known,105,5.0,10 dB,12.094,960188201,105,105,497,16,correct,True
+962,known,7,5.0,10 dB,15.811,1930625172,7,7,700,8,correct,True
+963,known,83,5.0,10 dB,2.07,1549408021,83,83,541,13,correct,True
+964,known,54,5.0,10 dB,21.136,1843531475,54,54,343,12,correct,True
+965,known,68,5.0,10 dB,12.073,400836760,68,68,617,14,correct,True
+966,known,19,5.0,10 dB,11.981,662833217,19,19,531,10,correct,True
+967,known,20,5.0,10 dB,0.14,1302752532,20,20,595,9,correct,True
+968,known,93,5.0,10 dB,13.265,394705931,93,93,303,9,correct,True
+969,known,89,5.0,10 dB,4.112,794519977,89,89,660,18,correct,True
+970,known,60,5.0,10 dB,14.16,1079463377,60,60,452,13,correct,True
+971,known,41,5.0,10 dB,24.282,293374186,41,41,324,15,correct,True
+972,known,2,5.0,10 dB,17.365,1419094797,2,2,593,18,correct,True
+973,known,70,5.0,10 dB,12.217,1129586689,70,70,469,13,correct,True
+974,known,6,5.0,10 dB,8.321,652085959,6,6,393,9,correct,True
+975,known,13,5.0,10 dB,13.622,1392502766,13,13,394,11,correct,True
+976,known,45,5.0,10 dB,7.547,1025605807,45,45,601,11,correct,True
+977,known,1,5.0,10 dB,8.871,891765957,1,1,478,13,correct,True
+978,known,38,5.0,10 dB,12.491,1062596597,38,38,551,14,correct,True
+979,known,39,5.0,10 dB,12.735,1653549945,39,39,266,27,correct,True
+980,known,4,5.0,10 dB,2.474,1772766066,4,4,325,26,correct,True
+981,known,63,5.0,10 dB,15.233,982881704,63,63,634,8,correct,True
+982,known,104,5.0,10 dB,3.891,338652599,104,104,274,10,correct,True
+983,known,55,5.0,10 dB,10.614,1795429534,55,55,447,17,correct,True
+984,known,12,5.0,10 dB,7.773,786827053,12,12,351,12,correct,True
+985,known,65,5.0,10 dB,18.418,1574920236,65,65,291,12,correct,True
+986,known,35,5.0,10 dB,0.905,1605979591,35,35,473,13,correct,True
+987,known,51,5.0,10 dB,6.513,1197865725,51,51,295,20,correct,True
+988,known,36,5.0,10 dB,7.049,1439685608,36,36,179,15,correct,True
+989,known,23,5.0,10 dB,6.328,520050377,23,23,219,16,correct,True
+990,known,74,5.0,10 dB,16.137,2027994961,74,74,771,10,correct,True
+991,known,52,5.0,10 dB,10.833,412957600,52,52,334,10,correct,True
+992,known,57,5.0,10 dB,14.048,436395912,57,57,540,26,correct,True
+993,known,8,5.0,10 dB,19.599,352398060,8,8,423,11,correct,True
+994,known,77,5.0,10 dB,16.868,1855496174,77,77,391,25,correct,True
+995,known,90,5.0,10 dB,1.075,988343576,90,90,283,15,correct,True
+996,known,61,5.0,10 dB,21.235,1837478298,61,61,322,15,correct,True
+997,known,82,5.0,10 dB,20.266,1706059017,82,82,405,12,correct,True
+998,known,59,5.0,10 dB,22.113,506009078,59,59,268,13,correct,True
+999,known,28,5.0,10 dB,18.5,1123830840,28,28,360,15,correct,True
+1000,known,82,5.0,10 dB,20.629,225810986,82,82,338,11,correct,True
+1001,known,60,5.0,10 dB,17.754,1059544204,60,60,315,19,correct,True
+1002,known,16,5.0,10 dB,4.74,1979090380,16,16,672,13,correct,True
+1003,known,73,5.0,10 dB,0.652,1965680465,73,73,646,15,correct,True
+1004,known,70,5.0,10 dB,4.989,775841772,70,70,360,12,correct,True
+1005,known,72,5.0,10 dB,2.475,239713848,72,72,423,11,correct,True
+1006,known,31,5.0,10 dB,16.183,1077898791,31,31,606,12,correct,True
+1007,known,41,5.0,10 dB,11.52,574254358,41,41,478,16,correct,True
+1008,known,77,5.0,10 dB,2.582,1637505952,77,77,639,21,correct,True
+1009,known,51,5.0,10 dB,18.485,1417709824,51,51,453,21,correct,True
+1010,known,7,5.0,10 dB,23.597,1100181924,7,7,568,7,correct,True
+1011,known,81,5.0,10 dB,5.146,1055371496,81,81,328,23,correct,True
+1012,known,90,5.0,10 dB,23.109,1945578933,90,90,294,15,correct,True
+1013,known,25,5.0,10 dB,10.555,52452128,25,25,294,10,correct,True
+1014,known,36,5.0,10 dB,4.875,399257698,36,36,527,16,correct,True
+1015,known,63,5.0,10 dB,9.35,363238182,63,63,322,11,correct,True
+1016,known,40,5.0,10 dB,4.185,1650544554,40,40,469,14,correct,True
+1017,known,74,5.0,10 dB,5.202,1350391015,74,74,686,32,correct,True
+1018,known,23,5.0,10 dB,19.294,604513451,23,23,494,21,correct,True
+1019,known,10,5.0,10 dB,11.37,1268996361,10,10,379,11,correct,True
+1020,known,83,5.0,10 dB,16.682,14379226,83,83,303,19,correct,True
+1021,known,64,5.0,10 dB,5.543,1300851498,64,64,346,20,correct,True
+1022,known,71,5.0,10 dB,24.886,144017798,71,71,299,11,correct,True
+1023,known,92,5.0,10 dB,2.038,1779796591,92,92,484,7,correct,True
+1024,known,103,5.0,10 dB,19.367,222376619,103,103,473,10,correct,True
+1025,known,68,5.0,10 dB,17.086,1541895353,68,68,400,11,correct,True
+1026,known,85,5.0,10 dB,21.695,1776491867,85,85,273,17,correct,True
+1027,known,8,5.0,10 dB,18.023,454777943,8,8,278,13,correct,True
+1028,known,20,5.0,10 dB,13.625,1970385198,20,20,439,10,correct,True
+1029,known,55,5.0,10 dB,24.98,1743481855,55,55,478,13,correct,True
+1030,known,26,5.0,10 dB,20.826,1169714524,26,26,559,25,correct,True
+1031,known,42,5.0,10 dB,16.528,1281303127,42,42,461,14,correct,True
+1032,known,1,5.0,10 dB,14.742,1623194761,1,1,359,11,correct,True
+1033,known,45,5.0,10 dB,12.11,564959657,45,45,284,14,correct,True
+1034,known,43,5.0,10 dB,9.497,456504256,43,43,754,11,correct,True
+1035,known,69,5.0,10 dB,19.737,2072950131,69,69,648,22,correct,True
+1036,known,94,5.0,10 dB,16.84,1301130738,94,94,365,12,correct,True
+1037,known,53,5.0,10 dB,19.327,1870518447,53,53,341,6,correct,True
+1038,known,27,5.0,10 dB,12.907,337919435,27,27,570,12,correct,True
+1039,known,29,5.0,10 dB,19.022,2072808703,29,29,409,13,correct,True
+1040,known,102,5.0,10 dB,23.642,1552650585,102,102,355,19,correct,True
+1041,known,67,5.0,10 dB,3.814,136093311,67,67,409,11,correct,True
+1042,known,6,5.0,10 dB,23.44,1371542756,6,6,252,10,correct,True
+1043,known,84,5.0,10 dB,12.018,1298431436,84,84,292,26,correct,True
+1044,known,33,5.0,10 dB,11.211,686257981,33,33,349,14,correct,True
+1045,known,44,5.0,10 dB,11.394,2175031,44,44,352,12,correct,True
+1046,known,34,5.0,10 dB,24.117,661093295,34,34,321,9,correct,True
+1047,known,22,5.0,10 dB,14.115,1476768187,22,22,511,10,correct,True
+1048,known,39,5.0,10 dB,20.852,1209858402,39,39,562,13,correct,True
+1049,known,28,5.0,10 dB,12.87,1291272873,28,28,462,11,correct,True
+1050,known,18,5.0,10 dB,9.025,175110971,18,18,278,17,correct,True
+1051,known,9,5.0,10 dB,12.663,632240102,9,9,285,14,correct,True
+1052,known,97,5.0,10 dB,2.363,1935157718,97,97,260,11,correct,True
+1053,known,0,5.0,10 dB,11.335,1911767571,0,0,436,8,correct,True
+1054,known,54,5.0,10 dB,18.863,1154839926,54,54,311,11,correct,True
+1055,known,87,5.0,10 dB,5.616,202982896,87,87,286,20,correct,True
+1056,known,88,5.0,10 dB,18.043,855287454,88,88,464,10,correct,True
+1057,known,101,5.0,10 dB,18.369,234119833,101,101,625,14,correct,True
+1058,known,35,5.0,10 dB,8.777,280178582,35,35,513,13,correct,True
+1059,known,17,5.0,10 dB,21.564,1482877161,17,17,293,11,correct,True
+1060,known,89,5.0,10 dB,14.983,469307964,89,89,339,14,correct,True
+1061,known,105,5.0,10 dB,6.974,1711919389,105,105,530,13,correct,True
+1062,known,65,5.0,10 dB,8.777,498161755,65,65,558,14,correct,True
+1063,known,86,5.0,10 dB,3.874,186790982,86,86,375,11,correct,True
+1064,known,56,5.0,10 dB,0.258,1882296099,56,56,566,12,correct,True
+1065,known,30,5.0,10 dB,18.054,574635107,30,30,228,6,correct,True
+1066,known,104,5.0,10 dB,12.764,1173044580,104,104,311,13,correct,True
+1067,known,91,5.0,10 dB,10.091,625943836,91,91,217,9,correct,True
+1068,known,79,5.0,10 dB,12.554,1533219687,79,79,376,14,correct,True
+1069,known,12,5.0,10 dB,24.782,152989228,12,12,443,8,correct,True
+1070,known,100,5.0,10 dB,18.473,1609900216,100,100,307,15,correct,True
+1071,known,13,5.0,10 dB,7.941,2105760416,13,13,429,8,correct,True
+1072,known,19,5.0,10 dB,15.31,1674549894,19,19,432,9,correct,True
+1073,known,95,5.0,10 dB,3.007,128831577,95,95,325,19,correct,True
+1074,known,93,5.0,10 dB,15.892,757822965,93,93,330,10,correct,True
+1075,known,11,5.0,10 dB,14.907,1031322495,11,11,544,18,correct,True
+1076,known,32,5.0,10 dB,1.368,1275385655,32,32,492,18,correct,True
+1077,known,3,5.0,10 dB,22.163,282464751,3,3,224,13,correct,True
+1078,known,4,5.0,10 dB,10.196,521126201,4,4,525,17,correct,True
+1079,known,47,5.0,10 dB,7.145,135366442,47,47,357,11,correct,True
+1080,known,59,5.0,10 dB,18.128,902913617,59,59,296,6,correct,True
+1081,known,76,5.0,10 dB,21.981,1168661405,76,76,292,16,correct,True
+1082,known,49,5.0,10 dB,21.992,809606527,49,49,417,6,correct,True
+1083,known,5,5.0,10 dB,3.409,1486470354,5,5,294,12,correct,True
+1084,known,48,5.0,10 dB,24.574,1790005679,48,48,435,10,correct,True
+1085,known,75,5.0,10 dB,14.292,1546464584,75,75,323,13,correct,True
+1086,known,2,5.0,10 dB,24.437,2078018495,2,2,361,13,correct,True
+1087,known,99,5.0,10 dB,4.341,1842450767,99,99,524,17,correct,True
+1088,known,66,5.0,10 dB,2.775,448239783,66,66,265,9,correct,True
+1089,known,58,5.0,10 dB,12.648,773958745,58,58,274,10,correct,True
+1090,known,80,5.0,10 dB,15.471,1389774148,80,80,462,16,correct,True
+1091,known,38,5.0,10 dB,10.428,553258524,38,38,537,13,correct,True
+1092,known,52,5.0,10 dB,7.514,1202409314,52,52,338,15,correct,True
+1093,known,57,5.0,10 dB,13.415,1913493426,57,57,336,22,correct,True
+1094,known,21,5.0,10 dB,10.003,1960012836,21,21,492,13,correct,True
+1095,known,15,5.0,10 dB,17.181,542356767,15,15,595,14,correct,True
+1096,known,24,5.0,10 dB,2.644,1538719367,24,24,472,11,correct,True
+1097,known,62,5.0,10 dB,17.148,1025337685,62,62,297,16,correct,True
+1098,known,61,5.0,10 dB,24.888,1648652666,61,61,551,15,correct,True
+1099,known,98,5.0,10 dB,8.876,929592115,98,98,215,12,correct,True
+1100,unknown,10054,5.0,10 dB,15.602,1092044322,,12,8,8,no_match,False
+1101,unknown,10078,5.0,10 dB,16.04,747578030,,34,11,10,no_match,False
+1102,unknown,10081,5.0,10 dB,2.916,1734538618,,28,14,10,no_match,False
+1103,unknown,10036,5.0,10 dB,7.482,1486575085,,66,8,7,no_match,False
+1104,unknown,10022,5.0,10 dB,7.589,529197580,,66,14,9,no_match,False
+1105,unknown,10031,5.0,10 dB,4.186,1370321682,,35,15,12,no_match,False
+1106,unknown,10046,5.0,10 dB,14.032,387838746,,34,11,7,no_match,False
+1107,unknown,10015,5.0,10 dB,17.292,1513061446,,68,17,15,no_match,False
+1108,unknown,10037,5.0,10 dB,20.216,1564889602,,99,7,6,no_match,False
+1109,unknown,10068,5.0,10 dB,16.697,1376189762,,6,12,12,no_match,False
+1110,unknown,10067,5.0,10 dB,2.657,414259468,,33,22,20,no_match,False
+1111,unknown,10000,5.0,10 dB,19.111,209800518,,1,4,4,no_match,False
+1112,unknown,10045,5.0,10 dB,17.562,1916516504,,15,11,11,no_match,False
+1113,unknown,10069,5.0,10 dB,9.791,1380139685,,10,8,8,no_match,False
+1114,unknown,10070,5.0,10 dB,3.307,1058363339,,8,11,9,no_match,False
+1115,unknown,10097,5.0,10 dB,14.647,464732830,,79,10,9,no_match,False
+1116,unknown,10013,5.0,10 dB,21.523,1692926119,,33,18,14,no_match,False
+1117,unknown,10099,5.0,10 dB,4.397,1104510442,,3,12,8,no_match,False
+1118,unknown,10077,5.0,10 dB,1.057,1355401664,,92,21,13,no_match,False
+1119,unknown,10071,5.0,10 dB,9.963,61919893,,33,9,8,no_match,False
+1120,unknown,10060,5.0,10 dB,22.606,486201693,,66,19,14,no_match,False
+1121,unknown,10055,5.0,10 dB,22.361,1578240507,,17,15,8,no_match,False
+1122,unknown,10096,5.0,10 dB,18.423,2024679500,,79,20,8,no_match,False
+1123,unknown,10014,5.0,10 dB,16.426,1646891799,,34,15,11,no_match,False
+1124,unknown,10018,5.0,10 dB,2.929,1580988209,,81,12,10,no_match,False
+1125,unknown,10087,5.0,10 dB,23.284,910406965,,81,8,7,no_match,False
+1126,unknown,10009,5.0,10 dB,19.151,1727970624,,99,9,8,no_match,False
+1127,unknown,10047,5.0,10 dB,22.017,1243862569,,92,18,12,no_match,False
+1128,unknown,10079,5.0,10 dB,15.888,2143435899,,88,16,15,no_match,False
+1129,unknown,10076,5.0,10 dB,22.447,751757730,,43,7,5,no_match,False
+1130,unknown,10002,5.0,10 dB,23.723,444539721,0,0,34,9,false_match,False
+1131,unknown,10001,5.0,10 dB,4.712,454046766,,33,9,8,no_match,False
+1132,unknown,10040,5.0,10 dB,4.064,1616714921,,79,19,16,no_match,False
+1133,unknown,10023,5.0,10 dB,16.942,1369662653,,68,13,12,no_match,False
+1134,unknown,10053,5.0,10 dB,7.181,780449728,,19,11,10,no_match,False
+1135,unknown,10005,5.0,10 dB,5.32,1507020486,,75,9,9,no_match,False
+1136,unknown,10041,5.0,10 dB,2.387,1596538763,,92,15,6,no_match,False
+1137,unknown,10064,5.0,10 dB,7.501,340816885,,45,10,9,no_match,False
+1138,unknown,10050,5.0,10 dB,22.964,723022736,,4,7,7,no_match,False
+1139,unknown,10003,5.0,10 dB,0.751,800779061,,23,10,9,no_match,False
+1140,unknown,10006,5.0,10 dB,12.424,1769760033,,5,16,15,no_match,False
+1141,unknown,10083,5.0,10 dB,22.821,366507777,,89,11,9,no_match,False
+1142,unknown,10085,5.0,10 dB,15.173,455875738,,40,15,12,no_match,False
+1143,unknown,10092,5.0,10 dB,14.67,2134582339,,70,14,13,no_match,False
+1144,unknown,10035,5.0,10 dB,1.625,1128945962,,72,10,9,no_match,False
+1145,unknown,10034,5.0,10 dB,17.4,865710330,,45,18,12,no_match,False
+1146,unknown,10094,5.0,10 dB,12.433,164576242,,27,9,7,no_match,False
+1147,unknown,10026,5.0,10 dB,4.748,1893025660,,79,22,20,no_match,False
+1148,unknown,10065,5.0,10 dB,22.161,503196613,,67,11,10,no_match,False
+1149,unknown,10012,5.0,10 dB,9.307,228462925,,3,12,12,no_match,False
+1150,unknown,10074,5.0,10 dB,6.959,2145937213,,59,19,12,no_match,False
+1151,unknown,10039,5.0,10 dB,13.498,719960879,,72,10,10,no_match,False
+1152,unknown,10010,5.0,10 dB,20.155,718745724,,67,10,9,no_match,False
+1153,unknown,10098,5.0,10 dB,10.994,296950174,,79,11,7,no_match,False
+1154,unknown,10089,5.0,10 dB,2.911,1281622602,,12,10,7,no_match,False
+1155,unknown,10056,5.0,10 dB,13.906,2040905047,,17,9,8,no_match,False
+1156,unknown,10033,5.0,10 dB,3.085,361958792,,97,12,11,no_match,False
+1157,unknown,10004,5.0,10 dB,18.613,887000871,,0,14,11,no_match,False
+1158,unknown,10072,5.0,10 dB,8.399,1277189383,,40,15,10,no_match,False
+1159,unknown,10044,5.0,10 dB,0.242,1682567302,88,88,38,16,false_match,False
+1160,unknown,10028,5.0,10 dB,5.017,887158633,,13,14,13,no_match,False
+1161,unknown,10063,5.0,10 dB,15.312,2123215048,,22,9,8,no_match,False
+1162,unknown,10066,5.0,10 dB,3.691,935903310,,39,15,10,no_match,False
+1163,unknown,10086,5.0,10 dB,14.78,606018462,,66,14,11,no_match,False
+1164,unknown,10020,5.0,10 dB,24.053,1995128234,,68,9,8,no_match,False
+1165,unknown,10029,5.0,10 dB,16.263,311006323,,12,14,8,no_match,False
+1166,unknown,10059,5.0,10 dB,2.937,434539106,,12,13,10,no_match,False
+1167,unknown,10090,5.0,10 dB,9.249,1570323327,,82,13,11,no_match,False
+1168,unknown,10061,5.0,10 dB,19.285,201786531,,16,14,14,no_match,False
+1169,unknown,10025,5.0,10 dB,0.131,1711417299,,7,10,9,no_match,False
+1170,unknown,10075,5.0,10 dB,6.561,2076342055,,41,11,10,no_match,False
+1171,unknown,10058,5.0,10 dB,13.864,2016041629,,43,22,10,no_match,False
+1172,unknown,10042,5.0,10 dB,0.445,1016616165,,68,10,9,no_match,False
+1173,unknown,10093,5.0,10 dB,4.004,330134424,,18,14,11,no_match,False
+1174,unknown,10095,5.0,10 dB,9.067,39816141,,93,10,9,no_match,False
+1175,unknown,10084,5.0,10 dB,20.43,193015289,,48,8,6,no_match,False
+1176,unknown,10017,5.0,10 dB,9.976,755030033,,81,12,8,no_match,False
+1177,unknown,10008,5.0,10 dB,16.967,1014743748,,16,14,9,no_match,False
+1178,unknown,10043,5.0,10 dB,4.996,1874908378,,77,21,17,no_match,False
+1179,unknown,10052,5.0,10 dB,12.543,367547115,,20,15,7,no_match,False
+1180,unknown,10011,5.0,10 dB,20.326,2140133969,,15,15,10,no_match,False
+1181,unknown,10007,5.0,10 dB,2.696,1976113530,,22,8,7,no_match,False
+1182,unknown,10024,5.0,10 dB,10.718,505298761,,90,16,14,no_match,False
+1183,unknown,10032,5.0,10 dB,3.912,889391997,,83,21,9,no_match,False
+1184,unknown,10091,5.0,10 dB,3.14,580104721,,58,14,11,no_match,False
+1185,unknown,10080,5.0,10 dB,2.068,1969307490,,30,13,8,no_match,False
+1186,unknown,10049,5.0,10 dB,22.132,1300020756,,90,15,12,no_match,False
+1187,unknown,10030,5.0,10 dB,2.616,1972373561,,2,12,10,no_match,False
+1188,unknown,10051,5.0,10 dB,22.801,1414144399,,54,5,5,no_match,False
+1189,unknown,10082,5.0,10 dB,21.059,2100306467,,69,13,12,no_match,False
+1190,unknown,10057,5.0,10 dB,13.159,1720611543,,85,9,8,no_match,False
+1191,unknown,10048,5.0,10 dB,16.085,705640833,,60,15,11,no_match,False
+1192,unknown,10019,5.0,10 dB,12.092,138862754,,65,16,16,no_match,False
+1193,unknown,10062,5.0,10 dB,18.8,2129195635,48,48,40,7,false_match,False
+1194,unknown,10016,5.0,10 dB,14.406,1486281444,,9,15,9,no_match,False
+1195,unknown,10088,5.0,10 dB,11.481,227756432,,86,10,8,no_match,False
+1196,unknown,10021,5.0,10 dB,18.325,2129826981,,32,9,6,no_match,False
+1197,unknown,10038,5.0,10 dB,12.494,617470018,,18,20,13,no_match,False
+1198,unknown,10073,5.0,10 dB,10.123,70709343,,73,10,9,no_match,False
+1199,unknown,10027,5.0,10 dB,4.189,1740957652,,31,12,12,no_match,False
+1200,unknown,10081,5.0,10 dB,22.427,872769200,,28,16,13,no_match,False
+1201,unknown,10047,5.0,10 dB,14.539,539157817,,92,19,13,no_match,False
+1202,unknown,10029,5.0,10 dB,13.693,1832635954,,12,11,11,no_match,False
+1203,unknown,10028,5.0,10 dB,13.689,1272341103,,89,12,8,no_match,False
+1204,unknown,10066,5.0,10 dB,13.697,1552021070,,74,13,11,no_match,False
+1205,unknown,10053,5.0,10 dB,13.356,289014043,19,19,30,10,false_match,False
+1206,unknown,10026,5.0,10 dB,24.327,2147026524,79,79,34,9,false_match,False
+1207,unknown,10067,5.0,10 dB,5.146,553607757,,33,17,14,no_match,False
+1208,unknown,10011,5.0,10 dB,13.271,1433633907,,34,9,9,no_match,False
+1209,unknown,10019,5.0,10 dB,14.032,582947481,,26,12,12,no_match,False
+1210,unknown,10022,5.0,10 dB,18.416,605541047,,66,11,9,no_match,False
+1211,unknown,10084,5.0,10 dB,14.611,1397298529,,28,14,9,no_match,False
+1212,unknown,10070,5.0,10 dB,19.592,1403732423,,82,14,8,no_match,False
+1213,unknown,10024,5.0,10 dB,21.687,1946809825,,61,12,12,no_match,False
+1214,unknown,10049,5.0,10 dB,1.598,747150174,,84,13,13,no_match,False
+1215,unknown,10077,5.0,10 dB,14.125,987927314,,31,16,10,no_match,False
+1216,unknown,10090,5.0,10 dB,19.822,2036001303,,12,8,8,no_match,False
+1217,unknown,10032,5.0,10 dB,12.244,832215315,83,83,32,16,false_match,False
+1218,unknown,10054,5.0,10 dB,7.849,695980297,,67,12,10,no_match,False
+1219,unknown,10085,5.0,10 dB,14.386,781644412,,40,15,11,no_match,False
+1220,unknown,10035,5.0,10 dB,9.433,651042411,,61,9,8,no_match,False
+1221,unknown,10094,5.0,10 dB,6.967,1670787159,,27,9,8,no_match,False
+1222,unknown,10045,5.0,10 dB,2.956,1429476650,,31,9,7,no_match,False
+1223,unknown,10003,5.0,10 dB,19.228,911326886,,15,16,15,no_match,False
+1224,unknown,10046,5.0,10 dB,14.242,1982595138,,34,11,9,no_match,False
+1225,unknown,10036,5.0,10 dB,7.755,2002309700,,52,9,9,no_match,False
+1226,unknown,10027,5.0,10 dB,8.846,2125696706,,31,16,8,no_match,False
+1227,unknown,10064,5.0,10 dB,11.597,1468375515,,36,12,11,no_match,False
+1228,unknown,10041,5.0,10 dB,18.404,1524101007,92,92,30,12,false_match,False
+1229,unknown,10012,5.0,10 dB,6.442,315510294,,105,12,6,no_match,False
+1230,unknown,10099,5.0,10 dB,16.196,178122521,,98,10,8,no_match,False
+1231,unknown,10030,5.0,10 dB,23.549,1943006593,,2,25,14,no_match,False
+1232,unknown,10031,5.0,10 dB,9.676,1888502696,,35,10,10,no_match,False
+1233,unknown,10010,5.0,10 dB,23.736,1340735962,,57,9,9,no_match,False
+1234,unknown,10001,5.0,10 dB,0.307,389047093,,66,14,12,no_match,False
+1235,unknown,10068,5.0,10 dB,16.004,731979151,,6,21,12,no_match,False
+1236,unknown,10063,5.0,10 dB,3.019,1297630412,,84,14,7,no_match,False
+1237,unknown,10023,5.0,10 dB,2.02,1876499808,,18,9,8,no_match,False
+1238,unknown,10098,5.0,10 dB,12.935,1667536965,,91,10,8,no_match,False
+1239,unknown,10072,5.0,10 dB,17.232,1550485620,98,98,25,11,false_match,False
+1240,unknown,10062,5.0,10 dB,11.99,526076028,,48,21,7,no_match,False
+1241,unknown,10016,5.0,10 dB,21.47,641484387,,38,12,8,no_match,False
+1242,unknown,10021,5.0,10 dB,0.502,629896263,,10,9,8,no_match,False
+1243,unknown,10074,5.0,10 dB,7.212,476261045,,34,20,19,no_match,False
+1244,unknown,10043,5.0,10 dB,7.48,1827984511,,77,23,20,no_match,False
+1245,unknown,10000,5.0,10 dB,23.591,2082307530,20,20,30,7,false_match,False
+1246,unknown,10091,5.0,10 dB,10.76,1264316714,,10,15,11,no_match,False
+1247,unknown,10069,5.0,10 dB,9.662,1647840026,,48,9,7,no_match,False
+1248,unknown,10033,5.0,10 dB,15.883,1279025145,,97,11,9,no_match,False
+1249,unknown,10078,5.0,10 dB,19.726,1544333787,,92,11,7,no_match,False
+1250,unknown,10015,5.0,10 dB,1.872,1370830650,,38,12,8,no_match,False
+1251,unknown,10008,5.0,10 dB,8.754,899302116,,36,14,12,no_match,False
+1252,unknown,10096,5.0,10 dB,19.707,36324977,,79,11,8,no_match,False
+1253,unknown,10002,5.0,10 dB,20.847,841486263,,0,20,9,no_match,False
+1254,unknown,10042,5.0,10 dB,4.111,613685034,,9,9,8,no_match,False
+1255,unknown,10079,5.0,10 dB,8.088,2074432609,,75,15,15,no_match,False
+1256,unknown,10076,5.0,10 dB,11.885,2040014774,,48,8,6,no_match,False
+1257,unknown,10038,5.0,10 dB,19.354,1278038257,,87,16,14,no_match,False
+1258,unknown,10037,5.0,10 dB,10.964,1345622633,,67,15,8,no_match,False
+1259,unknown,10017,5.0,10 dB,10.456,296436562,,31,12,7,no_match,False
+1260,unknown,10055,5.0,10 dB,17.006,1489300165,,17,18,7,no_match,False
+1261,unknown,10051,5.0,10 dB,12.698,1689601455,,92,8,5,no_match,False
+1262,unknown,10034,5.0,10 dB,16.377,337506799,,45,15,13,no_match,False
+1263,unknown,10080,5.0,10 dB,10.848,617253807,,10,11,9,no_match,False
+1264,unknown,10061,5.0,10 dB,2.61,1241816867,,16,13,8,no_match,False
+1265,unknown,10082,5.0,10 dB,4.175,945791229,,45,24,17,no_match,False
+1266,unknown,10004,5.0,10 dB,10.989,1583578491,,0,24,9,no_match,False
+1267,unknown,10089,5.0,10 dB,24.06,1696636196,,82,14,12,no_match,False
+1268,unknown,10060,5.0,10 dB,23.843,966142800,,88,15,13,no_match,False
+1269,unknown,10086,5.0,10 dB,19.546,1259322032,,66,9,7,no_match,False
+1270,unknown,10058,5.0,10 dB,1.116,262144233,,17,12,12,no_match,False
+1271,unknown,10013,5.0,10 dB,20.418,1393771368,33,33,25,9,false_match,False
+1272,unknown,10014,5.0,10 dB,17.53,188363089,,99,12,9,no_match,False
+1273,unknown,10093,5.0,10 dB,15.317,672441808,,18,12,8,no_match,False
+1274,unknown,10057,5.0,10 dB,16.922,1079799473,,30,12,9,no_match,False
+1275,unknown,10018,5.0,10 dB,19.605,250660975,,86,14,12,no_match,False
+1276,unknown,10040,5.0,10 dB,15.649,1113135964,,76,16,11,no_match,False
+1277,unknown,10092,5.0,10 dB,2.31,1830277969,,28,12,7,no_match,False
+1278,unknown,10073,5.0,10 dB,15.445,1734078640,,26,8,8,no_match,False
+1279,unknown,10009,5.0,10 dB,22.162,1500763999,,91,12,11,no_match,False
+1280,unknown,10059,5.0,10 dB,24.803,678770977,,12,16,13,no_match,False
+1281,unknown,10095,5.0,10 dB,19.023,1238422717,,18,16,14,no_match,False
+1282,unknown,10097,5.0,10 dB,8.394,348218616,,49,13,12,no_match,False
+1283,unknown,10005,5.0,10 dB,18.01,51576947,,52,8,8,no_match,False
+1284,unknown,10050,5.0,10 dB,24.22,552337408,,101,8,6,no_match,False
+1285,unknown,10056,5.0,10 dB,10.678,1246247580,,30,13,10,no_match,False
+1286,unknown,10006,5.0,10 dB,4.386,2046261070,,20,9,8,no_match,False
+1287,unknown,10087,5.0,10 dB,19.231,819259801,,88,8,7,no_match,False
+1288,unknown,10039,5.0,10 dB,14.924,959509624,,95,10,9,no_match,False
+1289,unknown,10065,5.0,10 dB,4.953,1211957444,,73,8,7,no_match,False
+1290,unknown,10075,5.0,10 dB,24.398,2010882608,,84,19,11,no_match,False
+1291,unknown,10044,5.0,10 dB,17.509,928156757,,62,18,18,no_match,False
+1292,unknown,10048,5.0,10 dB,0.572,1734572695,,65,12,10,no_match,False
+1293,unknown,10025,5.0,10 dB,14.462,466767088,,7,10,8,no_match,False
+1294,unknown,10088,5.0,10 dB,3.548,1748809432,,75,10,10,no_match,False
+1295,unknown,10007,5.0,10 dB,8.298,1383746002,,7,13,11,no_match,False
+1296,unknown,10071,5.0,10 dB,9.083,949964247,,33,13,8,no_match,False
+1297,unknown,10020,5.0,10 dB,4.555,714235173,,68,17,10,no_match,False
+1298,unknown,10052,5.0,10 dB,16.205,1323016777,,20,8,8,no_match,False
+1299,unknown,10083,5.0,10 dB,22.975,1764744962,,18,11,11,no_match,False
+1300,unknown,10064,5.0,10 dB,12.399,934236986,,43,9,7,no_match,False
+1301,unknown,10045,5.0,10 dB,0.354,1993168873,,15,9,6,no_match,False
+1302,unknown,10025,5.0,10 dB,18.204,1187335371,,7,18,11,no_match,False
+1303,unknown,10066,5.0,10 dB,10.555,1447661858,,57,15,9,no_match,False
+1304,unknown,10021,5.0,10 dB,20.938,5941385,,10,8,7,no_match,False
+1305,unknown,10041,5.0,10 dB,10.036,1475896877,,31,14,13,no_match,False
+1306,unknown,10023,5.0,10 dB,23.971,1850222845,,68,12,11,no_match,False
+1307,unknown,10075,5.0,10 dB,24.964,402940662,,47,13,11,no_match,False
+1308,unknown,10074,5.0,10 dB,12.969,1058012606,,82,12,11,no_match,False
+1309,unknown,10007,5.0,10 dB,4.821,213577749,,7,11,9,no_match,False
+1310,unknown,10098,5.0,10 dB,23.166,973056566,,81,9,7,no_match,False
+1311,unknown,10040,5.0,10 dB,0.037,386865049,,76,14,10,no_match,False
+1312,unknown,10011,5.0,10 dB,17.787,2071793189,,15,15,15,no_match,False
+1313,unknown,10006,5.0,10 dB,12.779,1827343893,,53,8,8,no_match,False
+1314,unknown,10020,5.0,10 dB,20.113,1637755847,,13,6,6,no_match,False
+1315,unknown,10050,5.0,10 dB,17.815,1702836211,,10,8,6,no_match,False
+1316,unknown,10043,5.0,10 dB,8.603,1349218159,,35,22,18,no_match,False
+1317,unknown,10091,5.0,10 dB,14.511,481556401,,10,9,9,no_match,False
+1318,unknown,10030,5.0,10 dB,18.671,977027826,,2,17,14,no_match,False
+1319,unknown,10044,5.0,10 dB,7.342,1647162300,,88,15,14,no_match,False
+1320,unknown,10069,5.0,10 dB,6.973,668250554,,47,15,10,no_match,False
+1321,unknown,10032,5.0,10 dB,15.269,1000854263,,60,17,15,no_match,False
+1322,unknown,10024,5.0,10 dB,23.31,1078737535,,100,14,12,no_match,False
+1323,unknown,10002,5.0,10 dB,19.339,474254860,0,0,25,9,false_match,False
+1324,unknown,10022,5.0,10 dB,3.579,1870529801,,66,14,12,no_match,False
+1325,unknown,10053,5.0,10 dB,3.629,1099730931,,2,11,11,no_match,False
+1326,unknown,10027,5.0,10 dB,24.035,1620389914,,92,14,13,no_match,False
+1327,unknown,10029,5.0,10 dB,24.207,773312872,,87,11,8,no_match,False
+1328,unknown,10013,5.0,10 dB,13.239,37621513,,66,20,19,no_match,False
+1329,unknown,10034,5.0,10 dB,9.87,72392001,,45,19,15,no_match,False
+1330,unknown,10093,5.0,10 dB,23.893,1967684329,,18,11,9,no_match,False
+1331,unknown,10009,5.0,10 dB,20.655,428994050,,88,11,10,no_match,False
+1332,unknown,10033,5.0,10 dB,4.505,666521690,,8,12,12,no_match,False
+1333,unknown,10071,5.0,10 dB,10.224,1265375191,,33,13,12,no_match,False
+1334,unknown,10092,5.0,10 dB,10.411,2139384420,,28,14,6,no_match,False
+1335,unknown,10046,5.0,10 dB,16.541,58516165,,34,10,9,no_match,False
+1336,unknown,10059,5.0,10 dB,17.046,92768176,,12,15,10,no_match,False
+1337,unknown,10052,5.0,10 dB,2.259,98571444,,20,8,8,no_match,False
+1338,unknown,10080,5.0,10 dB,19.873,2084687352,,30,17,6,no_match,False
+1339,unknown,10056,5.0,10 dB,18.569,1532462546,,17,8,7,no_match,False
+1340,unknown,10028,5.0,10 dB,9.636,796934191,,12,16,13,no_match,False
+1341,unknown,10000,5.0,10 dB,13.661,968701984,,27,8,6,no_match,False
+1342,unknown,10047,5.0,10 dB,17.843,316542342,,92,20,14,no_match,False
+1343,unknown,10039,5.0,10 dB,20.255,1310906146,,90,11,10,no_match,False
+1344,unknown,10008,5.0,10 dB,20.092,1217248753,,45,14,13,no_match,False
+1345,unknown,10076,5.0,10 dB,13.863,634610732,,13,8,8,no_match,False
+1346,unknown,10070,5.0,10 dB,4.458,1954992893,,82,8,7,no_match,False
+1347,unknown,10081,5.0,10 dB,3.58,1375686688,,28,12,10,no_match,False
+1348,unknown,10061,5.0,10 dB,8.782,1106444978,,36,12,12,no_match,False
+1349,unknown,10089,5.0,10 dB,2.0,1188307273,,12,10,10,no_match,False
+1350,unknown,10065,5.0,10 dB,0.262,1066365863,,67,9,9,no_match,False
+1351,unknown,10005,5.0,10 dB,8.578,1033638069,,52,12,8,no_match,False
+1352,unknown,10051,5.0,10 dB,20.78,1583040357,,54,8,5,no_match,False
+1353,unknown,10087,5.0,10 dB,22.407,791312629,,86,6,6,no_match,False
+1354,unknown,10058,5.0,10 dB,6.383,929506620,,43,15,13,no_match,False
+1355,unknown,10060,5.0,10 dB,18.544,1254271880,,88,19,14,no_match,False
+1356,unknown,10012,5.0,10 dB,9.734,1188246400,,101,9,8,no_match,False
+1357,unknown,10077,5.0,10 dB,1.927,620694021,,31,15,15,no_match,False
+1358,unknown,10063,5.0,10 dB,15.834,1692602698,,55,9,8,no_match,False
+1359,unknown,10088,5.0,10 dB,5.525,234250328,,52,10,9,no_match,False
+1360,unknown,10026,5.0,10 dB,18.065,354962959,79,79,32,14,false_match,False
+1361,unknown,10035,5.0,10 dB,0.913,138189402,,72,10,9,no_match,False
+1362,unknown,10015,5.0,10 dB,0.557,1875125335,,38,13,9,no_match,False
+1363,unknown,10042,5.0,10 dB,10.41,1708380043,,85,16,11,no_match,False
+1364,unknown,10083,5.0,10 dB,20.26,2059439992,,29,12,8,no_match,False
+1365,unknown,10019,5.0,10 dB,10.42,315193080,,65,24,17,no_match,False
+1366,unknown,10001,5.0,10 dB,16.666,488579974,,91,11,6,no_match,False
+1367,unknown,10057,5.0,10 dB,5.429,221045560,,16,10,10,no_match,False
+1368,unknown,10004,5.0,10 dB,15.543,317242122,,0,15,9,no_match,False
+1369,unknown,10038,5.0,10 dB,9.665,321404061,,18,18,15,no_match,False
+1370,unknown,10067,5.0,10 dB,7.228,473537980,,52,14,12,no_match,False
+1371,unknown,10017,5.0,10 dB,2.135,2012482190,,34,8,8,no_match,False
+1372,unknown,10003,5.0,10 dB,5.625,141909864,,15,13,11,no_match,False
+1373,unknown,10072,5.0,10 dB,19.83,1545761397,,98,15,12,no_match,False
+1374,unknown,10094,5.0,10 dB,18.982,1501041253,,88,10,9,no_match,False
+1375,unknown,10073,5.0,10 dB,23.812,2044874373,,42,13,9,no_match,False
+1376,unknown,10097,5.0,10 dB,20.306,1785536592,,49,9,7,no_match,False
+1377,unknown,10055,5.0,10 dB,16.749,1627610716,,17,14,7,no_match,False
+1378,unknown,10049,5.0,10 dB,21.466,1702472082,,90,15,14,no_match,False
+1379,unknown,10095,5.0,10 dB,19.685,1316604611,,93,15,13,no_match,False
+1380,unknown,10048,5.0,10 dB,19.908,1364424545,,16,13,11,no_match,False
+1381,unknown,10084,5.0,10 dB,3.647,149202593,,28,7,6,no_match,False
+1382,unknown,10090,5.0,10 dB,1.004,2116620920,,67,13,9,no_match,False
+1383,unknown,10062,5.0,10 dB,9.324,446122203,48,48,28,7,false_match,False
+1384,unknown,10086,5.0,10 dB,20.405,781581707,,20,6,6,no_match,False
+1385,unknown,10096,5.0,10 dB,11.633,1342140604,,75,8,7,no_match,False
+1386,unknown,10037,5.0,10 dB,18.349,69856032,,99,10,9,no_match,False
+1387,unknown,10085,5.0,10 dB,15.974,1940010600,,40,19,13,no_match,False
+1388,unknown,10068,5.0,10 dB,4.222,874401680,,54,16,9,no_match,False
+1389,unknown,10016,5.0,10 dB,9.705,2082479452,,9,9,8,no_match,False
+1390,unknown,10082,5.0,10 dB,18.706,702557327,,45,13,13,no_match,False
+1391,unknown,10079,5.0,10 dB,15.042,1291131663,,49,16,15,no_match,False
+1392,unknown,10099,5.0,10 dB,20.559,548911951,,105,11,9,no_match,False
+1393,unknown,10036,5.0,10 dB,3.01,812346505,,20,12,11,no_match,False
+1394,unknown,10018,5.0,10 dB,14.868,1951257093,,86,11,10,no_match,False
+1395,unknown,10054,5.0,10 dB,8.555,431749913,,26,17,12,no_match,False
+1396,unknown,10078,5.0,10 dB,11.057,1180033736,,62,6,6,no_match,False
+1397,unknown,10031,5.0,10 dB,18.632,1052573072,,11,11,11,no_match,False
+1398,unknown,10014,5.0,10 dB,23.272,1008023416,,82,12,11,no_match,False
+1399,unknown,10010,5.0,10 dB,20.191,127894933,,39,10,9,no_match,False
+1400,hard_unknown,96,5.0,10 dB,24.817,1044606584,,40,20,18,no_match,False
+1401,hard_unknown,50,5.0,10 dB,1.735,761906536,,34,17,13,no_match,False
+1402,hard_unknown,37,5.0,10 dB,24.231,1171683519,,79,13,12,no_match,False
+1403,hard_unknown,46,5.0,10 dB,13.245,1960542313,,31,18,9,no_match,False
+1404,hard_unknown,14,5.0,10 dB,14.334,1167277689,,6,14,12,no_match,False
+1405,hard_unknown,78,5.0,10 dB,13.748,1811090766,,19,18,8,no_match,False
+1406,hard_unknown,46,5.0,10 dB,6.301,1395192577,,31,21,21,no_match,False
+1407,hard_unknown,96,5.0,10 dB,23.479,2043897104,,95,18,14,no_match,False
+1408,hard_unknown,50,5.0,10 dB,12.233,505836264,,34,16,15,no_match,False
+1409,hard_unknown,14,5.0,10 dB,22.684,1040440906,,6,19,14,no_match,False
+1410,hard_unknown,37,5.0,10 dB,0.04,187338087,,62,8,7,no_match,False
+1411,hard_unknown,78,5.0,10 dB,8.544,718862628,,19,21,12,no_match,False
+1412,hard_unknown,78,5.0,10 dB,12.069,1489759317,,19,14,12,no_match,False
+1413,hard_unknown,37,5.0,10 dB,21.067,1001159531,,20,12,8,no_match,False
+1414,hard_unknown,46,5.0,10 dB,12.719,1137927872,,31,20,16,no_match,False
+1415,hard_unknown,14,5.0,10 dB,12.899,150321998,,6,18,9,no_match,False
+1416,hard_unknown,50,5.0,10 dB,4.247,1799750643,,19,16,16,no_match,False
+1417,hard_unknown,96,5.0,10 dB,7.227,1230103323,,90,20,13,no_match,False
+1418,hard_unknown,78,5.0,10 dB,21.916,1388779600,,19,22,12,no_match,False
+1419,hard_unknown,37,5.0,10 dB,23.636,2083664191,,23,16,10,no_match,False
+1420,known,103,5.0,5 dB,20.397,1935426913,103,103,193,13,correct,True
+1421,known,55,5.0,5 dB,4.313,109127665,55,55,379,19,correct,True
+1422,known,56,5.0,5 dB,22.615,828019588,56,56,597,14,correct,True
+1423,known,61,5.0,5 dB,1.045,370035810,61,61,396,12,correct,True
+1424,known,24,5.0,5 dB,9.588,1242575133,24,24,304,16,correct,True
+1425,known,75,5.0,5 dB,11.861,1591217170,75,75,270,16,correct,True
+1426,known,63,5.0,5 dB,0.269,465173900,63,63,137,9,correct,True
+1427,known,70,5.0,5 dB,15.547,560603701,70,70,225,14,correct,True
+1428,known,59,5.0,5 dB,5.509,1903281815,59,59,267,11,correct,True
+1429,known,101,5.0,5 dB,14.56,1806730387,101,101,356,22,correct,True
+1430,known,98,5.0,5 dB,24.52,687224916,98,98,374,14,correct,True
+1431,known,7,5.0,5 dB,24.928,697864479,7,7,364,8,correct,True
+1432,known,40,5.0,5 dB,8.098,1185144992,40,40,317,14,correct,True
+1433,known,3,5.0,5 dB,19.633,1488335879,3,3,171,8,correct,True
+1434,known,73,5.0,5 dB,24.323,941311591,73,73,229,15,correct,True
+1435,known,29,5.0,5 dB,21.144,602524716,29,29,194,10,correct,True
+1436,known,1,5.0,5 dB,7.958,388037999,1,1,186,15,correct,True
+1437,known,27,5.0,5 dB,11.276,50076765,27,27,258,9,correct,True
+1438,known,15,5.0,5 dB,16.958,1905458236,15,15,282,14,correct,True
+1439,known,77,5.0,5 dB,18.612,1619906588,77,77,296,29,correct,True
+1440,unknown,10071,5.0,5 dB,3.098,1143937349,,3,8,8,no_match,False
+1441,unknown,10099,5.0,5 dB,9.65,253275765,,101,11,10,no_match,False
+1442,unknown,10072,5.0,5 dB,3.148,127132068,,40,14,12,no_match,False
+1443,unknown,10090,5.0,5 dB,5.778,929075547,,44,9,7,no_match,False
+1444,unknown,10024,5.0,5 dB,25.0,1736383779,,49,14,14,no_match,False
+1445,unknown,10081,5.0,5 dB,2.833,1128099869,,28,10,10,no_match,False
+1446,unknown,10067,5.0,5 dB,22.654,483956059,,33,9,9,no_match,False
+1447,unknown,10002,5.0,5 dB,23.229,900222133,,0,17,9,no_match,False
+1448,unknown,10047,5.0,5 dB,16.15,1397632068,,92,17,14,no_match,False
+1449,unknown,10078,5.0,5 dB,11.811,1024674127,,88,12,8,no_match,False
+1450,unknown,10053,5.0,5 dB,4.957,675322952,,19,13,10,no_match,False
+1451,unknown,10034,5.0,5 dB,17.917,885244183,,65,18,16,no_match,False
+1452,unknown,10007,5.0,5 dB,23.65,1893244818,,22,15,10,no_match,False
+1453,unknown,10042,5.0,5 dB,2.168,1175221304,,29,9,9,no_match,False
+1454,unknown,10013,5.0,5 dB,6.626,1464102722,,33,16,8,no_match,False
+1455,unknown,10084,5.0,5 dB,18.25,2146568449,,28,6,6,no_match,False
+1456,unknown,10069,5.0,5 dB,14.801,1173775812,30,30,31,8,false_match,False
+1457,unknown,10033,5.0,5 dB,4.463,1714049328,,8,15,9,no_match,False
+1458,unknown,10046,5.0,5 dB,8.942,847305687,,1,7,6,no_match,False
+1459,unknown,10057,5.0,5 dB,4.388,1204863068,,16,10,9,no_match,False
+1460,hard_unknown,96,5.0,5 dB,16.302,1986724727,,40,23,11,no_match,False
+1461,hard_unknown,50,5.0,5 dB,21.881,913314656,,59,32,24,no_match,False
+1462,hard_unknown,37,5.0,5 dB,18.967,1115086824,,23,9,8,no_match,False
+1463,hard_unknown,14,5.0,5 dB,5.386,1837768428,,6,20,10,no_match,False
+1464,hard_unknown,78,5.0,5 dB,9.269,424059559,,19,19,10,no_match,False
+1465,known,63,5.0,0 dB,4.752,347115528,63,63,180,6,correct,True
+1466,known,38,5.0,0 dB,14.253,1584371787,38,38,252,14,correct,True
+1467,known,5,5.0,0 dB,10.188,1788111851,5,5,256,10,correct,True
+1468,known,40,5.0,0 dB,19.181,486993909,40,40,392,11,correct,True
+1469,known,52,5.0,0 dB,13.997,752746842,52,52,144,9,correct,True
+1470,known,53,5.0,0 dB,21.625,757344479,53,53,111,9,correct,True
+1471,known,4,5.0,0 dB,11.605,636186892,4,4,156,11,correct,True
+1472,known,93,5.0,0 dB,7.167,306318727,93,93,216,12,correct,True
+1473,known,2,5.0,0 dB,17.521,2004726558,2,2,236,12,correct,True
+1474,known,74,5.0,0 dB,23.144,502697778,74,74,303,11,correct,True
+1475,known,1,5.0,0 dB,16.356,164261998,1,1,160,8,correct,True
+1476,known,88,5.0,0 dB,13.195,867274768,88,88,187,13,correct,True
+1477,known,69,5.0,0 dB,0.641,119892046,69,69,121,9,correct,True
+1478,known,61,5.0,0 dB,0.276,1579822079,61,61,294,14,correct,True
+1479,known,82,5.0,0 dB,9.194,1989621641,82,82,200,10,correct,True
+1480,known,21,5.0,0 dB,6.129,212925237,21,21,198,6,correct,True
+1481,known,103,5.0,0 dB,14.094,2023115691,103,103,262,7,correct,True
+1482,known,15,5.0,0 dB,6.79,1810886262,15,15,187,8,correct,True
+1483,known,59,5.0,0 dB,12.598,144056535,59,59,177,14,correct,True
+1484,known,97,5.0,0 dB,1.375,1671354098,97,97,177,8,correct,True
+1485,unknown,10092,5.0,0 dB,23.423,1291712553,,70,8,8,no_match,False
+1486,unknown,10084,5.0,0 dB,1.299,1824337935,,28,10,9,no_match,False
+1487,unknown,10076,5.0,0 dB,16.371,1710721287,,48,8,6,no_match,False
+1488,unknown,10074,5.0,0 dB,13.966,131543799,,59,19,14,no_match,False
+1489,unknown,10035,5.0,0 dB,15.243,1412820373,,6,7,7,no_match,False
+1490,unknown,10098,5.0,0 dB,22.218,50109973,,79,9,8,no_match,False
+1491,unknown,10009,5.0,0 dB,13.934,1995221150,,88,9,6,no_match,False
+1492,unknown,10045,5.0,0 dB,2.566,599039335,,1,9,7,no_match,False
+1493,unknown,10004,5.0,0 dB,15.747,831331410,,0,9,5,no_match,False
+1494,unknown,10026,5.0,0 dB,12.948,1586526320,,79,13,12,no_match,False
+1495,unknown,10032,5.0,0 dB,23.014,899138760,,60,19,13,no_match,False
+1496,unknown,10090,5.0,0 dB,8.65,140974776,,11,7,7,no_match,False
+1497,unknown,10094,5.0,0 dB,23.143,1719004576,,27,8,4,no_match,False
+1498,unknown,10002,5.0,0 dB,7.324,1468860360,0,0,32,10,false_match,False
+1499,unknown,10097,5.0,0 dB,17.556,1441404911,,33,8,8,no_match,False
+1500,unknown,10093,5.0,0 dB,20.219,79539078,,85,9,8,no_match,False
+1501,unknown,10010,5.0,0 dB,21.527,1107493402,,57,8,7,no_match,False
+1502,unknown,10077,5.0,0 dB,11.66,451228430,,31,13,11,no_match,False
+1503,unknown,10001,5.0,0 dB,5.062,826888704,,49,12,7,no_match,False
+1504,unknown,10041,5.0,0 dB,12.018,459715518,,92,18,12,no_match,False
+1505,hard_unknown,14,5.0,0 dB,21.812,295002822,,6,19,7,no_match,False
+1506,hard_unknown,50,5.0,0 dB,15.695,3966617,,34,17,12,no_match,False
+1507,hard_unknown,78,5.0,0 dB,19.365,585433936,,19,11,8,no_match,False
+1508,hard_unknown,46,5.0,0 dB,8.756,1785498372,,31,20,13,no_match,False
+1509,hard_unknown,37,5.0,0 dB,3.341,1565357329,,27,8,7,no_match,False
+1510,known,21,5.0,-5 dB,8.581,579965065,21,21,100,5,correct,True
+1511,known,29,5.0,-5 dB,1.087,1303485196,29,29,230,10,correct,True
+1512,known,7,5.0,-5 dB,7.893,1733226962,7,7,169,8,correct,True
+1513,known,36,5.0,-5 dB,19.572,1093684134,36,36,134,8,correct,True
+1514,known,55,5.0,-5 dB,16.99,1246569714,55,55,124,9,correct,True
+1515,known,85,5.0,-5 dB,13.314,609419718,85,85,81,6,correct,True
+1516,known,2,5.0,-5 dB,1.642,698511878,2,2,86,7,correct,True
+1517,known,49,5.0,-5 dB,6.313,1180395366,49,49,121,8,correct,True
+1518,known,35,5.0,-5 dB,17.723,1045229491,35,35,179,8,correct,True
+1519,known,81,5.0,-5 dB,23.418,1346506409,81,81,137,9,correct,True
+1520,known,52,5.0,-5 dB,22.201,509153763,52,52,194,9,correct,True
+1521,known,23,5.0,-5 dB,15.021,1371484399,23,23,203,10,correct,True
+1522,known,45,5.0,-5 dB,21.693,27579028,45,45,121,6,correct,True
+1523,known,54,5.0,-5 dB,16.227,807128024,54,54,91,6,correct,True
+1524,known,47,5.0,-5 dB,17.722,2090723622,47,47,177,10,correct,True
+1525,known,0,5.0,-5 dB,18.657,1199001188,0,0,95,5,correct,True
+1526,known,100,5.0,-5 dB,2.808,1827986112,100,100,145,8,correct,True
+1527,known,79,5.0,-5 dB,9.487,837004110,79,79,128,13,correct,True
+1528,known,83,5.0,-5 dB,15.511,1418029939,83,83,281,14,correct,True
+1529,known,66,5.0,-5 dB,12.858,53612385,66,66,155,8,correct,True
+1530,unknown,10051,5.0,-5 dB,6.248,531789387,,53,5,5,no_match,False
+1531,unknown,10033,5.0,-5 dB,7.437,356762002,,57,5,4,no_match,False
+1532,unknown,10058,5.0,-5 dB,18.155,210343744,,83,7,5,no_match,False
+1533,unknown,10066,5.0,-5 dB,10.398,1024414517,,39,14,6,no_match,False
+1534,unknown,10078,5.0,-5 dB,21.447,1920154825,,62,6,6,no_match,False
+1535,unknown,10086,5.0,-5 dB,16.788,1012120643,,66,8,7,no_match,False
+1536,unknown,10025,5.0,-5 dB,17.8,1739108091,,7,10,5,no_match,False
+1537,unknown,10092,5.0,-5 dB,11.365,1822324915,,28,6,5,no_match,False
+1538,unknown,10059,5.0,-5 dB,4.475,18394358,,12,7,6,no_match,False
+1539,unknown,10050,5.0,-5 dB,3.528,560502743,,10,6,4,no_match,False
+1540,unknown,10039,5.0,-5 dB,22.589,391134662,,17,8,8,no_match,False
+1541,unknown,10094,5.0,-5 dB,16.232,1312471230,,81,9,5,no_match,False
+1542,unknown,10002,5.0,-5 dB,22.9,584216350,,0,12,6,no_match,False
+1543,unknown,10091,5.0,-5 dB,3.459,1792501204,,58,13,5,no_match,False
+1544,unknown,10006,5.0,-5 dB,17.287,1699820305,,7,6,6,no_match,False
+1545,unknown,10099,5.0,-5 dB,18.17,1333786799,,22,7,6,no_match,False
+1546,unknown,10089,5.0,-5 dB,19.183,130874510,,82,9,8,no_match,False
+1547,unknown,10069,5.0,-5 dB,6.207,952186894,,25,6,6,no_match,False
+1548,unknown,10013,5.0,-5 dB,7.691,1109121660,,33,11,8,no_match,False
+1549,unknown,10018,5.0,-5 dB,5.798,1606265362,,3,6,5,no_match,False
+1550,hard_unknown,46,5.0,-5 dB,17.811,1086255400,,31,11,7,no_match,False
+1551,hard_unknown,78,5.0,-5 dB,13.939,2028497022,,19,11,6,no_match,False
+1552,hard_unknown,37,5.0,-5 dB,23.795,2145038238,,23,10,8,no_match,False
+1553,hard_unknown,14,5.0,-5 dB,7.482,1461153839,,0,11,11,no_match,False
+1554,hard_unknown,50,5.0,-5 dB,3.594,197143106,,59,7,6,no_match,False
+1555,known,60,8.0,clean,13.024,1198774733,60,60,1813,20,correct,True
+1556,known,30,8.0,clean,6.223,1414450908,30,30,2902,9,correct,True
+1557,known,45,8.0,clean,2.65,1506406506,45,45,1836,17,correct,True
+1558,known,83,8.0,clean,3.576,1827612544,83,83,3257,19,correct,True
+1559,known,28,8.0,clean,2.236,787471587,28,28,1315,10,correct,True
+1560,known,10,8.0,clean,18.803,1121576254,10,10,1093,13,correct,True
+1561,known,8,8.0,clean,19.558,686545148,8,8,694,10,correct,True
+1562,known,20,8.0,clean,9.843,378841976,20,20,2743,12,correct,True
+1563,known,44,8.0,clean,3.299,2001209786,44,44,2470,18,correct,True
+1564,known,64,8.0,clean,19.686,1748335101,64,64,1248,33,correct,True
+1565,known,104,8.0,clean,16.52,1226163740,104,104,794,16,correct,True
+1566,known,103,8.0,clean,15.598,515314195,103,103,1600,10,correct,True
+1567,known,93,8.0,clean,4.022,1691302199,93,93,1252,11,correct,True
+1568,known,32,8.0,clean,12.297,1114850243,32,32,906,21,correct,True
+1569,known,7,8.0,clean,0.466,948179101,7,7,2933,9,correct,True
+1570,known,22,8.0,clean,12.657,1539244438,22,22,2179,11,correct,True
+1571,known,94,8.0,clean,11.613,1794434862,94,94,1852,13,correct,True
+1572,known,58,8.0,clean,10.365,1775961187,58,58,908,16,correct,True
+1573,known,21,8.0,clean,7.987,1919492334,21,21,2167,22,correct,True
+1574,known,39,8.0,clean,16.629,1476361680,39,39,1559,21,correct,True
+1575,unknown,10050,8.0,clean,4.245,1532032546,,47,9,9,no_match,False
+1576,unknown,10033,8.0,clean,15.828,90630585,,60,8,8,no_match,False
+1577,unknown,10005,8.0,clean,9.619,698552852,,52,12,11,no_match,False
+1578,unknown,10006,8.0,clean,5.352,665348623,,53,10,10,no_match,False
+1579,unknown,10060,8.0,clean,8.757,1167031884,,66,16,12,no_match,False
+1580,unknown,10030,8.0,clean,0.008,1594423575,,2,19,13,no_match,False
+1581,unknown,10012,8.0,clean,3.38,108920754,,101,12,10,no_match,False
+1582,unknown,10074,8.0,clean,20.334,197894773,,59,30,18,no_match,False
+1583,unknown,10028,8.0,clean,0.491,1623319284,,9,13,13,no_match,False
+1584,unknown,10010,8.0,clean,13.603,969549511,,11,17,8,no_match,False
+1585,unknown,10024,8.0,clean,14.408,1319937673,49,49,31,12,false_match,False
+1586,unknown,10067,8.0,clean,11.95,852766067,,52,15,12,no_match,False
+1587,unknown,10032,8.0,clean,13.24,957417719,,83,17,15,no_match,False
+1588,unknown,10090,8.0,clean,21.84,2068004227,,26,10,9,no_match,False
+1589,unknown,10071,8.0,clean,20.394,2064641519,,66,22,14,no_match,False
+1590,unknown,10008,8.0,clean,15.564,549847392,,36,17,15,no_match,False
+1591,unknown,10053,8.0,clean,8.726,1806786478,,19,15,14,no_match,False
+1592,unknown,10070,8.0,clean,0.474,140733100,,26,12,10,no_match,False
+1593,unknown,10093,8.0,clean,11.366,2122209449,,65,20,17,no_match,False
+1594,unknown,10078,8.0,clean,11.19,1961314096,,62,16,13,no_match,False
+1595,hard_unknown,46,8.0,clean,3.421,742497198,,31,21,21,no_match,False
+1596,hard_unknown,37,8.0,clean,18.948,1213080474,,62,17,11,no_match,False
+1597,hard_unknown,50,8.0,clean,16.972,312882390,34,34,37,15,false_match,False
+1598,hard_unknown,96,8.0,clean,11.022,1773053291,40,40,39,16,false_match,False
+1599,hard_unknown,14,8.0,clean,15.909,97116900,,6,24,12,no_match,False
+1600,known,33,8.0,20 dB,3.375,2030179266,33,33,925,13,correct,True
+1601,known,58,8.0,20 dB,2.354,1209713960,58,58,894,24,correct,True
+1602,known,91,8.0,20 dB,8.896,411876057,91,91,1023,8,correct,True
+1603,known,17,8.0,20 dB,16.43,158773396,17,17,644,11,correct,True
+1604,known,25,8.0,20 dB,2.877,998465284,25,25,1517,10,correct,True
+1605,known,89,8.0,20 dB,20.347,153774380,89,89,734,18,correct,True
+1606,known,105,8.0,20 dB,17.256,1231745542,105,105,727,9,correct,True
+1607,known,55,8.0,20 dB,17.581,513936653,55,55,1141,18,correct,True
+1608,known,12,8.0,20 dB,8.243,33007273,12,12,1250,13,correct,True
+1609,known,67,8.0,20 dB,13.248,1485481324,67,67,1036,9,correct,True
+1610,known,30,8.0,20 dB,1.616,1124292839,30,30,527,12,correct,True
+1611,known,47,8.0,20 dB,18.8,1551398995,47,47,655,20,correct,True
+1612,known,97,8.0,20 dB,2.319,1601229993,97,97,1066,15,correct,True
+1613,known,11,8.0,20 dB,19.832,2088491482,11,11,1371,22,correct,True
+1614,known,23,8.0,20 dB,20.245,2112574808,23,23,1475,31,correct,True
+1615,known,52,8.0,20 dB,18.766,1680694039,52,52,1239,15,correct,True
+1616,known,42,8.0,20 dB,16.6,181969736,42,42,1443,29,correct,True
+1617,known,22,8.0,20 dB,3.413,184340751,22,22,1343,9,correct,True
+1618,known,38,8.0,20 dB,2.428,1147469162,38,38,820,14,correct,True
+1619,known,35,8.0,20 dB,20.169,794580481,35,35,625,18,correct,True
+1620,unknown,10076,8.0,20 dB,4.999,277429213,,18,14,13,no_match,False
+1621,unknown,10048,8.0,20 dB,2.086,724201832,,83,19,11,no_match,False
+1622,unknown,10053,8.0,20 dB,18.77,1471228913,,19,26,14,no_match,False
+1623,unknown,10002,8.0,20 dB,21.727,2081131638,0,0,33,13,false_match,False
+1624,unknown,10007,8.0,20 dB,18.28,2097426590,,56,16,15,no_match,False
+1625,unknown,10074,8.0,20 dB,5.552,1493840229,,21,21,16,no_match,False
+1626,unknown,10019,8.0,20 dB,0.023,1327059424,,71,18,13,no_match,False
+1627,unknown,10092,8.0,20 dB,1.293,1527928927,,28,15,9,no_match,False
+1628,unknown,10020,8.0,20 dB,10.558,2048817802,,68,9,8,no_match,False
+1629,unknown,10067,8.0,20 dB,13.757,1455969435,,33,21,15,no_match,False
+1630,unknown,10031,8.0,20 dB,9.819,1137001098,,35,13,12,no_match,False
+1631,unknown,10049,8.0,20 dB,11.187,667781123,,100,23,18,no_match,False
+1632,unknown,10000,8.0,20 dB,16.799,155788912,,53,13,10,no_match,False
+1633,unknown,10032,8.0,20 dB,15.27,520783344,,60,28,25,no_match,False
+1634,unknown,10042,8.0,20 dB,18.933,1753755377,,93,13,12,no_match,False
+1635,unknown,10090,8.0,20 dB,8.377,1371643543,,82,13,10,no_match,False
+1636,unknown,10094,8.0,20 dB,6.386,758346538,,81,11,9,no_match,False
+1637,unknown,10021,8.0,20 dB,16.786,1065599281,,10,6,6,no_match,False
+1638,unknown,10039,8.0,20 dB,11.698,1003755680,,90,13,11,no_match,False
+1639,unknown,10088,8.0,20 dB,1.712,938519424,,75,10,10,no_match,False
+1640,hard_unknown,78,8.0,20 dB,1.966,1484151684,19,19,29,11,false_match,False
+1641,hard_unknown,37,8.0,20 dB,1.107,1273459378,,31,11,10,no_match,False
+1642,hard_unknown,14,8.0,20 dB,2.52,513733730,6,6,26,11,false_match,False
+1643,hard_unknown,96,8.0,20 dB,14.545,500994277,,40,26,17,no_match,False
+1644,hard_unknown,50,8.0,20 dB,10.679,1308907373,,59,15,13,no_match,False
+1645,known,10,8.0,10 dB,12.742,877453905,10,10,649,10,correct,True
+1646,known,21,8.0,10 dB,11.473,1244689513,21,21,1027,20,correct,True
+1647,known,38,8.0,10 dB,11.594,519436945,38,38,573,15,correct,True
+1648,known,71,8.0,10 dB,17.49,1343808205,71,71,569,15,correct,True
+1649,known,74,8.0,10 dB,2.078,465974023,74,74,676,20,correct,True
+1650,known,1,8.0,10 dB,17.941,1810960144,1,1,438,11,correct,True
+1651,known,97,8.0,10 dB,15.718,1083380683,97,97,817,13,correct,True
+1652,known,28,8.0,10 dB,21.24,300378872,28,28,596,20,correct,True
+1653,known,63,8.0,10 dB,14.28,1427714952,63,63,1095,8,correct,True
+1654,known,103,8.0,10 dB,13.173,157334148,103,103,560,9,correct,True
+1655,known,73,8.0,10 dB,6.37,1881396699,73,73,535,20,correct,True
+1656,known,92,8.0,10 dB,13.326,961984247,92,92,995,15,correct,True
+1657,known,81,8.0,10 dB,18.748,1845575050,81,81,610,14,correct,True
+1658,known,65,8.0,10 dB,1.165,486538063,65,65,554,20,correct,True
+1659,known,59,8.0,10 dB,12.464,1876865992,59,59,637,18,correct,True
+1660,known,8,8.0,10 dB,5.745,497677871,8,8,476,9,correct,True
+1661,known,40,8.0,10 dB,2.108,1187722293,40,40,725,14,correct,True
+1662,known,87,8.0,10 dB,13.148,1987054510,87,87,690,29,correct,True
+1663,known,70,8.0,10 dB,3.95,1046749918,70,70,808,11,correct,True
+1664,known,98,8.0,10 dB,12.817,2093591309,98,98,972,14,correct,True
+1665,unknown,10037,8.0,10 dB,18.212,1115046829,,23,15,15,no_match,False
+1666,unknown,10058,8.0,10 dB,7.063,1782832390,,43,22,13,no_match,False
+1667,unknown,10052,8.0,10 dB,5.194,1034666364,,20,12,9,no_match,False
+1668,unknown,10017,8.0,10 dB,19.995,1267615717,,81,18,7,no_match,False
+1669,unknown,10044,8.0,10 dB,0.465,1160662771,,88,27,25,no_match,False
+1670,unknown,10043,8.0,10 dB,1.513,51940152,,77,25,21,no_match,False
+1671,unknown,10007,8.0,10 dB,6.743,928949341,,22,12,11,no_match,False
+1672,unknown,10074,8.0,10 dB,18.421,1631987718,,82,18,11,no_match,False
+1673,unknown,10086,8.0,10 dB,17.682,1133754193,,20,9,9,no_match,False
+1674,unknown,10045,8.0,10 dB,19.202,41307490,,19,15,12,no_match,False
+1675,unknown,10051,8.0,10 dB,4.163,454287318,,27,9,7,no_match,False
+1676,unknown,10050,8.0,10 dB,11.223,1162516393,,102,9,8,no_match,False
+1677,unknown,10020,8.0,10 dB,12.283,807236108,,13,8,8,no_match,False
+1678,unknown,10070,8.0,10 dB,14.251,1000121522,,26,13,11,no_match,False
+1679,unknown,10085,8.0,10 dB,16.767,1508777515,,90,19,13,no_match,False
+1680,unknown,10076,8.0,10 dB,10.085,1052286199,,18,11,8,no_match,False
+1681,unknown,10095,8.0,10 dB,4.108,42181332,,29,15,9,no_match,False
+1682,unknown,10048,8.0,10 dB,19.497,1537989948,,18,12,12,no_match,False
+1683,unknown,10025,8.0,10 dB,2.21,798533769,,76,11,11,no_match,False
+1684,unknown,10028,8.0,10 dB,11.697,1768742888,,13,11,9,no_match,False
+1685,hard_unknown,14,8.0,10 dB,15.188,1358009595,,6,19,11,no_match,False
+1686,hard_unknown,78,8.0,10 dB,5.432,541076867,,19,20,9,no_match,False
+1687,hard_unknown,96,8.0,10 dB,14.458,811377297,40,40,30,14,false_match,False
+1688,hard_unknown,46,8.0,10 dB,19.887,2072813023,31,31,28,13,false_match,False
+1689,hard_unknown,37,8.0,10 dB,17.841,823858323,,53,13,11,no_match,False
+1690,known,10,8.0,5 dB,7.979,67400230,10,10,400,15,correct,True
+1691,known,99,8.0,5 dB,2.661,1134319940,99,99,501,21,correct,True
+1692,known,66,8.0,5 dB,12.963,13892834,66,66,457,10,correct,True
+1693,known,95,8.0,5 dB,18.223,1651586086,95,95,386,23,correct,True
+1694,known,17,8.0,5 dB,6.758,980707713,17,17,886,7,correct,True
+1695,known,56,8.0,5 dB,21.138,1250692987,56,56,569,12,correct,True
+1696,known,98,8.0,5 dB,20.619,631281128,98,98,700,13,correct,True
+1697,known,97,8.0,5 dB,8.312,193998133,97,97,795,22,correct,True
+1698,known,63,8.0,5 dB,10.133,665777210,63,63,298,15,correct,True
+1699,known,32,8.0,5 dB,8.875,1203618342,32,32,401,16,correct,True
+1700,known,53,8.0,5 dB,19.989,1386163852,53,53,394,9,correct,True
+1701,known,84,8.0,5 dB,18.045,1390053090,84,84,532,16,correct,True
+1702,known,103,8.0,5 dB,0.362,1404723408,103,103,321,11,correct,True
+1703,known,64,8.0,5 dB,13.538,1524462279,64,64,653,27,correct,True
+1704,known,57,8.0,5 dB,19.231,263138052,57,57,721,22,correct,True
+1705,known,71,8.0,5 dB,4.25,24004257,71,71,695,15,correct,True
+1706,known,49,8.0,5 dB,8.535,486628011,49,49,430,16,correct,True
+1707,known,76,8.0,5 dB,13.295,2108700851,76,76,426,11,correct,True
+1708,known,74,8.0,5 dB,8.772,46717164,74,74,458,16,correct,True
+1709,known,26,8.0,5 dB,19.851,230880306,26,26,633,20,correct,True
+1710,unknown,10056,8.0,5 dB,16.916,294127953,,10,14,12,no_match,False
+1711,unknown,10037,8.0,5 dB,19.477,757194095,,15,10,8,no_match,False
+1712,unknown,10014,8.0,5 dB,12.756,1087104479,,34,18,12,no_match,False
+1713,unknown,10091,8.0,5 dB,8.758,1280790525,,10,12,9,no_match,False
+1714,unknown,10028,8.0,5 dB,3.387,1235606761,,12,19,15,no_match,False
+1715,unknown,10027,8.0,5 dB,15.296,1650768761,,31,19,15,no_match,False
+1716,unknown,10012,8.0,5 dB,20.674,1688996968,,3,12,11,no_match,False
+1717,unknown,10065,8.0,5 dB,4.924,1390496244,,67,11,8,no_match,False
+1718,unknown,10002,8.0,5 dB,21.442,990800057,,0,18,15,no_match,False
+1719,unknown,10009,8.0,5 dB,6.079,1598134983,,20,12,9,no_match,False
+1720,unknown,10097,8.0,5 dB,14.355,1492468302,,53,15,12,no_match,False
+1721,unknown,10030,8.0,5 dB,7.488,1048947235,,2,17,12,no_match,False
+1722,unknown,10060,8.0,5 dB,11.773,118786949,,66,16,16,no_match,False
+1723,unknown,10051,8.0,5 dB,0.559,1088315744,,92,12,7,no_match,False
+1724,unknown,10024,8.0,5 dB,18.361,1496869106,,49,13,12,no_match,False
+1725,unknown,10074,8.0,5 dB,20.73,2117160970,59,59,27,11,false_match,False
+1726,unknown,10094,8.0,5 dB,13.126,1156688679,,81,13,7,no_match,False
+1727,unknown,10035,8.0,5 dB,20.197,552104814,,55,16,13,no_match,False
+1728,unknown,10045,8.0,5 dB,14.777,1426454416,,15,16,13,no_match,False
+1729,unknown,10079,8.0,5 dB,12.032,415525856,,88,21,12,no_match,False
+1730,hard_unknown,37,8.0,5 dB,4.607,75814029,,23,14,8,no_match,False
+1731,hard_unknown,96,8.0,5 dB,1.309,504691736,,40,19,14,no_match,False
+1732,hard_unknown,46,8.0,5 dB,16.874,1286239646,31,31,27,13,false_match,False
+1733,hard_unknown,50,8.0,5 dB,5.146,863886989,,59,17,14,no_match,False
+1734,hard_unknown,14,8.0,5 dB,15.179,1243559363,,6,15,13,no_match,False
+1735,known,24,8.0,0 dB,16.274,34827464,24,24,372,14,correct,True
+1736,known,7,8.0,0 dB,1.946,1551169945,7,7,413,8,correct,True
+1737,known,31,8.0,0 dB,15.547,774792321,31,31,350,11,correct,True
+1738,known,97,8.0,0 dB,16.502,1257494577,97,97,367,13,correct,True
+1739,known,45,8.0,0 dB,2.757,165949522,45,45,279,12,correct,True
+1740,known,42,8.0,0 dB,21.517,1500796839,42,42,297,19,correct,True
+1741,known,66,8.0,0 dB,13.01,1182974131,66,66,298,8,correct,True
+1742,known,25,8.0,0 dB,20.164,616999691,25,25,271,13,correct,True
+1743,known,18,8.0,0 dB,1.009,671558223,18,18,248,17,correct,True
+1744,known,79,8.0,0 dB,7.993,1517645239,79,79,421,10,correct,True
+1745,known,85,8.0,0 dB,15.979,1100497349,85,85,450,13,correct,True
+1746,known,58,8.0,0 dB,14.65,1700359677,58,58,335,9,correct,True
+1747,known,23,8.0,0 dB,12.437,372456278,23,23,249,18,correct,True
+1748,known,98,8.0,0 dB,16.243,1653399105,98,98,327,9,correct,True
+1749,known,43,8.0,0 dB,0.309,1610651747,43,43,426,11,correct,True
+1750,known,59,8.0,0 dB,15.444,343866210,59,59,390,8,correct,True
+1751,known,64,8.0,0 dB,5.617,291619228,64,64,451,30,correct,True
+1752,known,90,8.0,0 dB,11.318,1351898062,90,90,192,21,correct,True
+1753,known,15,8.0,0 dB,4.647,1799145503,15,15,368,12,correct,True
+1754,known,28,8.0,0 dB,16.258,91261438,28,28,534,12,correct,True
+1755,unknown,10098,8.0,0 dB,1.473,605969097,,52,9,6,no_match,False
+1756,unknown,10064,8.0,0 dB,6.284,2130914664,,103,9,7,no_match,False
+1757,unknown,10053,8.0,0 dB,8.356,398068703,,19,20,12,no_match,False
+1758,unknown,10021,8.0,0 dB,16.859,561428083,,56,8,6,no_match,False
+1759,unknown,10019,8.0,0 dB,3.076,1766480090,,93,18,12,no_match,False
+1760,unknown,10029,8.0,0 dB,4.101,1704917082,,12,11,8,no_match,False
+1761,unknown,10011,8.0,0 dB,2.736,1343084002,,34,12,12,no_match,False
+1762,unknown,10057,8.0,0 dB,2.478,411146839,,16,13,11,no_match,False
+1763,unknown,10017,8.0,0 dB,6.265,1654753629,,81,9,8,no_match,False
+1764,unknown,10073,8.0,0 dB,10.217,57547969,,2,13,10,no_match,False
+1765,unknown,10096,8.0,0 dB,11.294,420964499,,33,10,9,no_match,False
+1766,unknown,10083,8.0,0 dB,5.579,811490067,,12,11,10,no_match,False
+1767,unknown,10074,8.0,0 dB,4.81,1932622834,,21,17,17,no_match,False
+1768,unknown,10002,8.0,0 dB,9.63,602209308,,0,24,10,no_match,False
+1769,unknown,10061,8.0,0 dB,1.067,628826983,,16,16,11,no_match,False
+1770,unknown,10071,8.0,0 dB,9.823,62093770,,33,15,11,no_match,False
+1771,unknown,10089,8.0,0 dB,16.325,720764064,,12,14,8,no_match,False
+1772,unknown,10005,8.0,0 dB,8.458,233798191,,88,8,7,no_match,False
+1773,unknown,10032,8.0,0 dB,14.932,971259901,,83,23,22,no_match,False
+1774,unknown,10078,8.0,0 dB,1.374,1705032248,,62,16,8,no_match,False
+1775,hard_unknown,96,8.0,0 dB,21.856,1255828143,,40,21,13,no_match,False
+1776,hard_unknown,50,8.0,0 dB,1.904,1375303027,,34,15,14,no_match,False
+1777,hard_unknown,46,8.0,0 dB,0.506,1387987010,,31,19,16,no_match,False
+1778,hard_unknown,14,8.0,0 dB,20.83,412867559,,6,18,11,no_match,False
+1779,hard_unknown,37,8.0,0 dB,15.031,1949975139,,53,8,7,no_match,False
+1780,known,8,8.0,-5 dB,12.281,1232510508,8,8,161,6,correct,True
+1781,known,87,8.0,-5 dB,16.163,1767829652,87,87,283,14,correct,True
+1782,known,18,8.0,-5 dB,0.11,162423350,18,18,228,8,correct,True
+1783,known,91,8.0,-5 dB,11.446,1313672094,91,91,225,6,correct,True
+1784,known,55,8.0,-5 dB,19.24,323760234,55,55,187,13,correct,True
+1785,known,93,8.0,-5 dB,5.768,7363466,93,93,177,9,correct,True
+1786,known,68,8.0,-5 dB,3.573,995293513,68,68,259,8,correct,True
+1787,known,35,8.0,-5 dB,9.211,773201718,35,35,154,8,correct,True
+1788,known,0,8.0,-5 dB,6.372,1735481300,0,0,193,18,correct,True
+1789,known,5,8.0,-5 dB,5.958,586074264,5,5,219,8,correct,True
+1790,known,23,8.0,-5 dB,0.439,2030667722,23,23,291,13,correct,True
+1791,known,40,8.0,-5 dB,9.363,1812883926,40,40,152,13,correct,True
+1792,known,15,8.0,-5 dB,20.086,113731712,15,15,344,11,correct,True
+1793,known,57,8.0,-5 dB,19.418,518463155,57,57,310,13,correct,True
+1794,known,62,8.0,-5 dB,3.99,504476868,62,62,304,9,correct,True
+1795,known,1,8.0,-5 dB,21.664,1848780333,1,1,244,8,correct,True
+1796,known,2,8.0,-5 dB,20.003,1504486796,2,2,213,8,correct,True
+1797,known,94,8.0,-5 dB,20.585,1288239900,94,94,242,11,correct,True
+1798,known,28,8.0,-5 dB,4.239,1785804311,28,28,141,7,correct,True
+1799,known,97,8.0,-5 dB,0.218,914737769,97,97,162,9,correct,True
+1800,unknown,10071,8.0,-5 dB,13.457,1703151539,,66,8,7,no_match,False
+1801,unknown,10013,8.0,-5 dB,20.738,1772509330,,33,16,8,no_match,False
+1802,unknown,10072,8.0,-5 dB,20.511,1281016430,,98,18,10,no_match,False
+1803,unknown,10012,8.0,-5 dB,15.367,455833335,,3,6,5,no_match,False
+1804,unknown,10018,8.0,-5 dB,14.996,903192526,,79,6,5,no_match,False
+1805,unknown,10083,8.0,-5 dB,0.07,210313502,,89,13,9,no_match,False
+1806,unknown,10067,8.0,-5 dB,20.753,936906050,,33,11,9,no_match,False
+1807,unknown,10039,8.0,-5 dB,21.367,2058862124,,17,12,9,no_match,False
+1808,unknown,10040,8.0,-5 dB,18.418,1788895824,,76,9,9,no_match,False
+1809,unknown,10048,8.0,-5 dB,4.343,1712951064,,63,14,7,no_match,False
+1810,unknown,10003,8.0,-5 dB,19.74,100504478,,15,10,9,no_match,False
+1811,unknown,10044,8.0,-5 dB,7.289,612607916,,5,10,10,no_match,False
+1812,unknown,10042,8.0,-5 dB,11.951,1156125053,,16,11,8,no_match,False
+1813,unknown,10036,8.0,-5 dB,18.462,1228957424,,20,13,5,no_match,False
+1814,unknown,10096,8.0,-5 dB,10.655,1754872067,,86,7,6,no_match,False
+1815,unknown,10090,8.0,-5 dB,12.079,496188841,,12,8,6,no_match,False
+1816,unknown,10051,8.0,-5 dB,17.091,390312622,,35,6,5,no_match,False
+1817,unknown,10025,8.0,-5 dB,8.717,1509259122,,7,8,8,no_match,False
+1818,unknown,10019,8.0,-5 dB,21.157,2064956376,,93,12,11,no_match,False
+1819,unknown,10085,8.0,-5 dB,13.9,784217884,,64,9,7,no_match,False
+1820,hard_unknown,46,8.0,-5 dB,2.317,31647691,,92,12,9,no_match,False
+1821,hard_unknown,78,8.0,-5 dB,5.686,110282430,,19,18,7,no_match,False
+1822,hard_unknown,50,8.0,-5 dB,9.038,741428292,,59,12,9,no_match,False
+1823,hard_unknown,14,8.0,-5 dB,1.382,1977179455,,6,10,8,no_match,False
+1824,hard_unknown,37,8.0,-5 dB,18.283,1477445571,,23,8,6,no_match,False
+1825,known,55,10.0,clean,16.278,14626895,55,55,2503,24,correct,True
+1826,known,26,10.0,clean,17.821,1171717659,26,26,1406,16,correct,True
+1827,known,24,10.0,clean,14.289,359649136,24,24,1582,18,correct,True
+1828,known,54,10.0,clean,4.773,779539508,54,54,923,23,correct,True
+1829,known,6,10.0,clean,12.155,534292905,6,6,1104,12,correct,True
+1830,known,104,10.0,clean,10.964,30238703,104,104,1750,18,correct,True
+1831,known,76,10.0,clean,19.781,1411988005,76,76,2814,14,correct,True
+1832,known,20,10.0,clean,16.659,1380404264,20,20,1568,9,correct,True
+1833,known,61,10.0,clean,10.832,563562986,61,61,900,23,correct,True
+1834,known,35,10.0,clean,6.607,1175484352,35,35,1570,18,correct,True
+1835,known,71,10.0,clean,8.541,365782957,71,71,1795,21,correct,True
+1836,known,102,10.0,clean,10.188,1114330256,102,102,3566,19,correct,True
+1837,known,38,10.0,clean,6.111,401049056,38,38,1799,14,correct,True
+1838,known,73,10.0,clean,17.414,137801791,73,73,3458,24,correct,True
+1839,known,83,10.0,clean,7.962,1487929194,83,83,2947,19,correct,True
+1840,known,100,10.0,clean,16.954,1189434297,100,100,2189,18,correct,True
+1841,known,2,10.0,clean,16.387,721985276,2,2,2459,21,correct,True
+1842,known,0,10.0,clean,4.387,1327725836,0,0,3230,12,correct,True
+1843,known,60,10.0,clean,9.686,1726094241,60,60,2231,14,correct,True
+1844,known,64,10.0,clean,18.513,1258923381,64,64,1017,21,correct,True
+1845,unknown,10046,10.0,clean,14.201,379989064,,34,17,10,no_match,False
+1846,unknown,10084,10.0,clean,3.307,1438408035,,28,12,7,no_match,False
+1847,unknown,10027,10.0,clean,16.44,393331408,,31,19,14,no_match,False
+1848,unknown,10055,10.0,clean,18.269,2078763557,,17,15,15,no_match,False
+1849,unknown,10045,10.0,clean,11.99,2005487138,,15,22,14,no_match,False
+1850,unknown,10044,10.0,clean,10.112,869150037,,62,19,19,no_match,False
+1851,unknown,10094,10.0,clean,17.81,615306387,,27,12,10,no_match,False
+1852,unknown,10078,10.0,clean,12.73,466149166,,62,11,9,no_match,False
+1853,unknown,10023,10.0,clean,17.603,22619221,,68,16,14,no_match,False
+1854,unknown,10056,10.0,clean,16.157,66601233,,17,9,9,no_match,False
+1855,unknown,10006,10.0,clean,16.944,1713397677,,53,13,10,no_match,False
+1856,unknown,10058,10.0,clean,10.009,2100006055,,43,18,11,no_match,False
+1857,unknown,10010,10.0,clean,1.66,2140635424,,57,11,9,no_match,False
+1858,unknown,10019,10.0,clean,2.977,1295397976,,71,18,15,no_match,False
+1859,unknown,10026,10.0,clean,4.057,895718982,79,79,30,15,false_match,False
+1860,unknown,10091,10.0,clean,13.963,2108991847,,10,14,14,no_match,False
+1861,unknown,10053,10.0,clean,7.218,960553875,,19,16,14,no_match,False
+1862,unknown,10095,10.0,clean,18.284,1867635750,,29,21,15,no_match,False
+1863,unknown,10030,10.0,clean,16.242,1484175151,2,2,28,13,false_match,False
+1864,unknown,10007,10.0,clean,3.85,1385633905,,7,11,9,no_match,False
+1865,hard_unknown,37,10.0,clean,16.392,1528958335,,20,11,11,no_match,False
+1866,hard_unknown,46,10.0,clean,10.283,342138157,,31,24,14,no_match,False
+1867,hard_unknown,14,10.0,clean,15.598,283656203,,6,24,11,no_match,False
+1868,hard_unknown,78,10.0,clean,0.378,1742234227,19,19,28,11,false_match,False
+1869,hard_unknown,96,10.0,clean,4.864,632164105,,40,16,14,no_match,False
+1870,known,88,10.0,20 dB,10.361,185572960,88,88,1322,16,correct,True
+1871,known,26,10.0,20 dB,10.662,458751875,26,26,1762,18,correct,True
+1872,known,71,10.0,20 dB,4.772,1094935699,71,71,848,16,correct,True
+1873,known,31,10.0,20 dB,6.939,668768437,31,31,1745,15,correct,True
+1874,known,62,10.0,20 dB,0.941,1427768585,62,62,640,23,correct,True
+1875,known,28,10.0,20 dB,10.317,1844633747,28,28,1133,11,correct,True
+1876,known,61,10.0,20 dB,14.27,1027227609,61,61,875,23,correct,True
+1877,known,92,10.0,20 dB,3.575,931566795,92,92,2183,12,correct,True
+1878,known,76,10.0,20 dB,7.551,461107493,76,76,1542,21,correct,True
+1879,known,22,10.0,20 dB,2.843,582384316,22,22,716,11,correct,True
+1880,known,23,10.0,20 dB,12.985,617864081,23,23,1419,17,correct,True
+1881,known,53,10.0,20 dB,8.045,2143273488,53,53,777,9,correct,True
+1882,known,74,10.0,20 dB,6.893,630124840,74,74,1776,18,correct,True
+1883,known,13,10.0,20 dB,5.515,769057454,13,13,856,12,correct,True
+1884,known,8,10.0,20 dB,8.042,1679578939,8,8,830,11,correct,True
+1885,known,94,10.0,20 dB,10.085,1137062517,94,94,1058,11,correct,True
+1886,known,44,10.0,20 dB,12.81,2014608692,44,44,1006,17,correct,True
+1887,known,66,10.0,20 dB,10.157,2050659953,66,66,812,16,correct,True
+1888,known,54,10.0,20 dB,16.51,1565081539,54,54,1860,14,correct,True
+1889,known,41,10.0,20 dB,12.841,1736604230,41,41,2078,18,correct,True
+1890,unknown,10097,10.0,20 dB,4.942,451470054,,66,11,11,no_match,False
+1891,unknown,10021,10.0,20 dB,14.215,1968378392,,32,11,9,no_match,False
+1892,unknown,10026,10.0,20 dB,13.05,971851310,79,79,36,17,false_match,False
+1893,unknown,10085,10.0,20 dB,12.394,2022579771,,40,15,15,no_match,False
+1894,unknown,10047,10.0,20 dB,19.479,1122998710,,31,29,17,no_match,False
+1895,unknown,10024,10.0,20 dB,9.893,2100792712,,49,13,13,no_match,False
+1896,unknown,10058,10.0,20 dB,10.997,1568653602,,43,13,9,no_match,False
+1897,unknown,10020,10.0,20 dB,18.809,1971954707,,94,13,7,no_match,False
+1898,unknown,10077,10.0,20 dB,7.306,1031494167,,31,28,16,no_match,False
+1899,unknown,10062,10.0,20 dB,5.364,462651500,,48,20,18,no_match,False
+1900,unknown,10081,10.0,20 dB,16.808,906610398,,28,21,20,no_match,False
+1901,unknown,10096,10.0,20 dB,5.435,717524091,,7,12,11,no_match,False
+1902,unknown,10072,10.0,20 dB,7.755,1922544493,,95,18,17,no_match,False
+1903,unknown,10033,10.0,20 dB,14.913,350689959,,71,11,11,no_match,False
+1904,unknown,10055,10.0,20 dB,4.799,435639440,,17,18,10,no_match,False
+1905,unknown,10078,10.0,20 dB,8.891,1953563766,,62,15,13,no_match,False
+1906,unknown,10090,10.0,20 dB,3.874,1633885489,,82,13,11,no_match,False
+1907,unknown,10084,10.0,20 dB,11.802,1460927353,,28,12,11,no_match,False
+1908,unknown,10023,10.0,20 dB,19.208,1429852506,,68,16,13,no_match,False
+1909,unknown,10037,10.0,20 dB,18.226,1580904240,,15,11,11,no_match,False
+1910,hard_unknown,50,10.0,20 dB,9.559,1633119996,,34,22,15,no_match,False
+1911,hard_unknown,46,10.0,20 dB,18.798,158694040,31,31,32,12,false_match,False
+1912,hard_unknown,96,10.0,20 dB,17.424,1255560429,40,40,25,12,false_match,False
+1913,hard_unknown,78,10.0,20 dB,3.488,76834726,,19,28,15,no_match,False
+1914,hard_unknown,14,10.0,20 dB,7.299,1467476402,,6,22,14,no_match,False
+1915,known,29,10.0,10 dB,13.868,414615242,29,29,582,15,correct,True
+1916,known,90,10.0,10 dB,11.443,1438678998,90,90,984,17,correct,True
+1917,known,20,10.0,10 dB,15.231,2033434278,20,20,1099,7,correct,True
+1918,known,4,10.0,10 dB,9.909,489195687,4,4,893,33,correct,True
+1919,known,11,10.0,10 dB,14.184,662748836,11,11,740,20,correct,True
+1920,known,8,10.0,10 dB,19.887,198223872,8,8,477,11,correct,True
+1921,known,92,10.0,10 dB,9.353,783527375,92,92,987,19,correct,True
+1922,known,76,10.0,10 dB,6.411,2007849160,76,76,1287,21,correct,True
+1923,known,84,10.0,10 dB,17.873,973426672,84,84,723,17,correct,True
+1924,known,102,10.0,10 dB,4.661,1808415244,102,102,551,16,correct,True
+1925,known,56,10.0,10 dB,13.877,740803981,56,56,683,12,correct,True
+1926,known,6,10.0,10 dB,1.66,1534356792,6,6,700,15,correct,True
+1927,known,105,10.0,10 dB,4.518,1231285464,105,105,681,16,correct,True
+1928,known,100,10.0,10 dB,19.436,1701973426,100,100,1305,12,correct,True
+1929,known,48,10.0,10 dB,12.98,1117599051,48,48,1233,19,correct,True
+1930,known,19,10.0,10 dB,8.393,728691171,19,19,650,9,correct,True
+1931,known,26,10.0,10 dB,19.859,1046231366,26,26,841,22,correct,True
+1932,known,47,10.0,10 dB,17.031,1773684139,47,47,611,25,correct,True
+1933,known,71,10.0,10 dB,10.768,2128415844,71,71,692,18,correct,True
+1934,known,67,10.0,10 dB,7.239,6311024,67,67,929,14,correct,True
+1935,unknown,10074,10.0,10 dB,12.512,1891079535,,59,24,14,no_match,False
+1936,unknown,10079,10.0,10 dB,12.159,686360189,88,88,34,17,false_match,False
+1937,unknown,10047,10.0,10 dB,14.966,1123716119,,31,20,19,no_match,False
+1938,unknown,10061,10.0,10 dB,0.308,479036368,,16,15,12,no_match,False
+1939,unknown,10012,10.0,10 dB,4.858,1338993742,,105,14,12,no_match,False
+1940,unknown,10048,10.0,10 dB,16.552,2016131743,,18,13,12,no_match,False
+1941,unknown,10009,10.0,10 dB,9.164,1450610920,,20,11,11,no_match,False
+1942,unknown,10010,10.0,10 dB,0.633,609437003,,8,14,12,no_match,False
+1943,unknown,10086,10.0,10 dB,6.448,1947278346,,88,18,15,no_match,False
+1944,unknown,10058,10.0,10 dB,5.227,298462997,,43,17,12,no_match,False
+1945,unknown,10085,10.0,10 dB,9.287,837642611,,40,18,17,no_match,False
+1946,unknown,10081,10.0,10 dB,14.768,394796073,,70,20,14,no_match,False
+1947,unknown,10044,10.0,10 dB,3.196,957723239,,5,17,17,no_match,False
+1948,unknown,10029,10.0,10 dB,9.319,1490552984,,89,17,12,no_match,False
+1949,unknown,10087,10.0,10 dB,16.329,2029679401,,27,9,9,no_match,False
+1950,unknown,10091,10.0,10 dB,12.195,1574466388,,83,14,13,no_match,False
+1951,unknown,10023,10.0,10 dB,16.576,1503437926,,94,16,12,no_match,False
+1952,unknown,10056,10.0,10 dB,10.141,1938400287,,17,13,13,no_match,False
+1953,unknown,10004,10.0,10 dB,14.982,1672043223,,0,16,13,no_match,False
+1954,unknown,10015,10.0,10 dB,11.743,2018699730,,38,17,15,no_match,False
+1955,hard_unknown,37,10.0,10 dB,9.167,1550432822,23,23,25,11,false_match,False
+1956,hard_unknown,50,10.0,10 dB,13.283,901469676,,34,28,20,no_match,False
+1957,hard_unknown,96,10.0,10 dB,12.604,1913556326,,40,27,14,no_match,False
+1958,hard_unknown,46,10.0,10 dB,10.464,2063366391,,31,30,16,no_match,False
+1959,hard_unknown,78,10.0,10 dB,13.583,944836332,,19,16,14,no_match,False
+1960,known,73,10.0,5 dB,17.474,1140175398,73,73,565,15,correct,True
+1961,known,18,10.0,5 dB,1.46,1891731381,18,18,757,22,correct,True
+1962,known,94,10.0,5 dB,15.298,1123636626,94,94,648,11,correct,True
+1963,known,34,10.0,5 dB,2.377,1521200718,34,34,595,14,correct,True
+1964,known,4,10.0,5 dB,7.539,314905004,4,4,543,22,correct,True
+1965,known,95,10.0,5 dB,5.52,1905350609,95,95,694,15,correct,True
+1966,known,58,10.0,5 dB,8.267,1424923375,58,58,731,11,correct,True
+1967,known,85,10.0,5 dB,3.428,656993668,85,85,459,25,correct,True
+1968,known,84,10.0,5 dB,2.441,927705902,84,84,686,20,correct,True
+1969,known,97,10.0,5 dB,12.283,2063652462,97,97,885,14,correct,True
+1970,known,61,10.0,5 dB,17.593,1317081490,61,61,603,18,correct,True
+1971,known,36,10.0,5 dB,7.624,809276446,36,36,424,17,correct,True
+1972,known,72,10.0,5 dB,18.92,2106267132,72,72,962,17,correct,True
+1973,known,80,10.0,5 dB,10.194,65629301,80,80,1111,14,correct,True
+1974,known,26,10.0,5 dB,8.773,1285492764,26,26,673,29,correct,True
+1975,known,65,10.0,5 dB,19.691,192861106,65,65,662,15,correct,True
+1976,known,49,10.0,5 dB,18.491,1924327158,49,49,700,14,correct,True
+1977,known,38,10.0,5 dB,4.38,1566491406,38,38,595,16,correct,True
+1978,known,7,10.0,5 dB,16.216,1251259493,7,7,587,8,correct,True
+1979,known,42,10.0,5 dB,3.742,1978323558,42,42,723,23,correct,True
+1980,unknown,10023,10.0,5 dB,7.377,1024252310,,68,27,17,no_match,False
+1981,unknown,10011,10.0,5 dB,17.812,2106686038,,15,15,14,no_match,False
+1982,unknown,10091,10.0,5 dB,12.477,1336813269,,10,12,11,no_match,False
+1983,unknown,10094,10.0,5 dB,17.443,575192966,,81,11,8,no_match,False
+1984,unknown,10061,10.0,5 dB,2.635,1631477077,,16,13,12,no_match,False
+1985,unknown,10090,10.0,5 dB,1.702,375570561,,44,9,9,no_match,False
+1986,unknown,10032,10.0,5 dB,5.365,508377363,,83,18,14,no_match,False
+1987,unknown,10075,10.0,5 dB,17.051,877798698,,41,18,12,no_match,False
+1988,unknown,10078,10.0,5 dB,11.606,698696610,,62,15,12,no_match,False
+1989,unknown,10080,10.0,5 dB,1.416,665097846,,30,13,8,no_match,False
+1990,unknown,10086,10.0,5 dB,8.305,1056971554,,88,11,9,no_match,False
+1991,unknown,10009,10.0,5 dB,14.101,1645986464,,49,13,11,no_match,False
+1992,unknown,10008,10.0,5 dB,5.921,930846185,,29,12,12,no_match,False
+1993,unknown,10000,10.0,5 dB,8.691,1215455188,,20,9,8,no_match,False
+1994,unknown,10067,10.0,5 dB,3.489,467947646,,33,21,15,no_match,False
+1995,unknown,10051,10.0,5 dB,8.802,2059247574,,86,7,5,no_match,False
+1996,unknown,10062,10.0,5 dB,2.165,252323379,,30,22,12,no_match,False
+1997,unknown,10092,10.0,5 dB,10.335,11374531,,28,14,9,no_match,False
+1998,unknown,10058,10.0,5 dB,0.333,187277525,,43,20,17,no_match,False
+1999,unknown,10025,10.0,5 dB,10.029,1394104509,,7,13,11,no_match,False
+2000,hard_unknown,78,10.0,5 dB,16.873,1825834482,19,19,33,14,false_match,False
+2001,hard_unknown,14,10.0,5 dB,2.996,1298962680,,6,19,10,no_match,False
+2002,hard_unknown,46,10.0,5 dB,8.783,151006776,,31,36,21,no_match,False
+2003,hard_unknown,37,10.0,5 dB,3.667,50717382,23,23,26,11,false_match,False
+2004,hard_unknown,96,10.0,5 dB,14.562,1723275138,,40,22,16,no_match,False
+2005,known,41,10.0,0 dB,7.056,526554669,41,41,649,21,correct,True
+2006,known,6,10.0,0 dB,12.065,1303424901,6,6,416,9,correct,True
+2007,known,99,10.0,0 dB,2.818,2075026480,99,99,345,16,correct,True
+2008,known,72,10.0,0 dB,11.628,748316443,72,72,577,17,correct,True
+2009,known,8,10.0,0 dB,8.567,42346824,8,8,491,11,correct,True
+2010,known,58,10.0,0 dB,16.012,221071676,58,58,376,8,correct,True
+2011,known,56,10.0,0 dB,15.014,1083512332,56,56,396,16,correct,True
+2012,known,7,10.0,0 dB,11.956,355584307,7,7,621,12,correct,True
+2013,known,30,10.0,0 dB,13.99,2001304879,30,30,338,9,correct,True
+2014,known,53,10.0,0 dB,8.075,473250874,53,53,342,9,correct,True
+2015,known,28,10.0,0 dB,4.54,777292329,28,28,380,11,correct,True
+2016,known,101,10.0,0 dB,10.527,452264784,101,101,427,18,correct,True
+2017,known,103,10.0,0 dB,14.848,559607189,103,103,305,16,correct,True
+2018,known,45,10.0,0 dB,11.273,1134196442,45,45,367,16,correct,True
+2019,known,83,10.0,0 dB,13.835,339072430,83,83,621,15,correct,True
+2020,known,71,10.0,0 dB,2.46,1032879317,71,71,553,13,correct,True
+2021,known,68,10.0,0 dB,17.04,1971925646,68,68,506,10,correct,True
+2022,known,5,10.0,0 dB,4.089,1347728659,5,5,580,16,correct,True
+2023,known,20,10.0,0 dB,10.369,1842953630,20,20,328,11,correct,True
+2024,known,104,10.0,0 dB,9.701,269741603,104,104,512,11,correct,True
+2025,unknown,10088,10.0,0 dB,4.833,46490284,,52,10,8,no_match,False
+2026,unknown,10007,10.0,0 dB,16.676,193146797,,22,12,12,no_match,False
+2027,unknown,10094,10.0,0 dB,9.943,1553633919,,66,8,8,no_match,False
+2028,unknown,10002,10.0,0 dB,18.63,556344646,,0,20,8,no_match,False
+2029,unknown,10054,10.0,0 dB,2.41,1316714766,,68,10,9,no_match,False
+2030,unknown,10047,10.0,0 dB,6.538,468794498,,92,22,12,no_match,False
+2031,unknown,10057,10.0,0 dB,3.599,412299,,85,14,12,no_match,False
+2032,unknown,10029,10.0,0 dB,0.745,1092046382,,13,11,9,no_match,False
+2033,unknown,10072,10.0,0 dB,15.473,2081339900,98,98,25,12,false_match,False
+2034,unknown,10091,10.0,0 dB,13.629,1359795833,,83,14,11,no_match,False
+2035,unknown,10055,10.0,0 dB,15.234,210522932,,0,13,12,no_match,False
+2036,unknown,10012,10.0,0 dB,2.145,522028450,,80,11,9,no_match,False
+2037,unknown,10033,10.0,0 dB,12.088,356117335,,71,8,8,no_match,False
+2038,unknown,10034,10.0,0 dB,1.433,178623101,,29,20,20,no_match,False
+2039,unknown,10071,10.0,0 dB,6.992,1405416064,,33,11,11,no_match,False
+2040,unknown,10067,10.0,0 dB,1.834,1875821745,,52,20,17,no_match,False
+2041,unknown,10077,10.0,0 dB,9.059,180589790,,92,15,14,no_match,False
+2042,unknown,10093,10.0,0 dB,7.491,1580715808,,18,14,12,no_match,False
+2043,unknown,10019,10.0,0 dB,17.064,2061935121,,71,14,14,no_match,False
+2044,unknown,10031,10.0,0 dB,11.915,448612691,,11,10,9,no_match,False
+2045,hard_unknown,46,10.0,0 dB,8.128,1430193642,,31,35,22,no_match,False
+2046,hard_unknown,50,10.0,0 dB,6.499,46464984,,34,18,15,no_match,False
+2047,hard_unknown,96,10.0,0 dB,8.901,348020289,,40,19,14,no_match,False
+2048,hard_unknown,37,10.0,0 dB,5.69,1948010295,,23,15,8,no_match,False
+2049,hard_unknown,14,10.0,0 dB,3.404,1062949960,,6,15,14,no_match,False
+2050,known,60,10.0,-5 dB,7.461,1882247124,60,60,221,12,correct,True
+2051,known,57,10.0,-5 dB,15.681,394562779,57,57,369,15,correct,True
+2052,known,73,10.0,-5 dB,17.069,758382419,73,73,284,9,correct,True
+2053,known,90,10.0,-5 dB,4.737,14562474,90,90,280,8,correct,True
+2054,known,55,10.0,-5 dB,6.678,736391297,55,55,277,10,correct,True
+2055,known,101,10.0,-5 dB,6.689,1143513347,101,101,348,10,correct,True
+2056,known,34,10.0,-5 dB,11.84,1301243824,34,34,328,7,correct,True
+2057,known,9,10.0,-5 dB,2.845,731821497,9,9,245,6,correct,True
+2058,known,69,10.0,-5 dB,6.792,648700011,69,69,245,9,correct,True
+2059,known,11,10.0,-5 dB,0.613,1376961171,11,11,232,14,correct,True
+2060,known,39,10.0,-5 dB,5.434,1206890839,39,39,335,14,correct,True
+2061,known,20,10.0,-5 dB,11.434,1858531944,20,20,264,7,correct,True
+2062,known,18,10.0,-5 dB,1.126,184613712,18,18,209,11,correct,True
+2063,known,94,10.0,-5 dB,0.495,1414248861,94,94,254,5,correct,True
+2064,known,1,10.0,-5 dB,18.989,15829374,1,1,367,11,correct,True
+2065,known,82,10.0,-5 dB,18.004,1801617241,82,82,215,7,correct,True
+2066,known,47,10.0,-5 dB,6.513,2133543930,47,47,239,11,correct,True
+2067,known,86,10.0,-5 dB,12.455,1672820439,86,86,275,7,correct,True
+2068,known,66,10.0,-5 dB,11.43,1086271773,66,66,227,12,correct,True
+2069,known,64,10.0,-5 dB,13.614,1893870706,64,64,221,12,correct,True
+2070,unknown,10032,10.0,-5 dB,9.488,1491960162,,83,13,12,no_match,False
+2071,unknown,10005,10.0,-5 dB,5.885,2074350039,,52,7,6,no_match,False
+2072,unknown,10075,10.0,-5 dB,14.574,1344808572,,61,9,8,no_match,False
+2073,unknown,10041,10.0,-5 dB,8.426,1118897429,,92,24,9,no_match,False
+2074,unknown,10081,10.0,-5 dB,6.731,115408494,,28,9,9,no_match,False
+2075,unknown,10031,10.0,-5 dB,9.887,1414642848,,35,10,6,no_match,False
+2076,unknown,10078,10.0,-5 dB,3.137,8711121,,62,9,8,no_match,False
+2077,unknown,10080,10.0,-5 dB,3.298,1057593788,,0,8,8,no_match,False
+2078,unknown,10019,10.0,-5 dB,16.003,705804904,,71,15,13,no_match,False
+2079,unknown,10097,10.0,-5 dB,12.423,742110747,,49,8,6,no_match,False
+2080,unknown,10084,10.0,-5 dB,3.469,1716319576,,28,9,6,no_match,False
+2081,unknown,10035,10.0,-5 dB,19.341,2052118963,,72,8,7,no_match,False
+2082,unknown,10049,10.0,-5 dB,5.194,1888111279,,102,9,8,no_match,False
+2083,unknown,10000,10.0,-5 dB,14.586,108805251,,76,5,4,no_match,False
+2084,unknown,10020,10.0,-5 dB,2.396,1172873118,,8,10,7,no_match,False
+2085,unknown,10085,10.0,-5 dB,16.254,1469757177,,40,9,9,no_match,False
+2086,unknown,10060,10.0,-5 dB,7.64,720526755,,62,14,12,no_match,False
+2087,unknown,10093,10.0,-5 dB,17.114,409226530,,48,11,10,no_match,False
+2088,unknown,10028,10.0,-5 dB,11.734,1373702086,,18,13,12,no_match,False
+2089,unknown,10065,10.0,-5 dB,11.729,450148146,,76,6,5,no_match,False
+2090,hard_unknown,50,10.0,-5 dB,10.003,1994545079,,34,13,11,no_match,False
+2091,hard_unknown,78,10.0,-5 dB,13.478,67445729,,59,14,13,no_match,False
+2092,hard_unknown,96,10.0,-5 dB,2.824,1904081415,,40,13,10,no_match,False
+2093,hard_unknown,37,10.0,-5 dB,2.655,848104681,,23,11,7,no_match,False
+2094,hard_unknown,14,10.0,-5 dB,15.157,1949346751,,6,16,8,no_match,False
+2095,unknown,10089,30.0,clean,0.0,1447664624,,82,14,11,no_match,False
+2096,unknown,10072,30.0,clean,0.0,213120551,,56,23,21,no_match,False
+2097,unknown,10005,30.0,clean,0.0,1793631364,,86,22,19,no_match,False
+2098,unknown,10023,30.0,clean,0.0,2061633307,,68,28,18,no_match,False
+2099,unknown,10030,30.0,clean,0.0,1442067415,2,2,46,19,false_match,False
+2100,unknown,10025,30.0,clean,0.0,97371363,,7,20,17,no_match,False
+2101,unknown,10059,30.0,clean,0.0,1543306057,,12,29,19,no_match,False
+2102,unknown,10042,30.0,clean,0.0,2083215268,,38,17,15,no_match,False
+2103,unknown,10095,30.0,clean,0.0,1347438944,,29,20,16,no_match,False
+2104,unknown,10060,30.0,clean,0.0,2075089702,,66,26,19,no_match,False
+2105,unknown,10026,30.0,clean,0.0,1346216453,,79,39,20,no_match,False
+2106,unknown,10050,30.0,clean,0.0,1585604424,,4,13,13,no_match,False
+2107,unknown,10013,30.0,clean,0.0,1916774597,,33,43,27,no_match,False
+2108,unknown,10038,30.0,clean,0.0,1091087015,,18,22,17,no_match,False
+2109,unknown,10054,30.0,clean,0.0,414544253,,12,18,14,no_match,False
+2110,unknown,10009,30.0,clean,0.0,1451812003,,20,19,13,no_match,False
+2111,unknown,10033,30.0,clean,0.0,9621022,,68,14,14,no_match,False
+2112,unknown,10022,30.0,clean,0.0,1738902563,,66,17,13,no_match,False
+2113,unknown,10035,30.0,clean,0.0,238832786,,102,21,15,no_match,False
+2114,unknown,10073,30.0,clean,0.0,1743541076,,26,25,20,no_match,False
+2115,unknown,10027,30.0,clean,0.0,406705449,,31,30,17,no_match,False
+2116,unknown,10047,30.0,clean,0.0,225654552,,31,33,32,no_match,False
+2117,unknown,10086,30.0,clean,0.0,189178046,,49,20,14,no_match,False
+2118,unknown,10051,30.0,clean,0.0,662394606,,92,11,8,no_match,False
+2119,unknown,10064,30.0,clean,0.0,1627830170,,45,10,10,no_match,False
+2120,unknown,10057,30.0,clean,0.0,1996160921,,16,15,14,no_match,False
+2121,unknown,10067,30.0,clean,0.0,54048254,,33,29,24,no_match,False
+2122,unknown,10075,30.0,clean,0.0,164044773,,58,21,21,no_match,False
+2123,unknown,10016,30.0,clean,0.0,1550033801,,36,15,14,no_match,False
+2124,unknown,10041,30.0,clean,0.0,1885742039,,31,30,29,no_match,False
+2125,unknown,10099,30.0,clean,0.0,1471748750,,0,16,15,no_match,False
+2126,unknown,10081,30.0,clean,0.0,1317726914,,70,21,20,no_match,False
+2127,unknown,10046,30.0,clean,0.0,1253703896,,34,15,14,no_match,False
+2128,unknown,10008,30.0,clean,0.0,1218167666,,36,22,20,no_match,False
+2129,unknown,10037,30.0,clean,0.0,2094356077,,67,15,13,no_match,False
+2130,unknown,10004,30.0,clean,0.0,573275698,0,0,33,12,false_match,False
+2131,unknown,10083,30.0,clean,0.0,194591466,,45,24,19,no_match,False
+2132,unknown,10065,30.0,clean,0.0,1679898593,,24,15,11,no_match,False
+2133,unknown,10097,30.0,clean,0.0,151907887,,66,14,14,no_match,False
+2134,unknown,10088,30.0,clean,0.0,1603405055,,75,20,14,no_match,False
+2135,unknown,10021,30.0,clean,0.0,176804415,,10,13,11,no_match,False
+2136,unknown,10032,30.0,clean,0.0,2022241021,83,83,48,24,false_match,False
+2137,unknown,10014,30.0,clean,0.0,993139944,,34,19,13,no_match,False
+2138,unknown,10068,30.0,clean,0.0,1735149680,,100,27,26,no_match,False
+2139,unknown,10018,30.0,clean,0.0,2025071526,,86,14,13,no_match,False
+2140,unknown,10071,30.0,clean,0.0,1574115095,,66,24,22,no_match,False
+2141,unknown,10010,30.0,clean,0.0,1564860244,,57,12,11,no_match,False
+2142,unknown,10012,30.0,clean,0.0,133460353,,0,24,14,no_match,False
+2143,unknown,10049,30.0,clean,0.0,120106454,,90,27,20,no_match,False
+2144,unknown,10001,30.0,clean,0.0,1197181153,,66,22,11,no_match,False
+2145,unknown,10080,30.0,clean,0.0,1183836476,,30,21,11,no_match,False
+2146,unknown,10055,30.0,clean,0.0,1783546540,17,17,30,14,false_match,False
+2147,unknown,10062,30.0,clean,0.0,1416097290,,48,29,24,no_match,False
+2148,unknown,10063,30.0,clean,0.0,1575580472,,0,23,15,no_match,False
+2149,unknown,10090,30.0,clean,0.0,1150141840,,82,15,13,no_match,False
+2150,unknown,10036,30.0,clean,0.0,1489540994,,3,15,13,no_match,False
+2151,unknown,10017,30.0,clean,0.0,953817954,,81,15,13,no_match,False
+2152,unknown,10069,30.0,clean,0.0,914443068,,30,18,14,no_match,False
+2153,unknown,10045,30.0,clean,0.0,2033622654,,15,28,20,no_match,False
+2154,unknown,10056,30.0,clean,0.0,2091338405,,17,18,12,no_match,False
+2155,unknown,10085,30.0,clean,0.0,1295815275,,40,20,18,no_match,False
+2156,unknown,10043,30.0,clean,0.0,1945772512,,21,32,24,no_match,False
+2157,unknown,10087,30.0,clean,0.0,2019413654,,53,10,10,no_match,False
+2158,unknown,10078,30.0,clean,0.0,1262068744,,62,18,15,no_match,False
+2159,unknown,10002,30.0,clean,0.0,25853064,,0,35,20,no_match,False
+2160,unknown,10039,30.0,clean,0.0,453086459,,22,21,16,no_match,False
+2161,unknown,10084,30.0,clean,0.0,1745550649,,28,24,12,no_match,False
+2162,unknown,10082,30.0,clean,0.0,1285712284,,69,27,26,no_match,False
+2163,unknown,10000,30.0,clean,0.0,1894549757,,20,33,23,no_match,False
+2164,unknown,10076,30.0,clean,0.0,658678193,,18,14,12,no_match,False
+2165,unknown,10024,30.0,clean,0.0,1767646160,,102,16,15,no_match,False
+2166,unknown,10006,30.0,clean,0.0,1649592391,,53,25,16,no_match,False
+2167,unknown,10034,30.0,clean,0.0,954185225,,65,42,24,no_match,False
+2168,unknown,10048,30.0,clean,0.0,1345415539,,83,25,18,no_match,False
+2169,unknown,10028,30.0,clean,0.0,1352398637,,13,33,18,no_match,False
+2170,unknown,10058,30.0,clean,0.0,891891770,,43,26,25,no_match,False
+2171,unknown,10003,30.0,clean,0.0,1301768391,,15,22,18,no_match,False
+2172,unknown,10007,30.0,clean,0.0,1195873671,,56,17,15,no_match,False
+2173,unknown,10020,30.0,clean,0.0,1822447306,,68,20,11,no_match,False
+2174,unknown,10011,30.0,clean,0.0,728708348,,82,21,17,no_match,False
+2175,unknown,10019,30.0,clean,0.0,508566356,,71,25,24,no_match,False
+2176,unknown,10091,30.0,clean,0.0,1924265880,,41,18,17,no_match,False
+2177,unknown,10044,30.0,clean,0.0,1124851360,,88,33,29,no_match,False
+2178,unknown,10098,30.0,clean,0.0,19301896,,79,14,12,no_match,False
+2179,unknown,10029,30.0,clean,0.0,1627969827,,8,16,13,no_match,False
+2180,unknown,10096,30.0,clean,0.0,1937510331,,7,21,11,no_match,False
+2181,unknown,10015,30.0,clean,0.0,407382978,,38,24,17,no_match,False
+2182,unknown,10077,30.0,clean,0.0,1849105220,,31,37,22,no_match,False
+2183,unknown,10053,30.0,clean,0.0,1432725037,,19,26,19,no_match,False
+2184,unknown,10031,30.0,clean,0.0,1933617107,,35,23,16,no_match,False
+2185,unknown,10040,30.0,clean,0.0,1313679908,,76,26,19,no_match,False
+2186,unknown,10052,30.0,clean,0.0,623641525,,20,19,12,no_match,False
+2187,unknown,10061,30.0,clean,0.0,1753870998,,103,22,19,no_match,False
+2188,unknown,10093,30.0,clean,0.0,1175218101,,18,21,20,no_match,False
+2189,unknown,10074,30.0,clean,0.0,1188724904,,59,30,17,no_match,False
+2190,unknown,10066,30.0,clean,0.0,2064066203,,97,21,19,no_match,False
+2191,unknown,10079,30.0,clean,0.0,1580236432,,88,31,25,no_match,False
+2192,unknown,10092,30.0,clean,0.0,123681601,,28,19,13,no_match,False
+2193,unknown,10070,30.0,clean,0.0,158034089,,26,19,15,no_match,False
+2194,unknown,10094,30.0,clean,0.0,795195398,,27,16,16,no_match,False
+2195,hard_unknown,46,30.0,clean,0.0,1075989577,31,31,48,23,false_match,False
+2196,hard_unknown,37,30.0,clean,0.0,1306071620,,23,26,17,no_match,False
+2197,hard_unknown,96,30.0,clean,0.0,1264237779,40,40,56,18,false_match,False
+2198,hard_unknown,78,30.0,clean,0.0,98153260,19,19,40,15,false_match,False
+2199,hard_unknown,50,30.0,clean,0.0,1324507722,,34,37,20,no_match,False
+2200,hard_unknown,14,30.0,clean,0.0,1486475595,,6,28,21,no_match,False
+2201,known,7,1.0,0 dB,1.73,776001168,7,7,36,6,correct,True
+2202,known,36,1.0,0 dB,10.717,285056882,36,36,28,12,correct,True
+2203,known,34,1.0,0 dB,10.931,635069809,34,34,26,5,correct,True
+2204,known,30,1.0,0 dB,18.17,1802257826,,30,14,3,no_match,False
+2205,known,61,1.0,0 dB,27.275,2103978047,61,61,26,9,correct,True
+2206,known,18,1.0,0 dB,14.936,2026448018,,18,19,6,no_match,False
+2207,known,73,1.0,0 dB,9.563,239226431,73,73,54,10,correct,True
+2208,known,79,1.0,0 dB,0.723,1331992939,79,79,35,9,correct,True
+2209,known,70,1.0,0 dB,6.736,38711810,,70,23,4,no_match,False
+2210,known,98,1.0,0 dB,1.741,2006358231,98,98,29,6,correct,True
+2211,known,83,1.0,0 dB,22.61,199987414,,83,24,5,no_match,False
+2212,known,53,1.0,0 dB,13.575,1897769625,,53,17,7,no_match,False
+2213,known,55,1.0,0 dB,17.332,1900760158,,55,10,10,no_match,False
+2214,known,42,1.0,0 dB,28.901,1649419486,,42,20,9,no_match,False
+2215,known,21,1.0,0 dB,4.195,1805799915,21,21,34,5,correct,True
+2216,known,19,1.0,0 dB,27.757,1449037023,,19,6,4,no_match,False
+2217,known,40,1.0,0 dB,25.494,1957886394,,40,27,14,no_match,False
+2218,known,102,1.0,0 dB,9.146,32087554,102,102,26,5,correct,True
+2219,known,91,1.0,0 dB,13.388,638401939,,91,10,4,no_match,False
+2220,known,103,1.0,0 dB,0.5,1633874167,,103,19,4,no_match,False
+2221,known,77,1.0,0 dB,8.338,1853683510,,77,16,4,no_match,False
+2222,known,12,1.0,0 dB,7.071,1080733324,,12,6,4,no_match,False
+2223,known,82,1.0,0 dB,21.081,1356059629,,82,14,5,no_match,False
+2224,known,80,1.0,0 dB,23.136,1738949416,80,80,65,7,correct,True
+2225,known,24,1.0,0 dB,14.899,1766539675,24,24,26,8,correct,True
+2226,known,56,1.0,0 dB,11.285,955121000,56,56,31,3,correct,True
+2227,known,85,1.0,0 dB,15.75,1117306356,85,85,35,8,correct,True
+2228,known,0,1.0,0 dB,20.308,321890189,0,0,29,6,correct,True
+2229,known,22,1.0,0 dB,9.904,1516733872,22,22,29,6,correct,True
+2230,known,84,1.0,0 dB,18.354,1571135679,84,84,33,8,correct,True
+2231,known,68,1.0,0 dB,24.908,1391511022,,68,18,4,no_match,False
+2232,known,9,1.0,0 dB,2.214,310987010,9,9,41,9,correct,True
+2233,known,99,1.0,0 dB,24.36,166346016,99,99,42,4,correct,True
+2234,known,74,1.0,0 dB,17.096,1452259942,74,74,43,7,correct,True
+2235,known,29,1.0,0 dB,22.008,14045788,29,29,41,7,correct,True
+2236,known,69,1.0,0 dB,11.651,1819591435,,69,17,5,no_match,False
+2237,known,62,1.0,0 dB,13.884,1118567102,,62,8,4,no_match,False
+2238,known,66,1.0,0 dB,21.329,1150438328,,66,15,7,no_match,False
+2239,known,67,1.0,0 dB,28.707,101949697,67,67,87,6,correct,True
+2240,known,45,1.0,0 dB,14.59,470325168,,45,22,6,no_match,False
+2241,known,63,1.0,0 dB,19.462,531252570,,63,24,7,no_match,False
+2242,known,64,1.0,0 dB,7.16,1621514797,,64,16,13,no_match,False
+2243,known,71,1.0,0 dB,2.826,1146458389,71,71,35,6,correct,True
+2244,known,86,1.0,0 dB,7.268,751368318,86,86,26,7,correct,True
+2245,known,1,1.0,0 dB,25.074,1757212780,1,1,59,4,correct,True
+2246,known,26,1.0,0 dB,1.874,344571421,26,26,50,13,correct,True
+2247,known,23,1.0,0 dB,20.527,2087286606,23,23,54,7,correct,True
+2248,known,65,1.0,0 dB,24.109,230364059,,65,17,4,no_match,False
+2249,known,54,1.0,0 dB,27.141,187509060,54,54,41,5,correct,True
+2250,known,48,1.0,0 dB,19.838,840935764,48,48,27,6,correct,True
+2251,known,49,1.0,0 dB,22.727,1048518025,,49,20,5,no_match,False
+2252,known,38,1.0,0 dB,19.721,514680985,,38,10,4,no_match,False
+2253,known,4,1.0,0 dB,3.266,99038764,4,4,29,7,correct,True
+2254,known,76,1.0,0 dB,1.035,979094256,,76,16,8,no_match,False
+2255,known,105,1.0,0 dB,11.137,1446658027,,105,18,4,no_match,False
+2256,known,95,1.0,0 dB,11.526,722783988,95,95,31,7,correct,True
+2257,known,59,1.0,0 dB,0.356,349338815,,59,12,3,no_match,False
+2258,known,33,1.0,0 dB,16.811,224667814,,33,21,4,no_match,False
+2259,known,57,1.0,0 dB,23.632,149797364,,57,18,3,no_match,False
+2260,known,101,1.0,0 dB,26.573,931077072,101,101,29,8,correct,True
+2261,known,32,1.0,0 dB,5.203,176379690,32,32,28,4,correct,True
+2262,known,51,1.0,0 dB,28.345,1792930835,51,51,26,5,correct,True
+2263,known,97,1.0,0 dB,24.45,681903963,97,97,37,6,correct,True
+2264,known,41,1.0,0 dB,9.74,747634317,,41,17,7,no_match,False
+2265,known,60,1.0,0 dB,20.884,1035678565,60,60,42,3,correct,True
+2266,known,72,1.0,0 dB,14.658,339024460,,72,7,5,no_match,False
+2267,known,15,1.0,0 dB,18.949,1244117554,15,15,111,10,correct,True
+2268,known,31,1.0,0 dB,15.438,1036433412,,31,21,6,no_match,False
+2269,known,2,1.0,0 dB,20.852,1067435670,2,2,59,12,correct,True
+2270,known,3,1.0,0 dB,23.093,1562523470,,3,24,4,no_match,False
+2271,known,47,1.0,0 dB,8.16,979823867,,47,6,3,no_match,False
+2272,known,92,1.0,0 dB,9.449,1197898591,,92,19,5,no_match,False
+2273,known,87,1.0,0 dB,1.461,1050567181,87,87,47,17,correct,True
+2274,known,39,1.0,0 dB,3.611,156574714,,39,9,8,no_match,False
+2275,known,28,1.0,0 dB,3.675,1725581496,,55,5,4,no_match,False
+2276,known,52,1.0,0 dB,8.178,1989005579,52,52,42,9,correct,True
+2277,known,43,1.0,0 dB,28.111,1149893683,43,43,28,4,correct,True
+2278,known,5,1.0,0 dB,14.624,1639189479,,5,6,5,no_match,False
+2279,known,75,1.0,0 dB,13.563,977784088,75,75,46,5,correct,True
+2280,known,90,1.0,0 dB,17.102,89206393,90,90,28,9,correct,True
+2281,known,82,1.0,-5 dB,17.372,1634547982,,82,22,2,no_match,False
+2282,known,0,1.0,-5 dB,12.522,1652334023,,0,12,3,no_match,False
+2283,known,38,1.0,-5 dB,9.891,712425682,,38,17,10,no_match,False
+2284,known,58,1.0,-5 dB,24.94,1337060313,,58,7,2,no_match,False
+2285,known,71,1.0,-5 dB,9.288,231123114,71,71,37,4,correct,True
+2286,known,88,1.0,-5 dB,10.334,1866479701,,88,9,4,no_match,False
+2287,known,39,1.0,-5 dB,11.63,2123125695,,39,20,9,no_match,False
+2288,known,25,1.0,-5 dB,13.835,1270058739,25,25,44,5,correct,True
+2289,known,92,1.0,-5 dB,2.98,1934827238,,92,4,2,no_match,False
+2290,known,67,1.0,-5 dB,23.245,176028084,67,67,28,7,correct,True
+2291,known,47,1.0,-5 dB,25.141,1839253011,47,47,52,17,correct,True
+2292,known,1,1.0,-5 dB,12.118,694876825,,1,23,5,no_match,False
+2293,known,64,1.0,-5 dB,11.675,1361816559,,64,10,2,no_match,False
+2294,known,90,1.0,-5 dB,26.957,1892658234,,90,9,3,no_match,False
+2295,known,91,1.0,-5 dB,28.546,377120968,,91,21,3,no_match,False
+2296,known,56,1.0,-5 dB,1.679,1415734009,,56,8,3,no_match,False
+2297,known,87,1.0,-5 dB,22.275,1962460934,,87,6,3,no_match,False
+2298,known,100,1.0,-5 dB,8.244,400277747,,100,9,3,no_match,False
+2299,known,53,1.0,-5 dB,18.014,632247529,,53,11,2,no_match,False
+2300,known,11,1.0,-5 dB,4.742,1769547951,,11,9,7,no_match,False
+2301,known,101,1.0,-5 dB,4.214,2139600853,,51,5,4,no_match,False
+2302,known,103,1.0,-5 dB,24.519,812804924,,103,4,3,no_match,False
+2303,known,13,1.0,-5 dB,15.036,1225217730,,13,22,6,no_match,False
+2304,known,49,1.0,-5 dB,22.278,1797476962,49,49,40,3,correct,True
+2305,known,84,1.0,-5 dB,28.41,14099945,,84,12,5,no_match,False
+2306,known,15,1.0,-5 dB,15.33,552500393,,15,21,5,no_match,False
+2307,known,76,1.0,-5 dB,21.902,1265962861,,76,14,3,no_match,False
+2308,known,43,1.0,-5 dB,27.784,1974679231,,43,11,4,no_match,False
+2309,known,42,1.0,-5 dB,23.686,720140637,,42,6,4,no_match,False
+2310,known,55,1.0,-5 dB,15.415,1272469116,55,55,30,11,correct,True
+2311,known,74,1.0,-5 dB,14.592,1166541174,,74,13,7,no_match,False
+2312,known,27,1.0,-5 dB,20.417,275731656,,27,8,4,no_match,False
+2313,known,60,1.0,-5 dB,17.06,167382009,,60,23,9,no_match,False
+2314,known,35,1.0,-5 dB,9.457,1595767211,,35,12,3,no_match,False
+2315,known,34,1.0,-5 dB,6.955,1052633349,,34,22,4,no_match,False
+2316,known,98,1.0,-5 dB,0.349,1889551360,98,98,37,7,correct,True
+2317,known,86,1.0,-5 dB,20.728,2062052105,86,86,26,3,correct,True
+2318,known,69,1.0,-5 dB,20.753,1467340126,69,69,29,4,correct,True
+2319,known,72,1.0,-5 dB,11.539,1764068973,,72,11,5,no_match,False
+2320,known,99,1.0,-5 dB,13.917,599582306,,99,23,5,no_match,False
+2321,known,3,1.0,-5 dB,20.857,1200096054,,3,6,3,no_match,False
+2322,known,63,1.0,-5 dB,12.282,162856602,,63,6,5,no_match,False
+2323,known,32,1.0,-5 dB,17.85,1361885859,,32,6,2,no_match,False
+2324,known,57,1.0,-5 dB,21.013,803182981,57,57,33,6,correct,True
+2325,known,16,1.0,-5 dB,10.511,1023494053,,16,16,3,no_match,False
+2326,known,93,1.0,-5 dB,9.402,1624439657,,93,15,7,no_match,False
+2327,known,33,1.0,-5 dB,7.544,1777401801,33,33,41,3,correct,True
+2328,known,21,1.0,-5 dB,19.317,1808193420,,21,24,5,no_match,False
+2329,known,97,1.0,-5 dB,13.98,786007605,,97,21,3,no_match,False
+2330,known,30,1.0,-5 dB,23.83,1923950835,,30,5,3,no_match,False
+2331,known,94,1.0,-5 dB,13.521,908534889,,94,9,4,no_match,False
+2332,known,9,1.0,-5 dB,26.359,279787994,,9,11,4,no_match,False
+2333,known,28,1.0,-5 dB,10.958,6595001,28,28,32,7,correct,True
+2334,known,54,1.0,-5 dB,12.642,198922380,,54,9,3,no_match,False
+2335,known,73,1.0,-5 dB,9.408,989520006,,73,15,5,no_match,False
+2336,known,2,1.0,-5 dB,24.159,246346841,,2,13,4,no_match,False
+2337,known,29,1.0,-5 dB,7.662,2098726585,,29,8,4,no_match,False
+2338,known,40,1.0,-5 dB,22.664,1311520508,40,40,27,3,correct,True
+2339,known,19,1.0,-5 dB,22.568,1271853291,,19,10,2,no_match,False
+2340,known,70,1.0,-5 dB,24.369,1967064609,,70,6,3,no_match,False
+2341,known,59,1.0,-5 dB,10.417,1601202971,,59,19,5,no_match,False
+2342,known,5,1.0,-5 dB,19.945,442706560,5,5,33,6,correct,True
+2343,known,52,1.0,-5 dB,23.357,1443151537,,52,10,3,no_match,False
+2344,known,22,1.0,-5 dB,10.711,16428435,22,22,44,4,correct,True
+2345,known,48,1.0,-5 dB,18.598,1052990784,48,48,36,6,correct,True
+2346,known,95,1.0,-5 dB,0.726,338449398,,95,4,2,no_match,False
+2347,known,89,1.0,-5 dB,23.748,1345025001,89,89,27,4,correct,True
+2348,known,24,1.0,-5 dB,20.308,1049158988,,24,4,2,no_match,False
+2349,known,18,1.0,-5 dB,23.51,1483642885,,18,7,3,no_match,False
+2350,known,62,1.0,-5 dB,22.019,1632237053,,62,10,3,no_match,False
+2351,known,79,1.0,-5 dB,15.928,1204968557,,52,5,5,no_match,False
+2352,known,12,1.0,-5 dB,3.208,713861,,12,8,2,no_match,False
+2353,known,45,1.0,-5 dB,17.713,1395453448,,45,11,4,no_match,False
+2354,known,68,1.0,-5 dB,28.48,286441371,,68,14,3,no_match,False
+2355,known,83,1.0,-5 dB,13.986,975294664,,83,12,8,no_match,False
+2356,known,17,1.0,-5 dB,28.882,1896141364,17,17,27,4,correct,True
+2357,known,104,1.0,-5 dB,22.648,1015609556,,72,6,4,no_match,False
+2358,known,41,1.0,-5 dB,25.373,1444373801,,41,8,7,no_match,False
+2359,known,10,1.0,-5 dB,18.852,598047707,,10,17,3,no_match,False
+2360,known,23,1.0,-5 dB,14.369,220091475,,23,9,5,no_match,False

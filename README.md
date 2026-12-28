@@ -59,10 +59,42 @@ _, notes = add_release(catalog, vault, "Night Drive", "Nora", song)
 print(notes[0].text, notes[0].links)                    # release-day notification
 ```
 
+## Measured results (on generated audio)
+
+From the official F04 run on 28 Dec 2026 ([full report](eval/results/full_2026-12-28/report.md), [spec](docs/features/F04-evaluation-harness.md)). Machine: an 11th Gen Intel Core i7-1195G7 laptop running Windows 11, with Python 3.14.7. The catalog holds 100 generated songs, and unknown queries come from 100 other generated songs.
+
+| Measure | Result |
+|---|---|
+| Accuracy, 5 s clips at 10 dB SNR | 100.0% (200/200) |
+| False matches, 5 s clips at 10 dB SNR (songs not in the catalog) | 4.3% (13/300 queries, 10/100 songs) |
+| Accuracy, 1 s clips at 0 dB SNR | 49.0% (49/100) |
+| Median match time (lookup + voting) at 10 / 100 / 300 songs | 4.1 / 19.3 / 85.8 ms (100 queries each) |
+| Cold start of the CLI (`shazam-mvp --help`) | 2.03 s (median of 5 runs) |
+
+### What we learned
+
+- **H1 was rejected.** The matcher named every known 5 s clip correctly, but it also named a song for 13 of 300 clips of songs that aren't in the catalog. For a music-ID product a wrong answer is worse than "no match". A stricter threshold would remove those false matches: at `MIN_ALIGNED` 45 the 5 s cell has none (0/300). But it would also cut 1 s accuracy at 0 dB from 49/100 to 14/100. So the threshold stays at 25 until it has been checked on real recordings.
+- **H3 was rejected.** Match time grows with catalog size and passed the 50 ms target at 300 songs (85.8 ms). It gets profiled before F05 (time to result). Starting the CLI still takes far longer than one lookup.
+- **H2 was supported.** One second of noisy audio is usually too little: 49/100 correct at 0 dB and 22/100 at −5 dB.
+
+### Limits
+
+- Generated songs have no reverb or mastering, and they can resemble each other (six catalog seeds were refused as near-duplicates). So both accuracy and false matches may differ on real music. Every number above is on generated audio until the real-recording check.
+- H2 is borderline: 49/100 is one query below the 50% line.
+- Timing isn't stable on this laptop yet. Two full runs with identical queries measured the 300-song median at 41.8 ms ([first run](eval/results/full_2026-12-28_first/scaling.csv), replaced) and 85.8 ms (official). The accuracy and false-match counts were identical in both.
+
+### Reproduce
+
+```bash
+shazam-mvp eval --preset full --seed 0
+```
+
+This writes `eval/results/full_<date>/` (CSV files, `meta.json` and `report.md`). The official run took 635 s on the machine above.
+
 ## Status
 
 Work in progress. See [docs/ROADMAP.md](docs/ROADMAP.md) for the plan and current progress.
-Results will be reported here once they are measured. No figures are estimated in advance.
+Only measured numbers are reported here. No figures are estimated in advance.
 
 ## Data and licensing
 
