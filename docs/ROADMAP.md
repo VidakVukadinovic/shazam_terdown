@@ -22,7 +22,7 @@ Status: ⬜ not started · 🟨 in progress · ✅ done
 | F01 | Audio input and spectrogram (`shazam_mvp/engine/audio.py`, `spectrogram.py`) | Turns sound into something we can match | ✅ |
 | F02 | Fingerprinting (peak constellation → hashes, `fingerprint.py`) | Holds up under noise; compact enough to search fast | ✅ |
 | F03 | Matching engine (SQLite hash index + offset voting, `index.py`, `matcher.py`) | The core promise: name the song | ✅ |
-| F04 | Evaluation harness (accuracy against clip length and noise level; latency) | Gives measured evidence for every later product decision | ⬜ |
+| F04 | Evaluation harness (accuracy against clip length and noise level; latency) ([spec](features/F04-evaluation-harness.md)). Harness built and measured on generated audio; next: the real-recording check | Gives measured evidence for every later product decision | 🟨 |
 
 ## Phase 2: Product features
 

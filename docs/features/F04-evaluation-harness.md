@@ -1,6 +1,6 @@
 # F04: Evaluation harness, so every number we quote is measured
 
-December 2026 · draft
+December 2026 · harness built, measured on generated audio; real recordings next
 
 ---
 
@@ -20,7 +20,7 @@ A package, `shazam_mvp/eval/`, and a `shazam-mvp eval` command. Together they bu
 2. **False-match rate.** Queries from songs *not* in the catalog that still return a song. A wrong answer is worse than "no match" for a music-ID product, so this is always reported next to accuracy and never folded into it. Known queries are split into correct, wrong song and no match.
    - **Hard unknowns.** Seeds skipped from the catalog because they collided with a catalog song are queried as their own set. Their results are reported on their own and never mixed into the main false-match rate. The set is small, so it's shown as counts only, never as percentages (e.g. "4/10 queries, 1/1 songs false-matched").
    - **Long queries.** `MIN_ALIGNED` doesn't grow with query length, so unknown and hard-unknown songs are also queried as full 30 s clean clips. False matches are reported by clip length.
-3. **Score distributions and threshold trade-off.** Top-score histograms for known vs unknown queries, plus a sweep of `MIN_ALIGNED` × `MIN_LEAD` showing accuracy against false-match rate. `pick()` only reads the top two candidates, so the runner records the top track, top score and runner-up score per query, and the sweep re-applies thresholds without re-running lookups. **Changing the defaults is a product decision Vido makes after seeing the data. The harness never changes them.** One possible matcher change is a `MIN_ALIGNED` that grows with query length. It will be decided after the sweep and the 27 Dec real-recording check, and isn't part of F04.
+3. **Score distributions and threshold trade-off.** Top-score histograms for known vs unknown queries, plus a sweep of `MIN_ALIGNED` × `MIN_LEAD` showing accuracy against false-match rate. `pick()` only reads the top two candidates, so the runner records the top track, top score and runner-up score per query, and the sweep re-applies thresholds without re-running lookups. **Changing the defaults is a product decision Vido makes after seeing the data. The harness never changes them.** One possible matcher change is a `MIN_ALIGNED` that grows with query length. It will be decided after the sweep and the real-recording check, and isn't part of F04.
 4. **Latency, as separate numbers.** These are never summed into one figure. Today matching takes milliseconds while a CLI call takes 2–4 s, mostly startup, so mixing them would mislead.
    - fingerprinting time per query (median, p95)
    - lookup + voting time per query (median, p95)
@@ -42,7 +42,7 @@ A package, `shazam_mvp/eval/`, and a `shazam-mvp eval` command. Together they bu
 - **Run stamp:** every run records git commit (and dirty flag), date, Python, numpy and scipy versions, CPU, master seed and grid.
 - **Charts (optional):** matplotlib in an optional `[eval]` extra, never a core dependency. Core stays numpy + scipy.
 
-**Honesty note.** Generated audio is easier than real music: clean synthetic tones, no reverb, no mastering. Every number is labelled **"on generated audio"** until the real-recording check (planned 27 Dec). Real audio stays out of git, with a manifest listing each source URL and licence.
+**Honesty note.** Generated audio is easier than real music: clean synthetic tones, no reverb, no mastering. Every number is labelled **"on generated audio"** until the real-recording check (planned for 27 Dec, not done yet, and next on the roadmap). Real audio stays out of git, with a manifest listing each source URL and licence.
 
 ## Hypotheses (to confirm or reject, not results)
 
@@ -52,21 +52,45 @@ These stay as written whatever the data shows. A rejected hypothesis is reported
 - **H2:** Accuracy falls below 50% for 1 s clips at 0 dB or worse. The score needs more hashes than a 1 s noisy clip yields.
 - **H3:** Lookup + voting time grows with catalog size but stays under 50 ms (median) at 300 songs. Cold start is over 10× the match time.
 
+## Results and decisions
+
+Official run: `shazam-mvp eval --preset full --seed 0` on 28 Dec 2026, at commit `ce6d7e5` with a clean tree. Results are in [`eval/results/full_2026-12-28/`](../../eval/results/full_2026-12-28/report.md). It ran on an 11th Gen Intel Core i7-1195G7 laptop with Windows 11 and Python 3.14.7, with a catalog of 100 generated songs. All numbers are on generated audio.
+
+**Two full runs.** The final code was run in full twice on 28 Dec, both with master seed 0. The first run, at `c2a890f`, was replaced because its stamp wrongly said the tree was dirty. The harness read git status after creating its own results folder inside the repo, which `ce6d7e5` fixes. The official run is the rerun. The two runs' query, cell, collision, sweep and score files are byte-identical, so every accuracy and false-match count is the same in both. Only the timings differ. (A sizing trial on 23 Dec used an earlier preset, and none of its numbers are used here.)
+
+**Verdicts**
+
+- **H1: rejected.** At 5 s and 10 dB, accuracy was 100.0% (200/200), but false matches on unknown songs were 4.3% (13/300 queries, 10/100 songs), with a 95% upper bound of 7.3%. The hypothesis needs < 1%.
+- **H2: supported, but borderline.** At 1 s, accuracy was 49.0% (49/100) at 0 dB and 22.0% (22/100) at −5 dB. Both are below 50%, but 49/100 is one query under the line.
+- **H3: rejected in the official run.** The median match time was 4.1 ms at 10 songs, 19.3 ms at 100 and 85.8 ms at 300 (100 timed queries each), above the 50 ms limit. CLI start (2.03 s, median of 5) is 24× the 300-song median, so that half held. In the replaced first run, the 300-song median was 41.8 ms and H3 passed. With identical queries, that gap comes from the machine, not the code.
+
+**Other findings**
+
+- Known queries never named the wrong song: 0 wrong matches across all 1,060 known queries.
+- False matches come from clips of all lengths except 1 s. Full-length 30 s clean queries false-matched 4/100 queries (4/100 songs).
+- Six catalog seeds collided with earlier songs and became hard unknowns. As full 30 s clean clips, they false-matched 3/6 queries (3/6 songs).
+- Sweep at `MIN_LEAD` 2.0: raising `MIN_ALIGNED` to 45 removes every false match in the 5 s / 10 dB cell (0/300 queries) and keeps accuracy at 200/200. But it cuts 1 s / 0 dB accuracy from 49/100 to 14/100.
+
+**Decisions**
+
+- `MIN_ALIGNED` stays at 25 (and `MIN_LEAD` at 2.0) until the real recordings have been measured. Any new or length-dependent threshold is then checked on a new master seed.
+- Match time gets profiled before F05, and every timing comparison is measured before and after in the same session. The 300-song median differed by about 2× between two runs on the same day, so timings from different sessions can't be compared.
+
 ## Acceptance criteria
 
-- The same master seed gives identical accuracy, false-match and sweep numbers on a rerun. Timings are allowed to differ.
-- `--preset quick` runs in under 30 s and is covered by a test.
-- `--preset full` finishes in under 20 minutes on Vido's laptop (raised from 15 before the first committed run, for headroom). If it doesn't, queries outside the 5 s / 10 dB cell are cut and this spec says how. Full-run time: to be measured.
-- The 5 s / 10 dB cell has at least 300 unknown queries from at least 100 songs and at least 200 known queries. The 1 s cells at 0 dB and −5 dB have at least 100 known queries each. Every rate is shown with its query count, and every false-match rate also with its distinct-song count. Hard-unknown results are counts only.
-- Latency numbers never include clip generation.
-- Known, unknown and hard-unknown queries are reported separately. A known query counts as correct only when the predicted track is the source song.
-- The README quotes only numbers that appear in a committed `eval/results/` file, labelled "on generated audio".
+- The same master seed gives identical accuracy, false-match and sweep numbers on a rerun. Timings are allowed to differ. **Met:** the two full runs on 28 Dec gave byte-identical query, cell, collision, sweep and score files.
+- `--preset quick` runs in under 30 s and is covered by a test. **Met, but fragile:** the test passes, but on this laptop the quick run sits close to 30 s and the test has failed intermittently when the machine runs slow.
+- `--preset full` finishes in under 20 minutes on Vido's laptop (raised from 15 before the first committed run, for headroom). If it doesn't, queries outside the 5 s / 10 dB cell are cut and this spec says how. **Met:** the official run took 635 s.
+- The 5 s / 10 dB cell has at least 300 unknown queries from at least 100 songs and at least 200 known queries. The 1 s cells at 0 dB and −5 dB have at least 100 known queries each. Every rate is shown with its query count, and every false-match rate also with its distinct-song count. Hard-unknown results are counts only. **Met:** 200 known and 300 unknown queries from 100 songs in the 5 s / 10 dB cell, and 100 known queries in each 1 s cell at 0 dB and −5 dB.
+- Latency numbers never include clip generation. **Met:** clips are generated before any timer starts.
+- Known, unknown and hard-unknown queries are reported separately. A known query counts as correct only when the predicted track is the source song. **Met.**
+- The README quotes only numbers that appear in a committed `eval/results/` file, labelled "on generated audio". **Met, with one exception:** the README also gives the first run's 300-song median (41.8 ms) to show the timing spread. That run was replaced and is kept outside the repo, not committed.
 
 ## Follow-ups outside F04
 
 - **Match time growing with catalog size.** Profile and fix it before F05 (time to result), using the committed full run as the baseline. It's an engine change, so it's out of F04's scope.
-- **A length-dependent `MIN_ALIGNED`.** Decide after the 27 Dec real-recording check. Check any new threshold on a new master seed, not on seed 0, so it isn't tuned to the queries it was chosen on.
+- **A length-dependent `MIN_ALIGNED`.** Decide after the real-recording check. Check any new threshold on a new master seed, not on seed 0, so it isn't tuned to the queries it was chosen on.
 
 ## Out of scope
 
-Real recordings (the 27 Dec check), tempo and pitch shift, and changing the matching defaults.
+Real recordings (the next check), tempo and pitch shift, and changing the matching defaults.
