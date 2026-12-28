@@ -38,7 +38,17 @@ def default_out_dir(preset: str, day: date | None = None) -> Path:
     return Path("eval") / "results" / f"{preset}_{(day or date.today()).isoformat()}"
 
 
-def write_run(res: Results, out_dir: str | Path, run_seconds: float | None = None) -> Path:
+GitState = tuple[str | None, bool | None]  # (commit, dirty); (None, None) outside git
+
+
+def write_run(
+    res: Results, out_dir: str | Path, run_seconds: float | None = None, git: GitState | None = None
+) -> Path:
+    """Write every file of a run. `git` is the repo state from before the run
+    started (see git_state); without it, the state is read here, still before
+    any output exists, so a results folder inside the repo can't mark it dirty."""
+    if git is None:
+        git = git_state()
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     parts = {
@@ -53,7 +63,7 @@ def write_run(res: Results, out_dir: str | Path, run_seconds: float | None = Non
     }
     for name, rows in parts.items():
         write_csv(out / f"{name}.csv", rows)
-    (out / "meta.json").write_text(json.dumps(meta(res, run_seconds), indent=2), encoding="utf-8")
+    (out / "meta.json").write_text(json.dumps(meta(res, run_seconds, git), indent=2), encoding="utf-8")
     (out / "report.md").write_text(render_report(out), encoding="utf-8")
     return out
 
@@ -88,8 +98,8 @@ def _parse(v: str):
 # Run stamp
 
 
-def meta(res: Results, run_seconds: float | None = None) -> dict:
-    commit, dirty = _git_state()
+def meta(res: Results, run_seconds: float | None = None, git: GitState | None = None) -> dict:
+    commit, dirty = git if git is not None else git_state()
     return {
         "preset": res.preset.name,
         "date": date.today().isoformat(),
@@ -110,8 +120,18 @@ def meta(res: Results, run_seconds: float | None = None) -> dict:
     }
 
 
-def _git_state() -> tuple[str | None, bool | None]:
-    root = Path(shazam_mvp.__file__).resolve().parent.parent
+def repo_root() -> Path:
+    """The checkout the harness code runs from, whose commit a run is stamped with."""
+    return Path(shazam_mvp.__file__).resolve().parent.parent
+
+
+def git_state(root: str | Path | None = None) -> GitState:
+    """HEAD commit and whether the tree has uncommitted or untracked changes.
+
+    Read it before a run creates any output: a results folder inside the repo
+    is itself untracked and would mark every run dirty.
+    """
+    root = repo_root() if root is None else Path(root)
     try:
         commit = subprocess.run(
             ["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True, check=True

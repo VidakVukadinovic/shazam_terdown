@@ -1,4 +1,6 @@
 import json
+import shutil
+import subprocess
 import time
 from collections import Counter
 from dataclasses import replace
@@ -30,7 +32,8 @@ from shazam_mvp.eval.dataset import (
     unknown_seeds,
 )
 from shazam_mvp.eval.latency import summarize, time_queries
-from shazam_mvp.eval.report import CSV_PARTS, read_csv, render_report
+from shazam_mvp.eval import report as report_module
+from shazam_mvp.eval.report import CSV_PARTS, git_state, read_csv, render_report
 from shazam_mvp.eval.runner import PRESETS, plan_grid
 from shazam_mvp.eval.scaling import run_scaling
 from shazam_mvp.eval.thresholds import outcome_at, score_histogram, score_summary, sweep
@@ -326,23 +329,76 @@ def test_a_headline_cell_below_the_floor_is_refused():
 OUTPUT_FILES = {f"{p}.csv" for p in CSV_PARTS} | {"meta.json", "report.md"}
 
 
+def _git(repo, *args):
+    return subprocess.run(
+        ["git", "-c", "user.name=test", "-c", "user.email=test@invalid", *args],
+        cwd=repo, capture_output=True, text=True, check=True,
+    ).stdout.strip()
+
+
+def make_clean_repo(path):
+    """A throwaway git repo with one committed file."""
+    path.mkdir(parents=True, exist_ok=True)
+    _git(path, "init", "-q")
+    (path / "tracked.txt").write_text("v1\n", encoding="utf-8")
+    _git(path, "add", "tracked.txt")
+    _git(path, "commit", "-q", "-m", "init")
+    return path
+
+
+needs_git = pytest.mark.skipif(shutil.which("git") is None, reason="needs git")
+
+
 @pytest.fixture(scope="module")
 def quick_run(tmp_path_factory):
-    out = tmp_path_factory.mktemp("quick")
+    """One quick run through the CLI, stamped against a clean throwaway repo
+    with its results folder inside that repo, as eval/results/ is in ours."""
+    repo = make_clean_repo(tmp_path_factory.mktemp("repo"))
+    out = repo / "eval" / "results" / "quick_test"
     start = time.perf_counter()
-    code = cli_main(["eval", "--preset", "quick", "--out", str(out)])
-    return code, out, time.perf_counter() - start
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(report_module, "repo_root", lambda: repo)
+        code = cli_main(["eval", "--preset", "quick", "--out", str(out)])
+    return code, out, time.perf_counter() - start, repo
+
+
+@needs_git
+def test_git_state_sees_real_uncommitted_changes(tmp_path):
+    repo = make_clean_repo(tmp_path / "repo")
+    commit, dirty = git_state(repo)
+    assert commit == _git(repo, "rev-parse", "HEAD") and dirty is False
+    (repo / "new.txt").write_text("untracked\n", encoding="utf-8")
+    assert git_state(repo) == (commit, True)
+    (repo / "new.txt").unlink()
+    (repo / "tracked.txt").write_text("v2\n", encoding="utf-8")
+    assert git_state(repo) == (commit, True)
+
+
+def test_git_state_outside_a_repo_is_unknown(tmp_path, monkeypatch):
+    # Stop git searching upwards: a parent folder (e.g. the home folder) may itself be a repo.
+    monkeypatch.setenv("GIT_CEILING_DIRECTORIES", str(tmp_path.parent))
+    assert git_state(tmp_path) == (None, None)
+
+
+@needs_git
+def test_results_folder_inside_the_repo_does_not_mark_the_run_dirty(quick_run):
+    _, out, _, repo = quick_run
+    m = json.loads((out / "meta.json").read_text(encoding="utf-8"))
+    assert m["git_commit"] == _git(repo, "rev-parse", "HEAD")
+    assert m["git_dirty"] is False
+    assert git_state(repo)[1] is True  # the results folder is there now, untracked
+    assert "(uncommitted changes)" not in (out / "report.md").read_text(encoding="utf-8").splitlines()[2]
 
 
 def test_cli_quick_preset_runs_end_to_end_under_30s(quick_run):
-    code, out, seconds = quick_run
+    code, out, seconds, _ = quick_run
     assert code == 0
     assert seconds < 30
     assert {p.name for p in out.iterdir()} == OUTPUT_FILES
 
 
 def test_meta_stamps_the_run(quick_run):
-    _, out, _ = quick_run
+    _, out, _, _ = quick_run
     m = json.loads((out / "meta.json").read_text(encoding="utf-8"))
     for key in ("git_commit", "git_dirty", "date", "preset", "master_seed", "python", "numpy", "scipy", "os", "cpu"):
         assert key in m
@@ -350,7 +406,7 @@ def test_meta_stamps_the_run(quick_run):
 
 
 def test_hard_unknowns_stay_separate_and_are_counts_only(quick_run):
-    _, out, _ = quick_run
+    _, out, _, _ = quick_run
     queries = read_csv(out / "queries.csv")
     hard = [q for q in queries if q["kind"] == HARD_UNKNOWN]
     assert hard and {q["seed"] for q in hard} == {14}  # 14 collided with 6
@@ -364,7 +420,7 @@ def test_hard_unknowns_stay_separate_and_are_counts_only(quick_run):
 
 
 def test_every_rate_has_its_n_and_every_false_match_its_songs(quick_run):
-    _, out, _ = quick_run
+    _, out, _, _ = quick_run
     for name in ("cells", "sweep", "scaling"):
         rows = read_csv(out / f"{name}.csv")
         assert rows
@@ -380,7 +436,7 @@ def test_every_rate_has_its_n_and_every_false_match_its_songs(quick_run):
 
 
 def test_sweep_at_the_defaults_matches_the_grid_in_the_files(quick_run):
-    _, out, _ = quick_run
+    _, out, _, _ = quick_run
     cells = {(c["length_s"], c["snr"], c["kind"]): c for c in read_csv(out / "cells.csv")}
     defaults = [s for s in read_csv(out / "sweep.csv") if s["is_default"]]
     assert defaults
@@ -395,7 +451,7 @@ def test_sweep_at_the_defaults_matches_the_grid_in_the_files(quick_run):
 
 
 def test_timings_are_positive_and_the_report_never_adds_them_up(quick_run):
-    _, out, _ = quick_run
+    _, out, _, _ = quick_run
     for r in read_csv(out / "latency.csv"):
         assert all(r[k] > 0 for k in r if k.endswith(("_median", "_p95")))
     cold = read_csv(out / "cold_start.csv")
@@ -408,7 +464,7 @@ def test_timings_are_positive_and_the_report_never_adds_them_up(quick_run):
 
 
 def test_report_can_be_rebuilt_from_the_files(quick_run):
-    _, out, _ = quick_run
+    _, out, _, _ = quick_run
     assert render_report(out) == (out / "report.md").read_text(encoding="utf-8")
 
 

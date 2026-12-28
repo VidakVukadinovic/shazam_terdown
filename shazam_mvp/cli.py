@@ -70,12 +70,13 @@ def _eval(args) -> int:
     # Imported here so `add`, `identify` and --help don't pay for the harness.
     import time
 
-    from .eval.report import default_out_dir, write_run
+    from .eval.report import default_out_dir, git_state, write_run
     from .eval.runner import run
 
+    git = git_state()  # before the run creates any output, so its own folder can't mark the tree dirty
     t0 = time.perf_counter()
     res = run(args.preset, args.seed, progress=lambda msg: print(msg, file=sys.stderr))
-    out = write_run(res, args.out or default_out_dir(args.preset), time.perf_counter() - t0)
+    out = write_run(res, args.out or default_out_dir(args.preset), time.perf_counter() - t0, git)
     print(f"Wrote {out} in {time.perf_counter() - t0:.0f} s (on generated audio)")
     return 0
 
