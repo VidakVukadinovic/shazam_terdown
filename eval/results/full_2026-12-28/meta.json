@@ -1,0 +1,103 @@
+{
+  "preset": "full",
+  "date": "2026-12-28",
+  "master_seed": 0,
+  "git_commit": "ce6d7e5fe791dd8762fcd6d39f629168df5a92e3",
+  "git_dirty": false,
+  "python": "3.14.7",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "os": "Windows-11-10.0.26300-SP0",
+  "cpu": "11th Gen Intel(R) Core(TM) i7-1195G7 @ 2.90GHz",
+  "catalog_songs": 100,
+  "catalog_hashes": 1103410,
+  "headline": {
+    "n_known": 200,
+    "n_unknown": 300,
+    "n_unknown_songs": 100
+  },
+  "stage_seconds": {
+    "catalog": 78.4,
+    "accuracy": 187.89,
+    "sweep": 0.11,
+    "latency": 20.16,
+    "cold start": 29.84,
+    "scaling": 318.21
+  },
+  "run_seconds": 634.6295781999943,
+  "preset_settings": {
+    "name": "full",
+    "catalog_songs": 100,
+    "unknown_songs": 100,
+    "lengths": [
+      1.0,
+      2.0,
+      3.0,
+      5.0,
+      8.0,
+      10.0
+    ],
+    "snrs": [
+      null,
+      20.0,
+      10.0,
+      5.0,
+      0.0,
+      -5.0
+    ],
+    "n_known": 20,
+    "n_unknown": 20,
+    "n_hard": 5,
+    "headline": {
+      "length_s": 5.0,
+      "snr_db": 10.0,
+      "n_known": 200,
+      "n_unknown": 300,
+      "n_hard": 20
+    },
+    "enforce_headline": true,
+    "long_queries": true,
+    "aligned": [
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60
+    ],
+    "leads": [
+      1.5,
+      2.0,
+      3.0
+    ],
+    "latency_per_length": 40,
+    "latency_snr": 10.0,
+    "warmup": 3,
+    "cold_start_repeats": 5,
+    "scaling_sizes": [
+      10,
+      100,
+      300
+    ],
+    "scaling_known": 100,
+    "scaling_unknown": 100,
+    "scaling_hard": 10,
+    "min_known": [
+      [
+        1.0,
+        0.0,
+        100
+      ],
+      [
+        1.0,
+        -5.0,
+        100
+      ]
+    ]
+  }
+}
